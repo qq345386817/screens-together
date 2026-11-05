@@ -61,3 +61,18 @@ GSC was checked again on October 31: the existing `/sitemap.xml` remains success
 The production robots response contains Cloudflare-managed policy text before the unchanged origin rules. The validator now parses the combined response instead of requiring byte identity, checking that Googlebot, bingbot and Applebot can access the canonical pages and screenshot assets, and that the configured sitemap is present. A negative test rejects a Googlebot root block. Existing training-crawler restrictions were not relaxed. Reference: [Cloudflare managed robots.txt](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/).
 
 Live verification retries only failed network transfers, at most three times with a fresh timeout per attempt. Response bodies are fully downloaded before assertions; HTTP errors, canonical mismatches, unexpected noindex headers, stale screenshot checksums and sitemap date mismatches still fail. Local proxy/TLS interruptions occurred during verification and are not themselves evidence of a Googlebot or origin outage. A separate complete HTTP/1.1 download of the previously interrupted German screenshot matched the local SHA-256 exactly.
+
+## 2026-11-05 Bing Submission
+
+The existing `https://screens-together.luopeike.com/` property was accessible in
+the signed-in Bing Webmaster Tools account. Its sitemap list was empty.
+`https://screens-together.luopeike.com/sitemap.xml` was submitted once, then
+independently reread in a new tab. The report showed one known sitemap, status
+**Processing**, zero errors, zero warnings and zero discovered URLs. Bing displayed
+the submission date as `11/4/2026`; this observation was made November 5 in
+Asia/Shanghai. The public sitemap returned HTTP 200 with `application/xml`.
+
+This confirms accepted submission, not successful crawling or indexing. Wait for
+Bing's processing result before investigating discovery counts; do not repeatedly
+submit the same sitemap. No new account permissions, verification-file deployment,
+website-content changes or IndexNow configuration were needed for this submission.
