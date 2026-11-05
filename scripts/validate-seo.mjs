@@ -167,10 +167,12 @@ assert.ok(read('llms.txt').includes(helpCopy.en.faq.at(-1)[1]), 'Agent recovery 
 console.log('PASS: 36 source pages, 32 canonical URLs, reciprocal language groups, valid structured data, links, email guards, and English redirects.');
 
 if (process.argv.includes('--live')) {
+  const liveTimeout = Number(process.env.LIVE_TIMEOUT_MS || 25000);
+  assert.ok(Number.isInteger(liveTimeout) && liveTimeout >= 1000 && liveTimeout <= 120000, 'LIVE_TIMEOUT_MS must be between 1000 and 120000');
   const fetchLive = async (url, options = {}) => {
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        const response = await fetch(url, { ...options, signal: AbortSignal.timeout(25000) });
+        const response = await fetch(url, { ...options, signal: AbortSignal.timeout(liveTimeout) });
         const body = response.body ? await response.arrayBuffer() : null;
         return new Response(body, { status: response.status, statusText: response.statusText, headers: response.headers });
       } catch (error) {

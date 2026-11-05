@@ -47,6 +47,10 @@ After deployment, run `npm run test:live`. It verifies all 32 canonical pages re
 
 Live checks also compare all eight screenshot checksums and sitemap modification dates, reject unintended noindex metadata, and parse Cloudflare's combined robots rules for search crawlers. Network transfers have a bounded retry; content failures are not retried or ignored. When a local HTTP proxy is required, a supporting Node runtime can use `NODE_USE_ENV_PROXY=1 npm run test:live` (verified with Node 26) without changing system network settings.
 
+For a slow connection, `LIVE_TIMEOUT_MS=90000 npm run test:live` extends the
+per-transfer deadline without changing content assertions or the three-attempt
+limit. The default remains 25000 ms; accepted overrides are 1000-120000 ms.
+
 The content checks verify homepage metadata against the localized source, match application structured data to the visible introduction, and require all eight help questions and answers. Negative fixtures reject stale titles and missing permission-recovery answers. Live checks also detect unexpected relaxation of the current managed training-crawler restrictions. Domain-level Cloudflare crawler policies are separate from this site's origin `robots.txt`; do not override them by adding conflicting allow rules or changing the entire zone for a website-only update.
 
 Do not reset `lastmod` dates just to request recrawling, add fabricated reviews/ratings, or promise frame-perfect synchronization. See `SEO_NOTES.md` for the GSC findings and indexing limitations.
