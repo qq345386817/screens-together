@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { parse } from 'parse5';
 import robotsParser from 'robots-parser';
-import { root, origin, locales, pages, read, source, route, canonicalPath, document, walk, attr, find, text } from './site.mjs';
+import { root, origin, locales, pages, read, source, route, canonicalPath, document, walk, attr, find, text, setText } from './site.mjs';
 
 const sitemap = read('sitemap.xml');
 assert.equal(XMLValidator.validate(sitemap), true);
@@ -15,6 +15,8 @@ assert.equal(urls.length, 32);
 assert.deepEqual([...urls.map(item => item.loc)].sort(), [...expected].sort());
 const routes = new Set(expected.map(url => new URL(url).pathname));
 const captures = JSON.parse(read('images/mac-screenshots.json'));
+const homeCopy = JSON.parse(read('content/home.json'));
+const helpCopy = JSON.parse(read('content/help.json'));
 assert.deepEqual(Object.keys(captures).sort(), [...locales].sort());
 for (const [locale, capture] of Object.entries(captures)) {
   assert.equal(capture.file, `images/mac-${locale}.jpg`);
@@ -98,11 +100,28 @@ function check(doc, url, alias = false, live = false) {
   if (new URL(url).pathname.endsWith('/help')) {
     assert.ok(find(doc, 'section', 'id', 'mac'));
     assert.ok(find(doc, 'section', 'id', 'apple-tv'));
-    assert.equal(walk(find(doc, 'section', 'id', 'questions')).filter(node => node.tagName === 'h3').length, 5);
+    const locale = new URL(url).pathname.split('/').filter(Boolean).find(piece => locales.includes(piece)) || 'en';
+    const questions = find(doc, 'section', 'id', 'questions');
+    assert.equal(helpCopy[locale].faq.length, 8);
+    assert.equal(walk(questions).filter(node => node.tagName === 'h3').length, 8);
+    for (const [question, answer] of helpCopy[locale].faq) {
+      assert.ok(text(questions).includes(question), `${url}: missing question`);
+      assert.ok(text(questions).includes(answer), `${url}: missing answer`);
+    }
   }
   if (!alias) assert.ok(routes.has(new URL(url).pathname));
   if (new URL(url).pathname.endsWith('/')) {
     const locale = new URL(url).pathname.split('/').filter(Boolean)[0] || 'en';
+    const home = homeCopy[locale];
+    assert.equal(text(find(doc, 'title')), home.seoTitle, `${url}: stale homepage title`);
+    assert.equal(attr(find(doc, 'meta', 'property', 'og:title'), 'content'), home.seoTitle);
+    assert.equal(attr(find(doc, 'meta', 'name', 'description'), 'content'), home.seoDescription);
+    assert.equal(attr(find(doc, 'meta', 'property', 'og:description'), 'content'), home.seoDescription);
+    assert.equal(text(find(doc, 'h1')), 'Screens Together');
+    assert.equal(text(find(doc, 'p', 'class', 'lead')), home.intro);
+    const app = schema['@graph'].find(item => item['@type'] === 'SoftwareApplication');
+    assert.equal(app.description, home.intro, `${url}: structured data differs from visible description`);
+    assert.equal(app.sameAs, 'https://apps.apple.com/app/id6673916351');
     const capture = captures[locale];
     const image = walk(find(doc, 'figure', 'class', 'product-shot')).find(node => node.tagName === 'img');
     assert.equal(attr(image, 'src'), `/${capture.file}?v=${capture.sha256.slice(0,12)}`);
@@ -117,6 +136,14 @@ function check(doc, url, alias = false, live = false) {
     assert.equal(attr(find(doc, 'img', 'loading', 'lazy'), 'decoding'), 'async');
   }
 }
+
+const staleTitle = document('index.html');
+setText(find(staleTitle, 'title'), 'Outdated product title');
+assert.throws(() => check(staleTitle, origin + '/'), /stale homepage title/);
+const missingAnswer = document('help.html');
+const answers = walk(find(missingAnswer, 'section', 'id', 'questions')).filter(node => node.tagName === 'p');
+setText(answers.at(-1), '');
+assert.throws(() => check(missingAnswer, origin + '/help'), /missing answer/);
 
 for (const locale of [...locales, 'en-US']) for (const page of pages) check(document(source(locale, page)), origin + route(locale, page), locale === 'en-US');
 for (const item of urls) {
@@ -135,6 +162,8 @@ assert.ok(read('robots.txt').includes('Disallow: /cdn-cgi/l/email-protection'));
 assert.ok(attr(find(document('404.html'), 'meta', 'name', 'robots'), 'content').includes('noindex'));
 assert.ok(read('_headers').includes('X-Robots-Tag: noindex'));
 assert.equal((read('llms.txt').match(/https:\/\/screens-together\.luopeike\.com/g) || []).length, 32);
+assert.ok(read('llms.txt').includes(`> ${homeCopy.en.intro}`), 'Agent summary differs from visible product introduction');
+assert.ok(read('llms.txt').includes(helpCopy.en.faq.at(-1)[1]), 'Agent recovery guidance differs from help page');
 console.log('PASS: 36 source pages, 32 canonical URLs, reciprocal language groups, valid structured data, links, email guards, and English redirects.');
 
 if (process.argv.includes('--live')) {
@@ -181,6 +210,10 @@ if (process.argv.includes('--live')) {
   // Cloudflare prepends managed bot policies; keep them and validate the combined rules.
   assert.ok(robotsText.endsWith(read('robots.txt')), 'Deployed origin robots.txt rules changed');
   checkRobots(robotsText);
+  const managedRules = robotsParser(origin + '/robots.txt', robotsText);
+  for (const agent of ['GPTBot', 'Google-Extended', 'Applebot-Extended']) {
+    assert.equal(managedRules.isAllowed(origin + '/', agent), false, `${agent}: training restriction unexpectedly relaxed`);
+  }
   const llms = await fetchLive(origin + '/llms.txt');
   assert.equal(llms.status, 200);
   assert.ok(llms.headers.get('content-type').includes('text/plain'));

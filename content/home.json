@@ -1,6 +1,8 @@
 {
   "en": {
-    "tagline": "Different screens. One shared picture.",
+    "seoTitle": "Screens Together: Video Wall & Scrolling Text",
+    "seoDescription": "Create a video wall or scrolling sign with nearby iPhone, iPad, Mac and Apple TV screens. Arrange displays for events, exhibitions and temporary signage.",
+    "tagline": "Video walls. Scrolling signs. Event displays.",
     "skip": "Skip to content",
     "workflow": "From nearby screens to a shared canvas.",
     "steps": [
@@ -40,11 +42,13 @@
     "closing": "Your screens already have something in common.",
     "closingText": "Give them one picture to share.",
     "free": "Free app. Check the App Store listing for current availability.",
-    "intro": "Turn nearby iPhone, iPad, Mac and Apple TV displays into a shared canvas for scrolling text or local video.",
+    "intro": "Build a video wall or scrolling-text sign with nearby iPhone, iPad, Mac and Apple TV screens for events, exhibitions and temporary displays.",
     "setup": "How it works"
   },
   "zh-Hans": {
-    "tagline": "各有屏幕，共享画面。",
+    "seoTitle": "Screens Together 视频墙与滚动字幕",
+    "seoDescription": "用附近的 iPhone、iPad、Mac 和 Apple TV 创建视频墙或滚动文字招牌。排列并校准屏幕，播放本地视频与字幕，适合活动、展览和展位展示。",
+    "tagline": "视频墙、滚动字幕与活动展示。",
     "skip": "跳到正文",
     "workflow": "从几块屏幕，到一块画布。",
     "steps": [
@@ -62,9 +66,9 @@
       ]
     ],
     "facts": [
-      "滚动文字与本地视频",
+      "字幕与本地视频",
       "附近连接，无需账号",
-      "混合尺寸与横竖屏"
+      "混合尺寸与方向"
     ],
     "illustration": "跨屏布局示意图，非真实设备测试照片。",
     "macHeading": "一台 Mac，也能组成多屏画布。",
@@ -84,11 +88,13 @@
     "closing": "让已有的屏幕，一起派上用场。",
     "closingText": "从一段文字，或一段视频开始。",
     "free": "App 免费。实际上架情况以 App Store 页面为准。",
-    "intro": "将附近的 iPhone、iPad、Mac 和 Apple TV 组合起来，跨屏展示滚动文字或本地视频。",
+    "intro": "把附近的 iPhone、iPad、Mac 和 Apple TV 拼成视频墙，跨屏播放滚动字幕或本地视频，用于活动、展览与临时招牌。",
     "setup": "设置方法"
   },
   "zh-Hant": {
-    "tagline": "各有螢幕，共享畫面。",
+    "seoTitle": "Screens Together 螢幕牆與跑馬燈字幕",
+    "seoDescription": "用附近的 iPhone、iPad、Mac 和 Apple TV 建立螢幕牆或跑馬燈招牌。排列並校準螢幕，播放本機影片與字幕，適合活動、展覽和攤位展示。",
+    "tagline": "螢幕牆、跑馬燈字幕與活動看板。",
     "skip": "跳到正文",
     "workflow": "從幾塊螢幕，到一塊畫布。",
     "steps": [
@@ -106,9 +112,9 @@
       ]
     ],
     "facts": [
-      "捲動文字與本機影片",
+      "字幕與本機影片",
       "附近連接，無需帳號",
-      "混合尺寸與螢幕方向"
+      "混合尺寸與方向"
     ],
     "illustration": "跨螢幕版面示意圖，非真實裝置測試照片。",
     "macHeading": "一台 Mac，也能組成多螢幕畫布。",
@@ -128,11 +134,13 @@
     "closing": "讓已有的螢幕，一起派上用場。",
     "closingText": "從一段文字，或一段影片開始。",
     "free": "App 免費。實際上架情況以 App Store 頁面為準。",
-    "intro": "將附近的 iPhone、iPad、Mac 和 Apple TV 組合起來，跨螢幕展示捲動文字或本機影片。",
+    "intro": "把附近的 iPhone、iPad、Mac 和 Apple TV 組成螢幕牆，跨螢幕播放跑馬燈字幕或本機影片，用於活動、展覽與臨時招牌。",
     "setup": "設定方法"
   },
   "es-ES": {
-    "tagline": "Distintas pantallas. Una imagen compartida.",
+    "seoTitle": "Screens Together: Videowall y texto en movimiento",
+    "seoDescription": "Crea un videowall o un cartel de texto con iPhone, iPad, Mac y Apple TV cercanos. Organiza las pantallas para eventos, exposiciones y demostraciones.",
+    "tagline": "Videowalls y carteles para eventos.",
     "skip": "Ir al contenido",
     "workflow": "De varias pantallas a un lienzo compartido.",
     "steps": [
@@ -172,11 +180,13 @@
     "closing": "Dale un uso compartido a tus pantallas.",
     "closingText": "Empieza con un mensaje o un vídeo.",
     "free": "App gratuita. Consulta la disponibilidad actual en el App Store.",
-    "intro": "Combina iPhone, iPad, Mac y Apple TV cercanos para mostrar texto en movimiento o vídeo local en varias pantallas.",
+    "intro": "Reparte vídeos locales o texto en movimiento entre iPhone, iPad, Mac y Apple TV cercanos para eventos, exposiciones y carteles temporales.",
     "setup": "Cómo funciona"
   },
   "fr-FR": {
-    "tagline": "Des écrans différents. Une image partagée.",
+    "seoTitle": "Screens Together : mur vidéo et texte défilant",
+    "seoDescription": "Créez un mur vidéo ou un panneau défilant avec des iPhone, iPad, Mac et Apple TV proches. Disposez les écrans pour vos événements, expositions et démonstrations.",
+    "tagline": "Murs vidéo et affichage événementiel.",
     "skip": "Aller au contenu",
     "workflow": "De plusieurs écrans à une toile commune.",
     "steps": [
@@ -216,11 +226,13 @@
     "closing": "Vos écrans ont une image à partager.",
     "closingText": "Commencez par un message ou une vidéo.",
     "free": "App gratuite. Consultez sa disponibilité actuelle sur l’App Store.",
-    "intro": "Réunissez les écrans de vos iPhone, iPad, Mac et Apple TV pour afficher du texte défilant ou une vidéo locale.",
+    "intro": "Répartissez vidéos locales ou texte défilant sur des iPhone, iPad, Mac et Apple TV proches pour vos événements, expositions et panneaux temporaires.",
     "setup": "Mode d’emploi"
   },
   "de-DE": {
-    "tagline": "Verschiedene Bildschirme. Ein gemeinsames Bild.",
+    "seoTitle": "Screens Together: Videowand und Laufschrift",
+    "seoDescription": "Erstelle eine Videowand oder ein Laufschrift-Schild mit nahen iPhones, iPads, Macs und Apple TVs. Ordne Displays für Events, Ausstellungen und Demos an.",
+    "tagline": "Videowände und Anzeigen für Events.",
     "skip": "Zum Inhalt",
     "workflow": "Aus einzelnen Bildschirmen wird eine Leinwand.",
     "steps": [
@@ -260,11 +272,13 @@
     "closing": "Gib deinen Bildschirmen ein gemeinsames Bild.",
     "closingText": "Beginne mit einer Nachricht oder einem Video.",
     "free": "Kostenlose App. Die aktuelle Verfügbarkeit steht im App Store.",
-    "intro": "Verbinde iPhone, iPad, Mac und Apple TV zu einer gemeinsamen Anzeige für Lauftext oder lokale Videos.",
+    "intro": "Verteile lokale Videos oder Laufschrift auf nahe iPhone-, iPad-, Mac- und Apple-TV-Bildschirme für Events, Ausstellungen und temporäre Schilder.",
     "setup": "So geht’s"
   },
   "ja": {
-    "tagline": "それぞれの画面に、ひとつの映像を。",
+    "seoTitle": "Screens Together：ビデオウォールとスクロール文字",
+    "seoDescription": "iPhone、iPad、Mac、Apple TV を組み合わせてビデオウォールやスクロール文字の案内を作成。近くの画面を配置し、イベント、展示、デモに活用できます。",
+    "tagline": "ビデオウォール、スクロール文字、イベント案内。",
     "skip": "本文へ移動",
     "workflow": "いくつかの画面を、ひとつのキャンバスに。",
     "steps": [
@@ -304,11 +318,13 @@
     "closing": "手元の画面で、ひとつの映像を。",
     "closingText": "文字や動画から始めましょう。",
     "free": "無料の App です。提供状況は App Store で確認してください。",
-    "intro": "近くの iPhone、iPad、Mac、Apple TV を組み合わせて、スクロール文字やローカル動画をひとつの画面のように表示。",
+    "intro": "近くの iPhone、iPad、Mac、Apple TV でローカル動画やスクロール文字を分割表示。イベント、展示、一時的な案内に使えます。",
     "setup": "設定方法"
   },
   "ko": {
-    "tagline": "서로 다른 화면, 하나의 장면.",
+    "seoTitle": "Screens Together: 비디오 월과 흐르는 문구",
+    "seoDescription": "가까운 iPhone, iPad, Mac, Apple TV로 비디오 월이나 흐르는 문구 안내판을 만드세요. 화면을 배치해 행사, 전시, 부스 데모에 활용할 수 있습니다.",
+    "tagline": "비디오 월, 흐르는 문구, 행사 안내.",
     "skip": "본문으로 이동",
     "workflow": "여러 화면을 하나의 캔버스로.",
     "steps": [
@@ -348,7 +364,7 @@
     "closing": "이미 가진 화면으로 함께 보여주세요.",
     "closingText": "텍스트나 동영상 하나로 시작하세요.",
     "free": "무료 앱입니다. 현재 제공 여부는 App Store에서 확인하세요.",
-    "intro": "주변 iPhone, iPad, Mac, Apple TV를 연결해 흐르는 텍스트나 로컬 동영상을 여러 화면에 나누어 보여주세요.",
+    "intro": "주변 iPhone, iPad, Mac, Apple TV 화면에 로컬 비디오나 흐르는 문구를 나누어 표시해 행사, 전시, 임시 안내판에 활용하세요.",
     "setup": "설정 방법"
   }
 }
