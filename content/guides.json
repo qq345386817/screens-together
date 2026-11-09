@@ -1,0 +1,170 @@
+{
+  "en": {
+    "casesTitle": "Start with the screens you have",
+    "casesIntro": "Choose a small, concrete setup before arranging a larger display wall. Each device shows a different region of the same message or video.",
+    "examplesTitle": "Two practical screen-wall setups",
+    "cases": [
+      {
+        "id": "text-sign",
+        "title": "A two-screen scrolling sign",
+        "overview": "Use an iPhone and an iPad for a welcome message, event schedule or booth sign. The iPhone hosts the room and also shows part of the text.",
+        "linkLabel": "Set up a two-screen sign",
+        "steps": [
+          "On the iPhone, open Host a Room, choose Text and enter a short message. Select 2 screens and a layout that matches the devices before creating the room.",
+          "On the iPad, open the Display page and join the nearby room. Approve its request on the iPhone if the room requires approval.",
+          "Assign the two screen positions and their orientations. Start with a simple message so you can check which part belongs on each device, then adjust gaps and crop offsets.",
+          "Start playback on the iPhone. To pause or close the room, tap its playing screen to reveal navigation and return to Host Room."
+        ],
+        "result": "Both devices show their assigned parts of one scrolling message. For an iPhone or iPad host, count the host itself in the total: this example uses 2 screens, not 1."
+      },
+      {
+        "id": "video-wall",
+        "title": "A local video wall for an exhibition",
+        "overview": "Split a locally playable video across nearby devices for an exhibition or product demo. Prepare the file on the host and complete its transfer before playback.",
+        "linkLabel": "Prepare a local video wall",
+        "steps": [
+          "On an iPhone or iPad host, select Video and import a file that plays locally. Set the total number of participating screens, including the host, and choose the layout before creating the room.",
+          "Join the room from each display and approve requests where required. Apple TV can join as a receiver; keep the iPhone, iPad or Mac host running.",
+          "Assign each screen its physical position and orientation, then wait until the video has finished transferring to the joined displays. Adjust gaps and crop offsets to line up the picture.",
+          "Start playback and watch a complete loop on the actual devices. Check the image across screen boundaries and try pause and resume before using it at the event."
+        ],
+        "result": "Each screen plays its assigned region of the selected file. This is not whole-desktop mirroring or playback of protected streaming services; shared-timeline coordination is not hardware frame lock."
+      },
+      {
+        "id": "mac",
+        "title": "Try a screen wall on one Mac",
+        "overview": "Keep the controller in one window and join from separate Display Node windows. Only the joined display windows occupy positions in the wall.",
+        "linkLabel": "Follow the Mac multi-window steps"
+      }
+    ],
+    "checklistTitle": "Before you press Play",
+    "checklist": [
+      "Keep the host room open and confirm that every intended display has joined and been approved.",
+      "Check the screen count: an iPhone or iPad host counts as a screen; a Mac controller window does not.",
+      "Match assignments to the physical arrangement and verify each screen's orientation, gap and crop offset.",
+      "For video, wait for transfer to finish on the joined displays rather than starting as soon as the room appears.",
+      "Run the actual content and device combination before the event, including a full video loop and a pause/resume check."
+    ],
+    "limits": "The iPhone/iPad layout picker allows up to 20 screens for text or 6 for video. These are configuration limits, not a guarantee of tested simultaneous-device capacity or frame-perfect synchronization.",
+    "troubleshootingTitle": "Check a display problem in this order",
+    "troubleshooting": [
+      {
+        "title": "The room does not appear",
+        "checks": [
+          "Confirm the host room is open and the devices are nearby. Try the same local Wi-Fi network and avoid guest networks that isolate devices.",
+          "Check Local Network access on each device. After restoring permission in Settings, return to the app and retry discovery; an empty room list alone does not prove permission was denied."
+        ]
+      },
+      {
+        "title": "A screen shows the wrong part of the picture",
+        "checks": [
+          "Check the assigned position before moving any device. Reassigning a position changes the content shown on that screen.",
+          "Compare orientation, gap and crop offset against the physical arrangement, then replay a short message or recognizable frame."
+        ]
+      },
+      {
+        "title": "A joined display is blank during video playback",
+        "checks": [
+          "Check that the host approved the display, assigned it a screen position and finished transferring the selected video.",
+          "Confirm the selected file plays locally. Screens Together does not provide a streaming catalog or mirror protected video from another app."
+        ]
+      },
+      {
+        "title": "Playback timing differs between devices",
+        "checks": [
+          "Test the same content, network and device arrangement you will use at the event, including repeated loops.",
+          "Shared-timeline playback is not guaranteed hardware frame lock. If the result is unsuitable, pause the demo and use a simpler arrangement or scrolling text."
+        ]
+      }
+    ],
+    "downloadTitle": "Get Screens Together",
+    "downloadText": "Install the app on each participating device. Check the App Store listing for current availability.",
+    "relatedTitle": "Related pages",
+    "homeLabel": "Screen-wall examples and product overview",
+    "supportLabel": "Contact support with your device and room details"
+  },
+  "zh-Hans": {
+    "casesTitle": "从手边的屏幕开始",
+    "casesIntro": "先用一个明确的小组合试播，再安排更大的显示墙。每台设备显示同一段文字或视频中分配给自己的区域。",
+    "examplesTitle": "两个可以照着操作的多屏组合",
+    "cases": [
+      {
+        "id": "text-sign",
+        "title": "双屏滚动字幕招牌",
+        "overview": "用一台 iPhone 和一台 iPad 展示欢迎语、活动日程或展位提示。iPhone 创建房间，同时参与显示文字。",
+        "linkLabel": "设置双屏滚动招牌",
+        "steps": [
+          "在 iPhone 打开主控房间，选择文字并输入一句简短内容。创建房间前选择 2 块屏幕，以及符合设备摆放的布局。",
+          "在 iPad 打开显示屏页面，加入附近的房间。房间要求审批时，在 iPhone 批准加入请求。",
+          "分配两块屏幕的位置和横竖方向。先用简短文字确认各设备对应的画面，再调整间距和裁切偏移。",
+          "在 iPhone 开始播放。需要暂停或关闭房间时，轻点播放画面显示导航，再返回主控房间操作。"
+        ],
+        "result": "两台设备分别显示同一条滚动字幕中的对应部分。iPhone 或 iPad 主控自身也要计入总数，因此这里选择 2 块屏幕，而不是 1 块。"
+      },
+      {
+        "id": "video-wall",
+        "title": "展览中的本地视频墙",
+        "overview": "将可在本地播放的视频分配到附近的多台设备，用于展览或产品演示。先在主控准备文件，等待传输完成后再播放。",
+        "linkLabel": "准备本地视频墙",
+        "steps": [
+          "在 iPhone 或 iPad 主控选择视频，导入可在本地播放的文件。创建房间前设置屏幕总数和布局，总数包括主控本身。",
+          "从各显示设备加入房间，并按需批准请求。Apple TV 可以作为接收端加入；播放期间保持 iPhone、iPad 或 Mac 主控运行。",
+          "按实际摆放分配各屏幕的位置和方向，等待视频向加入的显示设备传输完成，再校准间距与裁切偏移。",
+          "开始播放，在实际设备上观察完整的一轮视频。正式展示前检查跨屏边界，并试一次暂停和继续播放。"
+        ],
+        "result": "每块屏幕播放所选文件中分配给自己的区域。这不是整个桌面的镜像，也不用于播放受保护的流媒体；共享时间线协调不等于硬件级逐帧锁定。"
+      },
+      {
+        "id": "mac",
+        "title": "在一台 Mac 上试用多屏画布",
+        "overview": "一个窗口做主控，其他 Display Node 窗口加入房间。只有加入的显示窗口占用显示墙中的位置，主控窗口不占位置。",
+        "linkLabel": "查看 Mac 多窗口操作步骤"
+      }
+    ],
+    "checklistTitle": "点击播放前，逐项确认",
+    "checklist": [
+      "保持主控房间开启，确认计划使用的显示设备都已加入，并完成需要的审批。",
+      "核对屏幕数量：iPhone 或 iPad 主控算一块屏幕，Mac 主控窗口不算显示屏幕。",
+      "确认屏幕映射与实际摆放一致，并检查每个位置的横竖方向、间距和裁切偏移。",
+      "视频模式下，等待加入的显示设备完成文件传输，不要刚看到房间就立即播放。",
+      "活动前用实际内容和设备组合试播；视频至少观察完整的一轮，并检查暂停和继续播放。"
+    ],
+    "limits": "iPhone/iPad 的布局设置最多可选择 20 块文字屏幕或 6 块视频屏幕。这是配置上限，不代表已经验证的同时连接容量，也不保证逐帧精确同步。",
+    "troubleshootingTitle": "按这个顺序排查显示问题",
+    "troubleshooting": [
+      {
+        "title": "找不到房间",
+        "checks": [
+          "确认主控房间已开启，设备彼此在附近。先尝试连接同一本地 Wi-Fi，避免使用开启设备隔离的访客网络。",
+          "检查各设备的本地网络访问权限。在系统设置恢复权限后，回到 App 重新查找；列表为空本身不能证明用户拒绝了权限。"
+        ]
+      },
+      {
+        "title": "屏幕显示的画面区域不对",
+        "checks": [
+          "先检查该屏幕被分配的位置。重新分配映射即可改变它显示的内容，不必先搬动设备。",
+          "对照实体摆放检查横竖方向、间距与裁切偏移，再用简短字幕或容易辨认的画面试播。"
+        ]
+      },
+      {
+        "title": "设备已加入，但视频画面空白",
+        "checks": [
+          "确认主控已批准设备加入、为它分配显示位置，并完成所选视频的传输。",
+          "确认文件可在本地播放。Screens Together 不提供流媒体目录，也不会镜像其他 App 中受保护的视频。"
+        ]
+      },
+      {
+        "title": "不同设备的播放时间有偏差",
+        "checks": [
+          "用正式展示时的内容、网络和设备组合检查实际效果，包括多次循环播放。",
+          "共享时间线不保证硬件级逐帧锁定。如果效果不适合现场需求，应暂停演示，尝试更简单的组合或滚动文字。"
+        ]
+      }
+    ],
+    "downloadTitle": "下载 Screens Together",
+    "downloadText": "每台参与设备都需要安装 App；具体上架情况以 App Store 页面为准。",
+    "relatedTitle": "继续查看",
+    "homeLabel": "多屏使用场景与产品介绍",
+    "supportLabel": "提供设备和房间信息，联系技术支持"
+  }
+}

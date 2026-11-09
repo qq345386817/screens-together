@@ -6,6 +6,7 @@ import { renderHome, enhanceShared } from './home.mjs';
 
 const copy = JSON.parse(read('content/help.json'));
 const homeCopy = JSON.parse(read('content/home.json'));
+const guideCopy = JSON.parse(read('content/guides.json'));
 const versionedAsset = file => `/${file}?v=${createHash('sha256').update(read(file)).digest('hex').slice(0,12)}`;
 const navigationSource = versionedAsset('scripts/navigation.js');
 const today = new Date().toISOString().slice(0, 10);
@@ -15,6 +16,7 @@ const section = (id, title, content) => `<section id="${id}"><h2>${escape(title)
 for (const locale of [...locales, 'en-US']) {
   const language = locale === 'en-US' ? 'en' : locale;
   const words = copy[language];
+  const guide = guideCopy[language];
   for (const page of pages) {
     const file = source(locale, page);
     const doc = document(file);
@@ -49,13 +51,25 @@ for (const locale of [...locales, 'en-US']) {
       panel.childNodes = panel.childNodes.filter(node => node.tagName !== 'section');
       const index = panel.childNodes.findIndex(node => node.tagName === 'div' && attr(node, 'class') === 'download-strip');
       const faq = words.faq.map(([question, answer]) => `<h3>${escape(question)}</h3>${paragraph(answer)}`).join('\n');
+      const examples = guide ? guide.cases.filter(item => item.steps).map(item => `<article class="worked-example" id="${escape(item.id)}"><h3>${escape(item.title)}</h3>${paragraph(item.overview)}<ol>${item.steps.map(step => `<li>${escape(step)}</li>`).join('')}</ol>${paragraph(item.result)}</article>`).join('') : '';
       insert(panel,
         section('setup', words.setupTitle, `<ol>${words.steps.map(step => `<li>${escape(step)}</li>`).join('')}</ol>`) +
+        (guide ? section('examples', guide.examplesTitle, examples) : '') +
         section('mac', words.macTitle, paragraph(words.mac)) +
         section('apple-tv', words.tvTitle, paragraph(words.tv)) +
+        (guide ? section('before-playback', guide.checklistTitle, `<ul>${guide.checklist.map(item => `<li>${escape(item)}</li>`).join('')}</ul>${paragraph(guide.limits)}`) +
+          section('troubleshooting', guide.troubleshootingTitle, guide.troubleshooting.map(item => `<h3>${escape(item.title)}</h3><ul>${item.checks.map(check => `<li>${escape(check)}</li>`).join('')}</ul>`).join('')) : '') +
         section('questions', words.faqTitle, faq), index);
       panel.childNodes = panel.childNodes.filter(node => attr(node, 'class') !== 'article-toc');
-      insert(panel, `<nav class="article-toc" aria-label="${escape(words.faqTitle)}">${[["setup", words.setupTitle], ["mac", words.macTitle], ["apple-tv", words.tvTitle], ["questions", words.faqTitle]].map(([id, title]) => `<a href="#${id}">${escape(title)}</a>`).join('')}</nav>`, panel.childNodes.indexOf(lead) + 1);
+      const sections = [["setup", words.setupTitle], ...(guide ? [["examples", guide.examplesTitle]] : []), ["mac", words.macTitle], ["apple-tv", words.tvTitle], ...(guide ? [["before-playback", guide.checklistTitle], ["troubleshooting", guide.troubleshootingTitle]] : []), ["questions", words.faqTitle]];
+      insert(panel, `<nav class="article-toc" aria-label="${escape(words.faqTitle)}">${sections.map(([id, title]) => `<a href="#${id}">${escape(title)}</a>`).join('')}</nav>`, panel.childNodes.indexOf(lead) + 1);
+      panel.childNodes = panel.childNodes.filter(node => attr(node, 'class') !== 'related-guides');
+      if (guide) insert(panel, `<nav class="related-guides" aria-label="${escape(guide.relatedTitle)}"><a href="${route(language, 'index.html')}#use-cases">${escape(guide.homeLabel)}</a><a href="${route(language, 'support.html')}">${escape(guide.supportLabel)}</a></nav>`);
+      if (guide) {
+        const download = find(panel, 'div', 'class', 'download-strip');
+        setText(find(download, 'strong'), guide.downloadTitle);
+        setText(find(download, 'p'), guide.downloadText);
+      }
       for (const node of walk(head).filter(node => node.tagName === 'meta' && (attr(node, 'name') === 'description' || attr(node, 'property') === 'og:description'))) setAttr(node, 'content', words.summary);
     }
     if (page === 'support.html') {
@@ -66,12 +80,12 @@ for (const locale of [...locales, 'en-US']) {
       for (const node of walk(head).filter(node => node.tagName === 'meta' && (attr(node, 'name') === 'description' || attr(node, 'property') === 'og:description'))) setAttr(node, 'content', words.supportSummary);
     }
     if (page === 'index.html') {
-      renderHome(doc, locale, words, homeCopy[language]);
+      renderHome(doc, locale, words, homeCopy[language], guide);
       setText(find(head, 'title'), homeCopy[language].seoTitle);
       setAttr(find(head, 'meta', 'property', 'og:title'), 'content', homeCopy[language].seoTitle);
       for (const node of walk(head).filter(node => node.tagName === 'meta' && (attr(node, 'name') === 'description' || attr(node, 'property') === 'og:description'))) setAttr(node, 'content', homeCopy[language].seoDescription);
     }
-    enhanceShared(doc, locale, homeCopy[language], navigationSource);
+    enhanceShared(doc, locale, page, homeCopy[language], navigationSource);
     const titleNode = find(head, 'title');
     setText(titleNode, text(titleNode).replaceAll('ScreensTogether', 'Screens Together'));
     for (const node of walk(head).filter(node => node.tagName === 'meta' && ['og:title', 'og:site_name'].includes(attr(node, 'property')))) setAttr(node, 'content', attr(node, 'content').replaceAll('ScreensTogether', 'Screens Together'));

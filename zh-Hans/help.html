@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
   <link rel="manifest" href="/favicon/site.webmanifest">
-  <link rel="stylesheet" href="/style/tokens.css?v=5efa607ebbe1"><link rel="stylesheet" href="/style/base.css?v=fc9b10502cb1">
+  <link rel="stylesheet" href="/style/tokens.css?v=5efa607ebbe1"><link rel="stylesheet" href="/style/base.css?v=a750a3d6cd8a">
   <title>帮助 - Screens Together</title>
 
   <link rel="describedby" href="/llms.txt" type="text/plain">
@@ -43,11 +43,14 @@
     </header>
     <section class="article-panel" id="main-content" tabindex="-1">
       <h1>帮助</h1>
-      <p class="lead">Screens Together 将附近的 iPhone、iPad、Mac 和 Apple TV 组成视频墙或滚动文字招牌。先选择本地内容，再连接显示设备、分配位置并开始播放。</p><nav class="article-toc" aria-label="常见问题与排查"><a href="#setup">在 iPhone 或 iPad 上创建主控房间</a><a href="#mac">在一台 Mac 上使用多个窗口</a><a href="#apple-tv">从 Apple TV 加入</a><a href="#questions">常见问题与排查</a></nav>
+      <p class="lead">Screens Together 将附近的 iPhone、iPad、Mac 和 Apple TV 组成视频墙或滚动文字招牌。先选择本地内容，再连接显示设备、分配位置并开始播放。</p><nav class="article-toc" aria-label="常见问题与排查"><a href="#setup">在 iPhone 或 iPad 上创建主控房间</a><a href="#examples">两个可以照着操作的多屏组合</a><a href="#mac">在一台 Mac 上使用多个窗口</a><a href="#apple-tv">从 Apple TV 加入</a><a href="#before-playback">点击播放前，逐项确认</a><a href="#troubleshooting">按这个顺序排查显示问题</a><a href="#questions">常见问题与排查</a></nav>
 
 <section id="setup"><h2>在 iPhone 或 iPad 上创建主控房间</h2><ol><li>打开主控房间，选择文字或导入可在本地播放的视频，并在创建房间前设置屏幕数量和布局。</li><li>iPhone 或 iPad 主控本身也算一块屏幕。本机播放选择 1 块屏幕，多设备播放时把所有参与设备计入总数。</li><li>创建房间。其他设备打开显示屏页面，选择附近的房间加入；需要审批时，在主控上批准请求。</li><li>在主控上分配各屏幕的位置和横竖方向，根据实际摆放校准间距与裁切偏移。调整映射即可改变各设备显示的画面，无需搬动设备。</li><li>等待显示设备加入、视频传输完成后开始播放。主控会自动切到显示屏页面。轻点播放画面显示导航，返回主控房间即可暂停或关闭房间。</li></ol></section>
+<section id="examples"><h2>两个可以照着操作的多屏组合</h2><article class="worked-example" id="text-sign"><h3>双屏滚动字幕招牌</h3><p>用一台 iPhone 和一台 iPad 展示欢迎语、活动日程或展位提示。iPhone 创建房间，同时参与显示文字。</p><ol><li>在 iPhone 打开主控房间，选择文字并输入一句简短内容。创建房间前选择 2 块屏幕，以及符合设备摆放的布局。</li><li>在 iPad 打开显示屏页面，加入附近的房间。房间要求审批时，在 iPhone 批准加入请求。</li><li>分配两块屏幕的位置和横竖方向。先用简短文字确认各设备对应的画面，再调整间距和裁切偏移。</li><li>在 iPhone 开始播放。需要暂停或关闭房间时，轻点播放画面显示导航，再返回主控房间操作。</li></ol><p>两台设备分别显示同一条滚动字幕中的对应部分。iPhone 或 iPad 主控自身也要计入总数，因此这里选择 2 块屏幕，而不是 1 块。</p></article><article class="worked-example" id="video-wall"><h3>展览中的本地视频墙</h3><p>将可在本地播放的视频分配到附近的多台设备，用于展览或产品演示。先在主控准备文件，等待传输完成后再播放。</p><ol><li>在 iPhone 或 iPad 主控选择视频，导入可在本地播放的文件。创建房间前设置屏幕总数和布局，总数包括主控本身。</li><li>从各显示设备加入房间，并按需批准请求。Apple TV 可以作为接收端加入；播放期间保持 iPhone、iPad 或 Mac 主控运行。</li><li>按实际摆放分配各屏幕的位置和方向，等待视频向加入的显示设备传输完成，再校准间距与裁切偏移。</li><li>开始播放，在实际设备上观察完整的一轮视频。正式展示前检查跨屏边界，并试一次暂停和继续播放。</li></ol><p>每块屏幕播放所选文件中分配给自己的区域。这不是整个桌面的镜像，也不用于播放受保护的流媒体；共享时间线协调不等于硬件级逐帧锁定。</p></article></section>
 <section id="mac"><h2>在一台 Mac 上使用多个窗口</h2><p>原生 Mac 的 Host Controller 会自动广播房间。通过“文件 &gt; 新建窗口”打开第二个窗口，选择 Display Node 加入房间。只有一个显示窗口时选择 1 x 1 布局。主控窗口不占显示位置，每个加入的 Display Node 窗口算一块屏幕。批准加入后，在主控的工具栏中点击 Play，也可以让其他实体设备加入。</p></section>
 <section id="apple-tv"><h2>从 Apple TV 加入</h2><p>Apple TV 是显示接收端，不能创建房间。在 iPhone、iPad 或 Mac 上保持主控房间开启，再从 Apple TV 加入、批准请求，由主控开始播放。iPhone 或 iPad 加一台 Apple TV 时选 2 块屏幕；Mac 主控仅连接 Apple TV 作为显示端时选 1 x 1。</p></section>
+<section id="before-playback"><h2>点击播放前，逐项确认</h2><ul><li>保持主控房间开启，确认计划使用的显示设备都已加入，并完成需要的审批。</li><li>核对屏幕数量：iPhone 或 iPad 主控算一块屏幕，Mac 主控窗口不算显示屏幕。</li><li>确认屏幕映射与实际摆放一致，并检查每个位置的横竖方向、间距和裁切偏移。</li><li>视频模式下，等待加入的显示设备完成文件传输，不要刚看到房间就立即播放。</li><li>活动前用实际内容和设备组合试播；视频至少观察完整的一轮，并检查暂停和继续播放。</li></ul><p>iPhone/iPad 的布局设置最多可选择 20 块文字屏幕或 6 块视频屏幕。这是配置上限，不代表已经验证的同时连接容量，也不保证逐帧精确同步。</p></section>
+<section id="troubleshooting"><h2>按这个顺序排查显示问题</h2><h3>找不到房间</h3><ul><li>确认主控房间已开启，设备彼此在附近。先尝试连接同一本地 Wi-Fi，避免使用开启设备隔离的访客网络。</li><li>检查各设备的本地网络访问权限。在系统设置恢复权限后，回到 App 重新查找；列表为空本身不能证明用户拒绝了权限。</li></ul><h3>屏幕显示的画面区域不对</h3><ul><li>先检查该屏幕被分配的位置。重新分配映射即可改变它显示的内容，不必先搬动设备。</li><li>对照实体摆放检查横竖方向、间距与裁切偏移，再用简短字幕或容易辨认的画面试播。</li></ul><h3>设备已加入，但视频画面空白</h3><ul><li>确认主控已批准设备加入、为它分配显示位置，并完成所选视频的传输。</li><li>确认文件可在本地播放。Screens Together 不提供流媒体目录，也不会镜像其他 App 中受保护的视频。</li></ul><h3>不同设备的播放时间有偏差</h3><ul><li>用正式展示时的内容、网络和设备组合检查实际效果，包括多次循环播放。</li><li>共享时间线不保证硬件级逐帧锁定。如果效果不适合现场需求，应暂停演示，尝试更简单的组合或滚动文字。</li></ul></section>
 <section id="questions"><h2>常见问题与排查</h2><h3>这是 AirPlay 或桌面镜像吗？</h3><p>不是。ScreensTogether 将选定的文字或视频拆分到各屏幕的显示区域，不会镜像整个桌面、其他 App 或受保护的流媒体服务。</p>
 <h3>需要账号或互联网服务吗？</h3><p>本地房间无需账号或云服务。每台设备均需安装 App，保持设备在附近，并允许本地网络访问。建议连接同一本地 Wi-Fi；访客网络的设备隔离可能阻止发现房间。</p>
 <h3>可以混用不同尺寸和横竖方向的屏幕吗？</h3><p>可以。为每块连接的屏幕分配位置和方向，再按实际摆放校准间距及裁切偏移。屏幕映射能改变分配的画面，不必移动实体设备。</p>
@@ -56,9 +59,9 @@
 <h3>Screens Together 适合哪些用途？</h3><p>可用滚动文字或本地视频制作活动欢迎招牌、展览画面和展位演示。每块屏幕显示共享画面中分配给自己的部分。本地房间不是远程云端标牌服务。</p>
 <h3>Apple TV 可以单独创建房间吗？</h3><p>不可以。Apple TV 是显示接收端，需要附近的 iPhone、iPad 或 Mac 作为主控，内容、布局和播放均由主控设置。iPhone 或 iPad 主控本身也算一块屏幕。</p>
 <h3>拒绝本地网络权限后如何恢复？</h3><p>在 iPhone 或 iPad 的“设置 &gt; 隐私与安全性 &gt; 本地网络”中，为 Screens Together 打开访问权限。支持该设置的 Mac 可在系统设置的同名页面操作。回到 App 后重新查找房间；系统可能不会再次弹出授权提示。</p></section>
-<div class="download-strip"><div><strong>下载 ScreensTogether</strong><p>用同一个 App 创建 Host 房间，或让附近设备作为屏幕 Tile 加入。</p></div><a class="button primary compact" href="https://apps.apple.com/app/id6673916351"><img class="store-icon" src="/images/app-store-icon.svg" alt="">App Store 页面</a></div>
-    </section>
-    <footer class="footer-bar"><span>© 2026 Peter Luo. Screens Together.</span><div class="footer-links"><a href="/zh-Hans/support">支持</a><a href="/zh-Hans/privacy-policy">隐私</a></div></footer>
+<div class="download-strip"><div><strong>下载 Screens Together</strong><p>每台参与设备都需要安装 App；具体上架情况以 App Store 页面为准。</p></div><a class="button primary compact" href="https://apps.apple.com/app/id6673916351"><img class="store-icon" src="/images/app-store-icon.svg" alt="">App Store 页面</a></div>
+    <nav class="related-guides" aria-label="继续查看"><a href="/zh-Hans/#use-cases">多屏使用场景与产品介绍</a><a href="/zh-Hans/support">提供设备和房间信息，联系技术支持</a></nav></section>
+    <footer class="footer-bar"><nav class="language-links" aria-label="Language"><a href="/help">English</a><a href="/zh-Hans/help" aria-current="page">简体中文</a><a href="/zh-Hant/help">繁體中文</a><a href="/es-ES/help">Español</a><a href="/fr-FR/help">Français</a><a href="/de-DE/help">Deutsch</a><a href="/ja/help">日本語</a><a href="/ko/help">한국어</a></nav><span>© 2026 Peter Luo. Screens Together.</span><div class="footer-links"><a href="/zh-Hans/support">支持</a><a href="/zh-Hans/privacy-policy">隐私</a></div></footer>
   </main>
 
 <script src="/scripts/navigation.js?v=abe46aadcf8a" defer=""></script>

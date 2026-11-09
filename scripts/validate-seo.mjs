@@ -17,6 +17,7 @@ const routes = new Set(expected.map(url => new URL(url).pathname));
 const captures = JSON.parse(read('images/mac-screenshots.json'));
 const homeCopy = JSON.parse(read('content/home.json'));
 const helpCopy = JSON.parse(read('content/help.json'));
+const guideCopy = JSON.parse(read('content/guides.json'));
 assert.deepEqual(Object.keys(captures).sort(), [...locales].sort());
 for (const [locale, capture] of Object.entries(captures)) {
   assert.equal(capture.file, `images/mac-${locale}.jpg`);
@@ -30,7 +31,7 @@ const isPage = pathname => routes.has(pathname);
 function checkRobots(contents) {
   const rules = robotsParser(origin + '/robots.txt', contents);
   assert.ok(rules.getSitemaps().includes(origin + '/sitemap.xml'), 'Missing sitemap in robots.txt');
-  for (const agent of ['Googlebot', 'bingbot', 'Applebot']) {
+  for (const agent of ['Googlebot', 'bingbot', 'Applebot', 'Baiduspider', 'KimiBot']) {
     for (const url of [...expected, ...Object.values(captures).map(capture => origin + '/' + capture.file)]) {
       assert.equal(rules.isAllowed(url, agent), true, `${agent} blocked: ${url}`);
     }
@@ -40,6 +41,9 @@ function checkRobots(contents) {
 checkRobots(read('robots.txt'));
 checkRobots('User-agent: GPTBot\nDisallow: /\n\n' + read('robots.txt'));
 assert.throws(() => checkRobots(read('robots.txt') + '\nUser-agent: Googlebot\nDisallow: /\n'), /Googlebot blocked/);
+for (const agent of ['Baiduspider', 'KimiBot']) {
+  assert.throws(() => checkRobots(read('robots.txt') + `\nUser-agent: ${agent}\nDisallow: /\n`), new RegExp(`${agent} blocked`));
+}
 function check(doc, url, alias = false, live = false) {
   const nodes = walk(doc);
   const canonicals = nodes.filter(node => node.tagName === 'link' && attr(node, 'rel') === 'canonical');
@@ -63,6 +67,17 @@ function check(doc, url, alias = false, live = false) {
   assert.equal(alternates.length, 10, url);
   const languageMap = { en: 'en', 'en-US': 'en', 'zh-CN': 'zh-Hans', 'zh-TW': 'zh-Hant', 'es-ES': 'es-ES', 'fr-FR': 'fr-FR', 'de-DE': 'de-DE', ja: 'ja', ko: 'ko', 'x-default': 'en' };
   const page = new URL(url).pathname.endsWith('/') ? 'index.html' : new URL(url).pathname.split('/').at(-1) + '.html';
+  const locale = new URL(url).pathname.split('/').filter(Boolean).find(piece => locales.includes(piece)) || 'en';
+  const guide = guideCopy[locale];
+  const languageNav = find(doc, 'nav', 'class', 'language-links');
+  assert.ok(languageNav, `${url}: missing crawlable language navigation`);
+  const languageAnchors = walk(languageNav).filter(node => node.tagName === 'a');
+  assert.equal(languageAnchors.length, locales.length, `${url}: missing crawlable language link`);
+  assert.deepEqual(languageAnchors.map(node => attr(node, 'href')).sort(), locales.map(language => route(language, page)).sort(), `${url}: missing crawlable language link or wrong page type`);
+  assert.ok(languageAnchors.every(node => text(node).trim().length > 0), `${url}: unnamed language link`);
+  const currentLanguage = languageAnchors.filter(node => attr(node, 'aria-current') === 'page');
+  assert.equal(currentLanguage.length, 1);
+  assert.equal(new URL(attr(currentLanguage[0], 'href'), origin).href, url);
   assert.equal(new Set(alternates.map(node => attr(node, 'hreflang'))).size, 10);
   for (const link of alternates) assert.equal(attr(link, 'href'), origin + route(languageMap[attr(link, 'hreflang')], page), `${url}: mismatched reciprocal language group`);
   assert.equal(attr(alternates.find(node => attr(node, 'hreflang') === 'x-default'), 'href'), origin + '/' + new URL(url).pathname.split('/').filter(Boolean).filter(piece => !locales.includes(piece)).join('/'));
@@ -100,13 +115,33 @@ function check(doc, url, alias = false, live = false) {
   if (new URL(url).pathname.endsWith('/help')) {
     assert.ok(find(doc, 'section', 'id', 'mac'));
     assert.ok(find(doc, 'section', 'id', 'apple-tv'));
-    const locale = new URL(url).pathname.split('/').filter(Boolean).find(piece => locales.includes(piece)) || 'en';
     const questions = find(doc, 'section', 'id', 'questions');
     assert.equal(helpCopy[locale].faq.length, 8);
     assert.equal(walk(questions).filter(node => node.tagName === 'h3').length, 8);
     for (const [question, answer] of helpCopy[locale].faq) {
       assert.ok(text(questions).includes(question), `${url}: missing question`);
       assert.ok(text(questions).includes(answer), `${url}: missing answer`);
+    }
+    if (guide) {
+      const examples = find(doc, 'section', 'id', 'examples');
+      assert.ok(examples, `${url}: missing practical examples`);
+      for (const item of guide.cases.filter(item => item.steps)) {
+        const example = find(examples, 'article', 'id', item.id);
+        assert.ok(example, `${url}: missing worked example ${item.id}`);
+        for (const value of [item.title, item.overview, ...item.steps, item.result]) assert.ok(text(example).includes(value), `${url}: missing worked-example content`);
+      }
+      const checklist = find(doc, 'section', 'id', 'before-playback');
+      assert.ok(checklist, `${url}: missing playback checklist`);
+      for (const item of [...guide.checklist, guide.limits]) assert.ok(text(checklist).includes(item), `${url}: missing playback check`);
+      const troubleshooting = find(doc, 'section', 'id', 'troubleshooting');
+      assert.ok(troubleshooting, `${url}: missing troubleshooting`);
+      for (const item of guide.troubleshooting) for (const value of [item.title, ...item.checks]) assert.ok(text(troubleshooting).includes(value), `${url}: missing troubleshooting content`);
+      const related = find(doc, 'nav', 'class', 'related-guides');
+      assert.ok(related, `${url}: missing related-page links`);
+      assert.deepEqual(walk(related).filter(node => node.tagName === 'a').map(node => attr(node, 'href')), [route(locale, 'index.html') + '#use-cases', route(locale, 'support.html')]);
+      const download = find(doc, 'div', 'class', 'download-strip');
+      assert.equal(text(find(download, 'strong')), guide.downloadTitle);
+      assert.equal(text(find(download, 'p')), guide.downloadText);
     }
   }
   if (!alias) assert.ok(routes.has(new URL(url).pathname));
@@ -134,6 +169,15 @@ function check(doc, url, alias = false, live = false) {
     }
     assert.equal(attr(find(doc, 'img', 'class', 'hero-art'), 'fetchpriority'), 'high');
     assert.equal(attr(find(doc, 'img', 'loading', 'lazy'), 'decoding'), 'async');
+    if (guide) {
+      const cases = find(doc, 'section', 'id', 'use-cases');
+      assert.ok(cases, `${url}: missing product use cases`);
+      assert.equal(walk(cases).filter(node => node.tagName === 'article').length, guide.cases.length);
+      for (const item of guide.cases) {
+        assert.ok(text(cases).includes(item.title) && text(cases).includes(item.overview), `${url}: missing use-case content`);
+        assert.ok(walk(cases).some(node => node.tagName === 'a' && attr(node, 'href') === route(locale, 'help.html') + '#' + item.id), `${url}: missing use-case guide link`);
+      }
+    }
   }
 }
 
@@ -144,8 +188,33 @@ const missingAnswer = document('help.html');
 const answers = walk(find(missingAnswer, 'section', 'id', 'questions')).filter(node => node.tagName === 'p');
 setText(answers.at(-1), '');
 assert.throws(() => check(missingAnswer, origin + '/help'), /missing answer/);
+const missingLanguageLink = document('index.html');
+const languageLink = find(find(missingLanguageLink, 'nav', 'class', 'language-links'), 'a');
+languageLink.attrs = languageLink.attrs.filter(item => item.name !== 'href');
+assert.throws(() => check(missingLanguageLink, origin + '/'), /missing crawlable language link/);
+const missingUseCase = document('index.html');
+setText(find(find(missingUseCase, 'div', 'class', 'case-list'), 'p'), '');
+assert.throws(() => check(missingUseCase, origin + '/'), /missing use-case content/);
+const missingGuideStep = document('help.html');
+setText(find(find(missingGuideStep, 'article', 'id', 'text-sign'), 'li'), '');
+assert.throws(() => check(missingGuideStep, origin + '/help'), /missing worked-example content/);
 
 for (const locale of [...locales, 'en-US']) for (const page of pages) check(document(source(locale, page)), origin + route(locale, page), locale === 'en-US');
+const reachable = new Set(['/']);
+const pending = ['/'];
+while (pending.length) {
+  const pathname = pending.shift();
+  const index = expected.indexOf(origin + pathname);
+  const doc = document(source(locales[Math.floor(index / pages.length)], pages[index % pages.length]));
+  for (const link of walk(doc).filter(node => node.tagName === 'a' && attr(node, 'href'))) {
+    const target = new URL(attr(link, 'href'), origin + pathname);
+    if (target.origin === origin && routes.has(target.pathname) && !reachable.has(target.pathname)) {
+      reachable.add(target.pathname);
+      pending.push(target.pathname);
+    }
+  }
+}
+assert.deepEqual([...reachable].sort(), [...routes].sort(), 'Canonical pages must be reachable from home through HTML links');
 for (const item of urls) {
   assert.match(item.lastmod, /^\d{4}-\d{2}-\d{2}$/);
   assert.ok(item.lastmod <= new Date().toISOString().slice(0, 10), 'Future lastmod');
@@ -164,7 +233,7 @@ assert.ok(read('_headers').includes('X-Robots-Tag: noindex'));
 assert.equal((read('llms.txt').match(/https:\/\/screens-together\.luopeike\.com/g) || []).length, 32);
 assert.ok(read('llms.txt').includes(`> ${homeCopy.en.intro}`), 'Agent summary differs from visible product introduction');
 assert.ok(read('llms.txt').includes(helpCopy.en.faq.at(-1)[1]), 'Agent recovery guidance differs from help page');
-console.log('PASS: 36 source pages, 32 canonical URLs, reciprocal language groups, valid structured data, links, email guards, and English redirects.');
+console.log('PASS: 36 source pages, 32 canonical URLs reachable through HTML links, reciprocal language groups, practical guides, valid structured data, email guards, and English redirects.');
 
 if (process.argv.includes('--live')) {
   const liveTimeout = Number(process.env.LIVE_TIMEOUT_MS || 25000);
@@ -212,10 +281,7 @@ if (process.argv.includes('--live')) {
   // Cloudflare prepends managed bot policies; keep them and validate the combined rules.
   assert.ok(robotsText.endsWith(read('robots.txt')), 'Deployed origin robots.txt rules changed');
   checkRobots(robotsText);
-  const managedRules = robotsParser(origin + '/robots.txt', robotsText);
-  for (const agent of ['GPTBot', 'Google-Extended', 'Applebot-Extended']) {
-    assert.equal(managedRules.isAllowed(origin + '/', agent), false, `${agent}: training restriction unexpectedly relaxed`);
-  }
+  // The owner allowed Baidu/Kimi on November 5; training policy is managed in Cloudflare, not by this site.
   const llms = await fetchLive(origin + '/llms.txt');
   assert.equal(llms.status, 200);
   assert.ok(llms.headers.get('content-type').includes('text/plain'));

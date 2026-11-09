@@ -1,11 +1,11 @@
-import { find, attr, insert, route, escape, setAttr, walk, read } from './site.mjs';
+import { find, attr, insert, route, escape, setAttr, walk, read, text } from './site.mjs';
 
 const e = escape;
 const store = 'https://apps.apple.com/app/id6673916351';
 const captures = JSON.parse(read('images/mac-screenshots.json'));
 const action = label => `<a class="button primary" href="${store}"><img class="store-icon" src="/images/app-store-icon.svg" width="22" height="22" alt="">${e(label)}</a>`;
 
-export function renderHome(doc, locale, words, home) {
+export function renderHome(doc, locale, words, home, guide) {
   const main = find(doc, 'main');
   const header = find(main, 'header');
   const footer = find(main, 'footer');
@@ -27,6 +27,9 @@ export function renderHome(doc, locale, words, home) {
       <ol class="steps">${home.steps.map(([title, body], index) => `<li><span class="step-number" aria-hidden="true">0${index + 1}</span><h3>${e(title)}</h3><p>${e(body)}</p></li>`).join('')}</ol>
       <a class="text-link" href="${help}#setup">${e(words.setupTitle)} <span aria-hidden="true">→</span></a>
     </section>
+    ${guide ? `<section class="section use-cases" id="use-cases" aria-labelledby="cases-title"><h2 id="cases-title">${e(guide.casesTitle)}</h2><p class="section-intro">${e(guide.casesIntro)}</p>
+      <div class="case-list">${guide.cases.map(item => `<article><h3>${e(item.title)}</h3><p>${e(item.overview)}</p><a class="text-link" href="${help}#${e(item.id)}">${e(item.linkLabel)} <span aria-hidden="true">→</span></a></article>`).join('')}</div>
+    </section>` : ''}
     <section class="section mac-story" aria-labelledby="mac-title"><div class="section-heading"><h2 id="mac-title">${e(home.macHeading)}</h2><p>${e(home.macIntro)}</p><a class="text-link" href="${help}#mac">${e(home.roleLinks[1])} <span aria-hidden="true">→</span></a></div>
       <figure class="product-shot"><img src="/${capture.file}?v=${capture.sha256.slice(0,12)}" alt="${e(home.screenshot)}" width="${capture.width}" height="${capture.height}" loading="lazy" decoding="async"><figcaption>${e(home.screenshot)}</figcaption></figure>
     </section>
@@ -36,7 +39,7 @@ export function renderHome(doc, locale, words, home) {
   `, 1);
 }
 
-export function enhanceShared(doc, locale, home, navigationSource) {
+export function enhanceShared(doc, locale, page, home, navigationSource) {
   const header = find(doc, 'header');
   const brand = find(header, 'a', 'class', 'brand');
   for (const child of brand.childNodes.filter(node => node.nodeName === '#text')) child.value = 'Screens Together';
@@ -47,6 +50,14 @@ export function enhanceShared(doc, locale, home, navigationSource) {
   const select = find(header, 'select');
   select.attrs = select.attrs.filter(item => item.name !== 'onchange');
   setAttr(select, 'data-language-switch', '');
+  const footer = find(doc, 'footer');
+  footer.childNodes = footer.childNodes.filter(node => attr(node, 'class') !== 'language-links');
+  const currentPath = route(locale, page);
+  const options = walk(select).filter(node => node.tagName === 'option');
+  insert(footer, `<nav class="language-links" aria-label="${e(attr(select, 'aria-label'))}">${options.map(option => {
+    const href = attr(option, 'value');
+    return `<a href="${e(href)}"${href === currentPath ? ' aria-current="page"' : ''}>${e(text(option))}</a>`;
+  }).join('')}</nav>`, 0);
   const body = find(doc, 'body');
   if (!find(body, 'a', 'class', 'skip-link')) insert(body, `<a class="skip-link" href="#main-content">${e(home.skip)}</a>`, 0);
   const panel = find(doc, 'section', 'class', 'article-panel');
@@ -56,5 +67,5 @@ export function enhanceShared(doc, locale, home, navigationSource) {
   else insert(body, `<script src="${navigationSource}" defer></script>`);
   const theme = find(doc, 'meta', 'name', 'theme-color');
   if (theme) setAttr(theme, 'content', '#ffffff');
-  for (const node of walk(find(doc, 'footer')).filter(node => node.nodeName === '#text' && node.value.includes('ScreensTogether'))) node.value = node.value.replaceAll('ScreensTogether', 'Screens Together');
+  for (const node of walk(footer).filter(node => node.nodeName === '#text' && node.value.includes('ScreensTogether'))) node.value = node.value.replaceAll('ScreensTogether', 'Screens Together');
 }
