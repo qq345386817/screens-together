@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
   <link rel="manifest" href="/favicon/site.webmanifest">
-  <link rel="stylesheet" href="/style/tokens.css?v=5efa607ebbe1"><link rel="stylesheet" href="/style/base.css?v=a750a3d6cd8a">
+  <link rel="stylesheet" href="/style/tokens.css?v=a76adb7e47e2"><link rel="stylesheet" href="/style/base.css?v=1055d6d2f990">
   <title>Screens Together : mur vidéo et texte défilant</title>
 
   <link rel="describedby" href="/llms.txt" type="text/plain">
@@ -40,26 +40,186 @@
       <nav class="site-nav" aria-label="Primary"><a class="active" href="/fr-FR/" aria-current="page">Accueil</a><a href="/fr-FR/help">Aide</a><a href="/fr-FR/support">Support</a><a href="/fr-FR/privacy-policy">Confidentialité</a></nav>
       <div class="language-switcher"><select aria-label="Language" data-language-switch=""><option value="/">English</option><option value="/zh-Hans/">简体中文</option><option value="/zh-Hant/">繁體中文</option><option value="/es-ES/">Español</option><option value="/fr-FR/" selected="">Français</option><option value="/de-DE/">Deutsch</option><option value="/ja/">日本語</option><option value="/ko/">한국어</option></select></div>
     </header>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <div class="ambient-backdrop" aria-hidden="true">
+      <div class="ambient-glow ambient-glow--teal"></div>
+      <div class="ambient-glow ambient-glow--warm"></div>
+    </div>
+
     <section class="hero" id="main-content" tabindex="-1" aria-labelledby="product-title">
-      <img class="hero-art" src="/images/shared-canvas.jpg" width="1536" height="1024" fetchpriority="high" alt="">
-      <div class="hero-copy"><h1 id="product-title">Screens Together</h1><p class="tagline">Murs vidéo et affichage événementiel.</p><p class="lead">Répartissez vidéos locales ou texte défilant sur des iPhone, iPad, Mac et Apple TV proches pour vos événements, expositions et panneaux temporaires.</p>
-        <div class="actions"><a class="button primary" href="https://apps.apple.com/app/id6673916351"><img class="store-icon" src="/images/app-store-icon.svg" width="22" height="22" alt="">Fiche App Store</a><a class="button secondary" href="#how-it-works">Mode d’emploi<span aria-hidden="true"> ↓</span></a></div>
-      </div><p class="image-note">Disposition conceptuelle des écrans, pas une photo de test réel.</p>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">iPhone · iPad · Mac · Apple TV</p>
+          <h1 id="product-title">Screens Together</h1>
+          <p class="tagline">Murs vidéo et affichage événementiel.<span class="tagline-wave" aria-hidden="true"><i></i></span></p>
+          <p class="lead">Répartissez vidéos locales ou texte défilant sur des iPhone, iPad, Mac et Apple TV proches pour vos événements, expositions et panneaux temporaires.</p>
+          <div class="actions"><a class="button primary" href="https://apps.apple.com/app/id6673916351"><img class="store-icon" src="/images/app-store-icon.svg" width="22" height="22" alt="">Fiche App Store</a><a class="button secondary" href="#live-demo">Essayer la démo<span aria-hidden="true"> ↓</span></a></div>
+          <ul class="benefits"><li><span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4" width="15" height="12" rx="2.5" stroke="currentColor" stroke-width="1.6"></rect><path d="M6 10h8M11.5 7.5 14 10l-2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>Texte défilant et vidéo locale</span></li><li><span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4.2 8.4a8.2 8.2 0 0 1 11.6 0M6.8 11a4.6 4.6 0 0 1 6.4 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle cx="10" cy="14" r="1.5" fill="currentColor"></circle></svg></span><span>Salons à proximité, sans compte</span></li><li><span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4.5" width="4.8" height="11" rx="1.4" stroke="currentColor" stroke-width="1.5"></rect><rect x="9" y="6.5" width="8.5" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"></rect></svg></span><span>Tailles et orientations variées</span></li></ul>
+        </div>
+        <figure class="hero-stage">
+          <div class="hero-frame">
+            <img class="hero-art" src="/images/shared-canvas.jpg" width="1536" height="1024" fetchpriority="high" alt="">
+            <div class="hero-slice-hud" aria-hidden="true">
+              <span class="slice-pill">Écran 1 · Hôte</span>
+              <span class="slice-pill slice-pill--wide">Écran 2 · Paysage</span>
+              <span class="slice-pill">Écran 3 · Affichage</span>
+            </div>
+          </div>
+          <figcaption class="image-note">Disposition conceptuelle des écrans, pas une photo de test réel.</figcaption>
+        </figure>
+      </div>
     </section>
-    <ul class="benefits"><li>Texte défilant et vidéo locale</li><li>Salons à proximité, sans compte</li><li>Tailles et orientations variées</li></ul>
-    <section class="section workflow" id="how-it-works" aria-labelledby="workflow-title"><h2 id="workflow-title">De plusieurs écrans à une toile commune.</h2>
-      <ol class="steps"><li><span class="step-number" aria-hidden="true">01</span><h3>Préparez le contenu</h3><p>Choisissez du texte défilant ou une vidéo locale. Définissez les écrans et la disposition avant de créer le salon.</p></li><li><span class="step-number" aria-hidden="true">02</span><h3>Connectez les écrans</h3><p>Rejoignez le salon à proximité, approuvez les écrans, puis attribuez les positions et orientations.</p></li><li><span class="step-number" aria-hidden="true">03</span><h3>Lancez la lecture</h3><p>Calibrez les espaces et le recadrage. Attendez la fin du transfert vidéo avant de lancer la lecture.</p></li></ol>
+
+    <section class="section band band--studio" id="live-demo" aria-labelledby="demo-title" data-demo-root="">
+      <div class="section-heading section-heading--centered" data-reveal="">
+        <p class="eyebrow">Aperçu interactif</p>
+        <h2 id="demo-title">Une toile partagée sur plusieurs écrans.</h2>
+        <p class="section-intro">Basculez entre texte défilant et mur vidéo, ajustez l’écart des bordures ou affichez les repères de recadrage directement ici.</p>
+      </div>
+
+      <div class="demo-shell" data-reveal="" style="--reveal-delay:90ms">
+        <div class="demo-toolbar">
+          <div class="segmented" role="group" aria-label="Aperçu interactif">
+            <button type="button" class="seg-btn is-active" data-demo-mode="text" aria-pressed="true">Texte défilant</button>
+            <button type="button" class="seg-btn" data-demo-mode="video" aria-pressed="false">Mur vidéo</button>
+          </div>
+          <div class="segmented" role="group" aria-label="Disposition">
+            <button type="button" class="seg-btn" data-demo-preset="two" aria-pressed="false">Panneau 2 écrans</button>
+            <button type="button" class="seg-btn is-active" data-demo-preset="three" aria-pressed="true">Mur mixte</button>
+            <button type="button" class="seg-btn" data-demo-preset="mac" aria-pressed="false">Fenêtres Mac</button>
+          </div>
+          <button type="button" class="play-toggle" data-demo-play="" data-label-play="Lecture" data-label-pause="Pause" aria-pressed="false"><span class="play-dot" aria-hidden="true"></span><span data-demo-play-text="">Pause</span></button>
+        </div>
+
+        <div class="demo-stage" data-demo-stage="" data-mode="text" data-preset="three" data-style="neon">
+          <div class="demo-wall" data-demo-wall="">
+
+              <button type="button" class="sim-device sim-device--a is-selected" data-sim-device="0" data-orientation="Portrait" data-window-label="Fenêtre 1" data-window-role="Nœud d’affichage">
+                <span class="sim-screen">
+                  <canvas class="sim-canvas" data-sim-canvas="" aria-hidden="true"></canvas>
+                  <span class="sim-fallback" aria-hidden="true"><span>BIENVENUE SUR SCREENS TOGETHER  ·  DÉMO EN DIRECT  ·  HALL B</span></span>
+                </span>
+                <span class="sim-tag" data-sim-tag="">Écran 1 · Hôte</span>
+              </button>
+
+              <button type="button" class="sim-device sim-device--b" data-sim-device="1" data-orientation="Paysage" data-window-label="Fenêtre 2" data-window-role="Nœud d’affichage">
+                <span class="sim-screen">
+                  <canvas class="sim-canvas" data-sim-canvas="" aria-hidden="true"></canvas>
+                  <span class="sim-fallback" aria-hidden="true"><span>BIENVENUE SUR SCREENS TOGETHER  ·  DÉMO EN DIRECT  ·  HALL B</span></span>
+                </span>
+                <span class="sim-tag" data-sim-tag="">Écran 2 · Paysage</span>
+              </button>
+
+              <button type="button" class="sim-device sim-device--c" data-sim-device="2" data-orientation="Portrait" data-window-label="Fenêtre 3" data-window-role="Nœud d’affichage">
+                <span class="sim-screen">
+                  <canvas class="sim-canvas" data-sim-canvas="" aria-hidden="true"></canvas>
+                  <span class="sim-fallback" aria-hidden="true"><span>BIENVENUE SUR SCREENS TOGETHER  ·  DÉMO EN DIRECT  ·  HALL B</span></span>
+                </span>
+                <span class="sim-tag" data-sim-tag="">Écran 3 · Affichage</span>
+              </button>
+
+          </div>
+          <p class="demo-readout" data-demo-readout="">Cliquez sur un écran pour voir sa zone de la toile.</p>
+        </div>
+
+        <div class="demo-controls">
+          <div class="demo-control demo-control--message" data-demo-text-only="">
+            <label for="demo-message">Message</label>
+            <input id="demo-message" type="text" maxlength="96" placeholder="BIENVENUE SUR SCREENS TOGETHER  ·  DÉMO EN DIRECT  ·  HALL B" data-default-value="BIENVENUE SUR SCREENS TOGETHER  ·  DÉMO EN DIRECT  ·  HALL B" data-demo-input="">
+            <div class="preset-chips" role="group" aria-label="Message">
+              <button type="button" class="preset-chip is-active" data-demo-msg-preset="BIENVENUE SUR SCREENS TOGETHER  ·  DÉMO EN DIRECT  ·  HALL B" aria-pressed="true">BIENVENUE SUR SCREENS TOGETHER  ·  DÉMO EN DIRECT  ·  HALL B</button><button type="button" class="preset-chip" data-demo-msg-preset="SALON DESIGN 2026  ·  CONFÉRENCE À 10H00" aria-pressed="false">SALON DESIGN 2026  ·  CONFÉRENCE À 10H00</button><button type="button" class="preset-chip" data-demo-msg-preset="EXPOSITION  ·  AFFICHAGE MULTI-ÉCRAN" aria-pressed="false">EXPOSITION  ·  AFFICHAGE MULTI-ÉCRAN</button>
+            </div>
+          </div>
+          <div class="demo-control" data-demo-text-only="">
+            <span class="control-label">Style de texte</span>
+            <div class="style-pills" role="group" aria-label="Style de texte">
+              <button type="button" class="pill-btn" data-demo-style="classic" aria-pressed="false">Classique</button><button type="button" class="pill-btn is-active" data-demo-style="neon" aria-pressed="true">Néon</button><button type="button" class="pill-btn" data-demo-style="rainbow" aria-pressed="false">Arc-en-ciel</button><button type="button" class="pill-btn" data-demo-style="led" aria-pressed="false">LED</button><button type="button" class="pill-btn" data-demo-style="pulse" aria-pressed="false">Impulsion</button>
+            </div>
+          </div>
+          <div class="demo-control demo-control--sliders">
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="demo-speed">Vitesse</label>
+                <output for="demo-speed" data-demo-speed-out="">120 pt/s</output>
+              </div>
+              <input id="demo-speed" type="range" min="40" max="240" step="10" data-default-value="120" data-demo-speed="">
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="demo-gap">Écart bordures</label>
+                <output for="demo-gap" data-demo-gap-out="">18 px</output>
+              </div>
+              <input id="demo-gap" type="range" min="0" max="42" step="2" data-default-value="18" data-demo-gap="">
+            </div>
+            <label class="toggle-chip">
+              <input type="checkbox" checked="" data-demo-comp="">
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span>Compenser les bordures</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <p class="demo-footnote">Simulation interactive du découpage d’écran et de la compensation des bordures.</p>
+    </section>
+
+    <section class="section workflow" id="how-it-works" aria-labelledby="workflow-title">
+      <div class="section-heading" data-reveal="">
+        <p class="eyebrow">01 — 03</p>
+        <h2 id="workflow-title">De plusieurs écrans à une toile commune.</h2>
+      </div>
+      <ol class="steps"><li class="step-card" data-reveal="" style="--reveal-delay:0ms"><div class="step-top"><span class="step-number" aria-hidden="true">01</span><svg class="step-svg" viewBox="0 0 148 56" fill="none" aria-hidden="true"><rect x="2" y="6" width="66" height="44" rx="9" fill="#f2f9fa" stroke="#c9d9dc"></rect><text x="14" y="34" fill="#087f8c" font-size="14" font-weight="800" font-family="system-ui, sans-serif">Aa</text><rect x="36" y="23" width="24" height="4.5" rx="2" fill="#087f8c" fill-opacity="0.35"></rect><rect x="36" y="31" width="16" height="4" rx="2" fill="#087f8c" fill-opacity="0.18"></rect><rect x="78" y="6" width="66" height="44" rx="9" fill="#0b222d"></rect><polygon points="106,20 106,36 120,28" fill="#ffc75a"></polygon></svg></div><h3>Préparez le contenu</h3><p>Choisissez du texte défilant ou une vidéo locale. Définissez les écrans et la disposition avant de créer le salon.</p></li><li class="step-card" data-reveal="" style="--reveal-delay:90ms"><div class="step-top"><span class="step-number" aria-hidden="true">02</span><svg class="step-svg" viewBox="0 0 148 56" fill="none" aria-hidden="true"><rect x="6" y="8" width="26" height="40" rx="5" fill="#f2f9fa" stroke="#087f8c" stroke-width="1.5"></rect><rect x="46" y="14" width="56" height="34" rx="6" fill="#27d3c6" fill-opacity="0.16" stroke="#087f8c" stroke-width="1.5"></rect><rect x="116" y="10" width="26" height="38" rx="5" fill="#f2f9fa" stroke="#087f8c" stroke-width="1.5"></rect><path d="M32 28h14M102 28h14" stroke="#087f8c" stroke-width="1.5" stroke-dasharray="3 3"></path><circle cx="19" cy="28" r="3" fill="#27d3c6"></circle><circle cx="74" cy="31" r="3.5" fill="#087f8c"></circle><circle cx="129" cy="29" r="3" fill="#ffc75a"></circle></svg></div><h3>Connectez les écrans</h3><p>Rejoignez le salon à proximité, approuvez les écrans, puis attribuez les positions et orientations.</p></li><li class="step-card" data-reveal="" style="--reveal-delay:180ms"><div class="step-top"><span class="step-number" aria-hidden="true">03</span><svg class="step-svg" viewBox="0 0 148 56" fill="none" aria-hidden="true"><rect x="6" y="8" width="38" height="28" rx="5" fill="#087f8c" fill-opacity="0.16" stroke="#087f8c" stroke-width="1.4"></rect><rect x="55" y="8" width="38" height="28" rx="5" fill="#27d3c6" fill-opacity="0.22" stroke="#087f8c" stroke-width="1.4"></rect><rect x="104" y="8" width="38" height="28" rx="5" fill="#ffc75a" fill-opacity="0.28" stroke="#087f8c" stroke-width="1.4"></rect><rect x="6" y="44" width="136" height="4" rx="2" fill="#d9e7ea"></rect><rect x="6" y="44" width="90" height="4" rx="2" fill="#087f8c"></rect><circle cx="96" cy="46" r="4.5" fill="#ffc75a" stroke="#0b222d" stroke-width="1.4"></circle></svg></div><h3>Lancez la lecture</h3><p>Calibrez les espaces et le recadrage. Attendez la fin du transfert vidéo avant de lancer la lecture.</p></li></ol>
       <a class="text-link" href="/fr-FR/help#setup">Configurer un hôte sur iPhone ou iPad <span aria-hidden="true">→</span></a>
     </section>
 
-    <section class="section mac-story" aria-labelledby="mac-title"><div class="section-heading"><h2 id="mac-title">Un Mac. Plusieurs fenêtres d’affichage.</h2><p>Gardez le contrôleur dans une fenêtre et rejoignez le salon depuis d’autres fenêtres d’affichage. Attribuez une partie de la toile à chacune sans déplacer d’appareil.</p><a class="text-link" href="/fr-FR/help#mac">Configurer les fenêtres Mac <span aria-hidden="true">→</span></a></div>
-      <figure class="product-shot"><img src="/images/mac-fr-FR.jpg?v=a4dca4579f9a" alt="Interface réelle du contrôleur macOS" width="1052" height="804" loading="lazy" decoding="async"><figcaption>Interface réelle du contrôleur macOS</figcaption></figure>
+    <section class="section mac-story band band--tint" aria-labelledby="mac-title">
+      <div class="mac-layout">
+        <div class="section-heading" data-reveal="">
+          <p class="eyebrow">macOS</p>
+          <h2 id="mac-title">Un Mac. Plusieurs fenêtres d’affichage.</h2>
+          <p>Gardez le contrôleur dans une fenêtre et rejoignez le salon depuis d’autres fenêtres d’affichage. Attribuez une partie de la toile à chacune sans déplacer d’appareil.</p>
+          <ul class="mac-callouts"><li>État du salon et écrans connectés</li><li>Tuiles égales, mur physique et attribution</li><li>Styles de texte, vitesse et lecture</li></ul>
+          <a class="text-link" href="/fr-FR/help#mac">Configurer les fenêtres Mac <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="product-shot" data-reveal="" style="--reveal-delay:110ms">
+          <div class="shot-plinth">
+            <img src="/images/mac-fr-FR.jpg?v=a4dca4579f9a" alt="Interface réelle du contrôleur macOS" width="1052" height="804" loading="lazy" decoding="async">
+          </div>
+          <figcaption>Interface réelle du contrôleur macOS</figcaption>
+        </figure>
+      </div>
     </section>
-    <section class="section" id="platforms" aria-labelledby="platform-title"><h2 id="platform-title">Une app, des rôles différents</h2><div class="platforms"><article><h3>iPhone / iPad</h3><p>Hôte ou écran. L’iPhone ou l’iPad hôte compte aussi comme un écran.</p><a class="text-link" href="/fr-FR/help#setup">Configurer iPhone / iPad <span aria-hidden="true">→</span></a></article><article><h3>Mac</h3><p>Un contrôleur séparé. Chaque fenêtre d’affichage connectée occupe une position.</p><a class="text-link" href="/fr-FR/help#mac">Configurer les fenêtres Mac <span aria-hidden="true">→</span></a></article><article><h3>Apple TV</h3><p>Un récepteur d’affichage. Rejoint un salon créé sur iPhone, iPad ou Mac.</p><a class="text-link" href="/fr-FR/help#apple-tv">Configurer Apple TV <span aria-hidden="true">→</span></a></article></div></section>
-    <section class="section home-faq" id="questions" aria-labelledby="faq-title"><h2 id="faq-title">À savoir avant de commencer.</h2><div class="questions"><details><summary>Faut-il un compte ou internet ?</summary><p>Les salles locales n’exigent ni compte ni cloud. Installez l’app sur chaque appareil, gardez-les proches et autorisez le réseau local. Le même Wi-Fi est recommandé ; l’isolation des clients peut empêcher la découverte.</p></details><details><summary>Est-ce AirPlay ou une copie du bureau ?</summary><p>Non. ScreensTogether répartit le texte ou la vidéo sélectionné en zones attribuées. L’app ne copie pas tout le bureau, d’autres apps ou des services de streaming protégés.</p></details><details><summary>La synchronisation à l’image près est-elle garantie ?</summary><p>La lecture suit une chronologie commune, sans verrouillage matériel garanti. Le résultat dépend des appareils, de la vidéo et du réseau. Testez et calibrez le montage avant l’événement ; les limites de disposition ne garantissent pas une capacité simultanée validée.</p></details></div><a class="text-link" href="/fr-FR/help#questions">Questions et dépannage <span aria-hidden="true">→</span></a></section>
-    <section class="section closing"><div><h2>Vos écrans ont une image à partager.</h2><p>Commencez par un message ou une vidéo.</p></div><div><a class="button primary" href="https://apps.apple.com/app/id6673916351"><img class="store-icon" src="/images/app-store-icon.svg" width="22" height="22" alt="">Fiche App Store</a><p class="availability">App gratuite. Consultez sa disponibilité actuelle sur l’App Store.</p></div></section>
+
+    <section class="section band band--tint" id="platforms" aria-labelledby="platform-title">
+      <div class="section-heading" data-reveal="">
+        <h2 id="platform-title">Une app, des rôles différents</h2>
+      </div>
+      <div class="platforms"><article class="platform-card" data-reveal="" style="--reveal-delay:0ms"><div class="platform-head"><span class="platform-icon" aria-hidden="true"><svg class="platform-svg" viewBox="0 0 32 32" fill="none"><rect x="3" y="6" width="10" height="20" rx="2.5" stroke="currentColor" stroke-width="1.7"></rect><rect x="16" y="10" width="13" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7"></rect><circle cx="8" cy="22.5" r="1" fill="currentColor"></circle></svg></span><span class="role-badge">Hôte ou écran</span></div><h3>iPhone / iPad</h3><p>Hôte ou écran. L’iPhone ou l’iPad hôte compte aussi comme un écran.</p><a class="text-link" href="/fr-FR/help#setup">Configurer iPhone / iPad <span aria-hidden="true">→</span></a></article><article class="platform-card" data-reveal="" style="--reveal-delay:90ms"><div class="platform-head"><span class="platform-icon" aria-hidden="true"><svg class="platform-svg" viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="24" height="16" rx="2.8" stroke="currentColor" stroke-width="1.7"></rect><path d="M11 26h10M16 22v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path><rect x="7.5" y="9.5" width="7" height="9" rx="1.4" fill="currentColor" fill-opacity="0.18"></rect><rect x="17" y="9.5" width="7.5" height="9" rx="1.4" fill="#27d3c6" fill-opacity="0.5"></rect></svg></span><span class="role-badge">Contrôleur + fenêtres</span></div><h3>Mac</h3><p>Un contrôleur séparé. Chaque fenêtre d’affichage connectée occupe une position.</p><a class="text-link" href="/fr-FR/help#mac">Configurer les fenêtres Mac <span aria-hidden="true">→</span></a></article><article class="platform-card" data-reveal="" style="--reveal-delay:180ms"><div class="platform-head"><span class="platform-icon" aria-hidden="true"><svg class="platform-svg" viewBox="0 0 32 32" fill="none"><rect x="3" y="6" width="26" height="16" rx="2.8" stroke="currentColor" stroke-width="1.7"></rect><rect x="10" y="25" width="12" height="2.8" rx="1.4" fill="currentColor" fill-opacity="0.35"></rect><path d="M13.5 11.5 19.5 14l-6 2.5v-5Z" fill="currentColor"></path></svg></span><span class="role-badge">Récepteur d’affichage</span></div><h3>Apple TV</h3><p>Un récepteur d’affichage. Rejoint un salon créé sur iPhone, iPad ou Mac.</p><a class="text-link" href="/fr-FR/help#apple-tv">Configurer Apple TV <span aria-hidden="true">→</span></a></article></div>
+    </section>
+
+    <section class="section home-faq" id="questions" aria-labelledby="faq-title">
+      <div class="faq-intro" data-reveal="">
+        <h2 id="faq-title">À savoir avant de commencer.</h2>
+        <a class="text-link" href="/fr-FR/help#questions">Questions et dépannage <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="questions" data-reveal="" style="--reveal-delay:90ms"><details><summary>Faut-il un compte ou internet ?</summary><p>Les salles locales n’exigent ni compte ni cloud. Installez l’app sur chaque appareil, gardez-les proches et autorisez le réseau local. Le même Wi-Fi est recommandé ; l’isolation des clients peut empêcher la découverte.</p></details><details><summary>Est-ce AirPlay ou une copie du bureau ?</summary><p>Non. ScreensTogether répartit le texte ou la vidéo sélectionné en zones attribuées. L’app ne copie pas tout le bureau, d’autres apps ou des services de streaming protégés.</p></details><details><summary>La synchronisation à l’image près est-elle garantie ?</summary><p>La lecture suit une chronologie commune, sans verrouillage matériel garanti. Le résultat dépend des appareils, de la vidéo et du réseau. Testez et calibrez le montage avant l’événement ; les limites de disposition ne garantissent pas une capacité simultanée validée.</p></details></div>
+    </section>
+
+    <section class="section band band--cta closing">
+      <div class="closing-card" data-reveal="">
+        <div class="closing-copy">
+          <h2>Vos écrans ont une image à partager.</h2>
+          <p>Commencez par un message ou une vidéo.</p>
+        </div>
+        <div class="closing-cta">
+          <a class="button primary" href="https://apps.apple.com/app/id6673916351"><img class="store-icon" src="/images/app-store-icon.svg" width="22" height="22" alt="">Fiche App Store</a>
+          <p class="availability">App gratuite. Consultez sa disponibilité actuelle sur l’App Store.</p>
+        </div>
+      </div>
+    </section>
   <footer class="footer-bar"><nav class="language-links" aria-label="Language"><a href="/">English</a><a href="/zh-Hans/">简体中文</a><a href="/zh-Hant/">繁體中文</a><a href="/es-ES/">Español</a><a href="/fr-FR/" aria-current="page">Français</a><a href="/de-DE/">Deutsch</a><a href="/ja/">日本語</a><a href="/ko/">한국어</a></nav><span>© 2026 Peter Luo. Screens Together.</span><div class="footer-links"><a href="/fr-FR/help">Aide</a><a href="/fr-FR/support">Support</a><a href="/fr-FR/privacy-policy">Confidentialité</a></div></footer></main>
 
-<script src="/scripts/navigation.js?v=abe46aadcf8a" defer=""></script>
+<script src="/scripts/navigation.js?v=82232c87d16f" defer=""></script>
+
+<script src="/scripts/landing.js?v=ae2108ba22b3" defer=""></script>
 
 </body></html>

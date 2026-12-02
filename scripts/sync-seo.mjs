@@ -9,6 +9,7 @@ const homeCopy = JSON.parse(read('content/home.json'));
 const guideCopy = JSON.parse(read('content/guides.json'));
 const versionedAsset = file => `/${file}?v=${createHash('sha256').update(read(file)).digest('hex').slice(0,12)}`;
 const navigationSource = versionedAsset('scripts/navigation.js');
+const landingSource = versionedAsset('scripts/landing.js');
 const today = new Date().toISOString().slice(0, 10);
 const paragraph = value => `<p>${escape(value)}</p>`;
 const section = (id, title, content) => `<section id="${id}"><h2>${escape(title)}</h2>${content}</section>\n`;
@@ -85,7 +86,7 @@ for (const locale of [...locales, 'en-US']) {
       setAttr(find(head, 'meta', 'property', 'og:title'), 'content', homeCopy[language].seoTitle);
       for (const node of walk(head).filter(node => node.tagName === 'meta' && (attr(node, 'name') === 'description' || attr(node, 'property') === 'og:description'))) setAttr(node, 'content', homeCopy[language].seoDescription);
     }
-    enhanceShared(doc, locale, page, homeCopy[language], navigationSource);
+    enhanceShared(doc, locale, page, homeCopy[language], navigationSource, landingSource);
     const titleNode = find(head, 'title');
     setText(titleNode, text(titleNode).replaceAll('ScreensTogether', 'Screens Together'));
     for (const node of walk(head).filter(node => node.tagName === 'meta' && ['og:title', 'og:site_name'].includes(attr(node, 'property')))) setAttr(node, 'content', attr(node, 'content').replaceAll('ScreensTogether', 'Screens Together'));

@@ -5,6 +5,32 @@ const store = 'https://apps.apple.com/app/id6673916351';
 const captures = JSON.parse(read('images/mac-screenshots.json'));
 const action = label => `<a class="button primary" href="${store}"><img class="store-icon" src="/images/app-store-icon.svg" width="22" height="22" alt="">${e(label)}</a>`;
 
+const BENEFIT_ICONS = [
+  '<span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4" width="15" height="12" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M6 10h8M11.5 7.5 14 10l-2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>',
+  '<span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4.2 8.4a8.2 8.2 0 0 1 11.6 0M6.8 11a4.6 4.6 0 0 1 6.4 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14" r="1.5" fill="currentColor"/></svg></span>',
+  '<span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4.5" width="4.8" height="11" rx="1.4" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="6.5" width="8.5" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg></span>'
+];
+
+const STEP_SVGS = [
+  `<svg class="step-svg" viewBox="0 0 148 56" fill="none" aria-hidden="true"><rect x="2" y="6" width="66" height="44" rx="9" fill="#f2f9fa" stroke="#c9d9dc"/><text x="14" y="34" fill="#087f8c" font-size="14" font-weight="800" font-family="system-ui, sans-serif">Aa</text><rect x="36" y="23" width="24" height="4.5" rx="2" fill="#087f8c" fill-opacity="0.35"/><rect x="36" y="31" width="16" height="4" rx="2" fill="#087f8c" fill-opacity="0.18"/><rect x="78" y="6" width="66" height="44" rx="9" fill="#0b222d"/><polygon points="106,20 106,36 120,28" fill="#ffc75a"/></svg>`,
+  `<svg class="step-svg" viewBox="0 0 148 56" fill="none" aria-hidden="true"><rect x="6" y="8" width="26" height="40" rx="5" fill="#f2f9fa" stroke="#087f8c" stroke-width="1.5"/><rect x="46" y="14" width="56" height="34" rx="6" fill="#27d3c6" fill-opacity="0.16" stroke="#087f8c" stroke-width="1.5"/><rect x="116" y="10" width="26" height="38" rx="5" fill="#f2f9fa" stroke="#087f8c" stroke-width="1.5"/><path d="M32 28h14M102 28h14" stroke="#087f8c" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="19" cy="28" r="3" fill="#27d3c6"/><circle cx="74" cy="31" r="3.5" fill="#087f8c"/><circle cx="129" cy="29" r="3" fill="#ffc75a"/></svg>`,
+  `<svg class="step-svg" viewBox="0 0 148 56" fill="none" aria-hidden="true"><rect x="6" y="8" width="38" height="28" rx="5" fill="#087f8c" fill-opacity="0.16" stroke="#087f8c" stroke-width="1.4"/><rect x="55" y="8" width="38" height="28" rx="5" fill="#27d3c6" fill-opacity="0.22" stroke="#087f8c" stroke-width="1.4"/><rect x="104" y="8" width="38" height="28" rx="5" fill="#ffc75a" fill-opacity="0.28" stroke="#087f8c" stroke-width="1.4"/><rect x="6" y="44" width="136" height="4" rx="2" fill="#d9e7ea"/><rect x="6" y="44" width="90" height="4" rx="2" fill="#087f8c"/><circle cx="96" cy="46" r="4.5" fill="#ffc75a" stroke="#0b222d" stroke-width="1.4"/></svg>`
+];
+
+const CASE_SVGS = [
+  `<div class="case-visual" aria-hidden="true"><svg class="case-svg" viewBox="0 0 132 48" fill="none"><rect x="4" y="4" width="26" height="40" rx="5" fill="#07171f" stroke="#27d3c6" stroke-width="1.4"/><rect x="38" y="10" width="90" height="34" rx="6" fill="#07171f" stroke="#27d3c6" stroke-width="1.4"/><path d="M10 25h14M46 25h74" stroke="#27d3c6" stroke-width="3.5" stroke-linecap="round"/><path d="M52 33h44" stroke="#ffc75a" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/></svg></div>`,
+  `<div class="case-visual" aria-hidden="true"><svg class="case-svg" viewBox="0 0 132 48" fill="none"><rect x="4" y="8" width="36" height="32" rx="5" fill="#07171f" stroke="#087f8c" stroke-width="1.4"/><rect x="48" y="8" width="36" height="32" rx="5" fill="#07171f" stroke="#087f8c" stroke-width="1.4"/><rect x="92" y="8" width="36" height="32" rx="5" fill="#07171f" stroke="#087f8c" stroke-width="1.4"/><circle cx="76" cy="18" r="6" fill="#ffc75a"/><path d="M6 31c18-6 36-4 58 0s38 4 62-2v9H6v-7Z" fill="#27d3c6" fill-opacity="0.5"/></svg></div>`,
+  `<div class="case-visual" aria-hidden="true"><svg class="case-svg" viewBox="0 0 132 48" fill="none"><rect x="4" y="6" width="52" height="36" rx="6" fill="#ffffff" stroke="#b8cdd2" stroke-width="1.4"/><rect x="10" y="14" width="14" height="20" rx="2" fill="#087f8c" fill-opacity="0.2"/><rect x="28" y="14" width="22" height="8" rx="2" fill="#087f8c" fill-opacity="0.28"/><rect x="28" y="25" width="22" height="9" rx="2" fill="#ffc75a" fill-opacity="0.5"/><rect x="64" y="8" width="28" height="32" rx="5" fill="#07171f" stroke="#27d3c6" stroke-width="1.4"/><rect x="98" y="8" width="28" height="32" rx="5" fill="#07171f" stroke="#27d3c6" stroke-width="1.4"/></svg></div>`
+];
+
+const PLATFORM_SVGS = [
+  `<span class="platform-icon" aria-hidden="true"><svg class="platform-svg" viewBox="0 0 32 32" fill="none"><rect x="3" y="6" width="10" height="20" rx="2.5" stroke="currentColor" stroke-width="1.7"/><rect x="16" y="10" width="13" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="22.5" r="1" fill="currentColor"/></svg></span>`,
+  `<span class="platform-icon" aria-hidden="true"><svg class="platform-svg" viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="24" height="16" rx="2.8" stroke="currentColor" stroke-width="1.7"/><path d="M11 26h10M16 22v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="7.5" y="9.5" width="7" height="9" rx="1.4" fill="currentColor" fill-opacity="0.18"/><rect x="17" y="9.5" width="7.5" height="9" rx="1.4" fill="#27d3c6" fill-opacity="0.5"/></svg></span>`,
+  `<span class="platform-icon" aria-hidden="true"><svg class="platform-svg" viewBox="0 0 32 32" fill="none"><rect x="3" y="6" width="26" height="16" rx="2.8" stroke="currentColor" stroke-width="1.7"/><rect x="10" y="25" width="12" height="2.8" rx="1.4" fill="currentColor" fill-opacity="0.35"/><path d="M13.5 11.5 19.5 14l-6 2.5v-5Z" fill="currentColor"/></svg></span>`
+];
+
+const STYLE_KEYS = ['classic', 'neon', 'rainbow', 'led', 'pulse'];
+
 export function renderHome(doc, locale, words, home, guide) {
   const main = find(doc, 'main');
   const header = find(main, 'header');
@@ -13,33 +39,189 @@ export function renderHome(doc, locale, words, home, guide) {
   const help = route(locale, 'help.html');
   const imageLocale = locale === 'en-US' ? 'en' : locale;
   const capture = captures[imageLocale];
+  const demo = home.demo;
+  const roleBadges = home.roleBadges || ['', '', ''];
+  const macCallouts = home.macCallouts || [];
+
   setAttr(main, 'class', 'page landing');
   main.childNodes = [header, footer];
+  const presets = demo.presets || [demo.defaultMessage];
   insert(main, `
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <div class="ambient-backdrop" aria-hidden="true">
+      <div class="ambient-glow ambient-glow--teal"></div>
+      <div class="ambient-glow ambient-glow--warm"></div>
+    </div>
+
     <section class="hero" id="main-content" tabindex="-1" aria-labelledby="product-title">
-      <img class="hero-art" src="/images/shared-canvas.jpg" width="1536" height="1024" fetchpriority="high" alt="">
-      <div class="hero-copy"><h1 id="product-title">Screens Together</h1><p class="tagline">${e(home.tagline)}</p><p class="lead">${e(lead)}</p>
-        <div class="actions">${action(words.storeLabel)}<a class="button secondary" href="#how-it-works">${e(home.setup)}<span aria-hidden="true"> ↓</span></a></div>
-      </div><p class="image-note">${e(home.illustration)}</p>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">${e(home.platformBadge || 'iPhone · iPad · Mac · Apple TV')}</p>
+          <h1 id="product-title">Screens Together</h1>
+          <p class="tagline">${e(home.tagline)}<span class="tagline-wave" aria-hidden="true"><i></i></span></p>
+          <p class="lead">${e(lead)}</p>
+          <div class="actions">${action(words.storeLabel)}<a class="button secondary" href="#live-demo">${e(home.tryDemo || home.setup)}<span aria-hidden="true"> ↓</span></a></div>
+          <ul class="benefits">${home.facts.map((item, idx) => `<li>${BENEFIT_ICONS[idx] || ''}<span>${e(item)}</span></li>`).join('')}</ul>
+        </div>
+        <figure class="hero-stage">
+          <div class="hero-frame">
+            <img class="hero-art" src="/images/shared-canvas.jpg" width="1536" height="1024" fetchpriority="high" alt="">
+            <div class="hero-slice-hud" aria-hidden="true">
+              <span class="slice-pill">${e(demo.screens[0] || '01 · Host')}</span>
+              <span class="slice-pill slice-pill--wide">${e(demo.screens[1] || '02 · Landscape')}</span>
+              <span class="slice-pill">${e(demo.screens[2] || '03 · Display')}</span>
+            </div>
+          </div>
+          <figcaption class="image-note">${e(home.illustration)}</figcaption>
+        </figure>
+      </div>
     </section>
-    <ul class="benefits">${home.facts.map(item => `<li>${e(item)}</li>`).join('')}</ul>
-    <section class="section workflow" id="how-it-works" aria-labelledby="workflow-title"><h2 id="workflow-title">${e(home.workflow)}</h2>
-      <ol class="steps">${home.steps.map(([title, body], index) => `<li><span class="step-number" aria-hidden="true">0${index + 1}</span><h3>${e(title)}</h3><p>${e(body)}</p></li>`).join('')}</ol>
+
+    <section class="section band band--studio" id="live-demo" aria-labelledby="demo-title" data-demo-root="">
+      <div class="section-heading section-heading--centered" data-reveal="">
+        <p class="eyebrow">${e(demo.eyebrow)}</p>
+        <h2 id="demo-title">${e(demo.title)}</h2>
+        <p class="section-intro">${e(demo.subtitle)}</p>
+      </div>
+
+      <div class="demo-shell" data-reveal="" style="--reveal-delay:90ms">
+        <div class="demo-toolbar">
+          <div class="segmented" role="group" aria-label="${e(demo.eyebrow)}">
+            <button type="button" class="seg-btn is-active" data-demo-mode="text" aria-pressed="true">${e(demo.modeText)}</button>
+            <button type="button" class="seg-btn" data-demo-mode="video" aria-pressed="false">${e(demo.modeVideo)}</button>
+          </div>
+          <div class="segmented" role="group" aria-label="${e(demo.layoutLabel)}">
+            <button type="button" class="seg-btn" data-demo-preset="two" aria-pressed="false">${e(demo.layoutDuo)}</button>
+            <button type="button" class="seg-btn is-active" data-demo-preset="three" aria-pressed="true">${e(demo.layoutMixed)}</button>
+            <button type="button" class="seg-btn" data-demo-preset="mac" aria-pressed="false">${e(demo.layoutMac)}</button>
+          </div>
+          <button type="button" class="play-toggle" data-demo-play="" data-label-play="${e(demo.playLabel)}" data-label-pause="${e(demo.pauseLabel)}" aria-pressed="false"><span class="play-dot" aria-hidden="true"></span><span data-demo-play-text="">${e(demo.pauseLabel)}</span></button>
+        </div>
+
+        <div class="demo-stage" data-demo-stage="" data-mode="text" data-preset="three" data-style="neon">
+          <div class="demo-wall" data-demo-wall="">
+            ${['a', 'b', 'c'].map((slot, idx) => `
+              <button type="button" class="sim-device sim-device--${slot}${idx === 0 ? ' is-selected' : ''}" data-sim-device="${idx}"
+                data-orientation="${e(idx === 1 ? demo.landscape : demo.portrait)}"
+                data-window-label="${e(demo.windowLabel.replace('{n}', String(idx + 1)))}"
+                data-window-role="${e(demo.displayNode)}">
+                <span class="sim-screen">
+                  <canvas class="sim-canvas" data-sim-canvas="" aria-hidden="true"></canvas>
+                  <span class="sim-fallback" aria-hidden="true"><span>${e(demo.defaultMessage)}</span></span>
+                </span>
+                <span class="sim-tag" data-sim-tag="">${e(demo.screens[idx] || `0${idx + 1}`)}</span>
+              </button>
+            `).join('')}
+          </div>
+          <p class="demo-readout" data-demo-readout="">${e(demo.hint)}</p>
+        </div>
+
+        <div class="demo-controls">
+          <div class="demo-control demo-control--message" data-demo-text-only="">
+            <label for="demo-message">${e(demo.messageLabel)}</label>
+            <input id="demo-message" type="text" maxlength="96" placeholder="${e(demo.defaultMessage)}" data-default-value="${e(demo.defaultMessage)}" data-demo-input="">
+            <div class="preset-chips" role="group" aria-label="${e(demo.messageLabel)}">
+              ${presets.map((textVal, idx) => `<button type="button" class="preset-chip${idx === 0 ? ' is-active' : ''}" data-demo-msg-preset="${e(textVal)}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${e(textVal)}</button>`).join('')}
+            </div>
+          </div>
+          <div class="demo-control" data-demo-text-only="">
+            <span class="control-label">${e(demo.styleTitle)}</span>
+            <div class="style-pills" role="group" aria-label="${e(demo.styleTitle)}">
+              ${STYLE_KEYS.map((key, idx) => `<button type="button" class="pill-btn${key === 'neon' ? ' is-active' : ''}" data-demo-style="${key}" aria-pressed="${key === 'neon' ? 'true' : 'false'}">${e(demo.styleLabels[idx] || key)}</button>`).join('')}
+            </div>
+          </div>
+          <div class="demo-control demo-control--sliders">
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="demo-speed">${e(demo.speedLabel)}</label>
+                <output for="demo-speed" data-demo-speed-out="">120 pt/s</output>
+              </div>
+              <input id="demo-speed" type="range" min="40" max="240" step="10" data-default-value="120" data-demo-speed="">
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="demo-gap">${e(demo.gapLabel)}</label>
+                <output for="demo-gap" data-demo-gap-out="">18 px</output>
+              </div>
+              <input id="demo-gap" type="range" min="0" max="42" step="2" data-default-value="18" data-demo-gap="">
+            </div>
+            <label class="toggle-chip">
+              <input type="checkbox" checked="" data-demo-comp="">
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span>${e(demo.compLabel)}</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <p class="demo-footnote">${e(demo.note)}</p>
+    </section>
+
+    <section class="section workflow" id="how-it-works" aria-labelledby="workflow-title">
+      <div class="section-heading" data-reveal="">
+        <p class="eyebrow">01 — 03</p>
+        <h2 id="workflow-title">${e(home.workflow)}</h2>
+      </div>
+      <ol class="steps">${home.steps.map(([title, body], index) => `<li class="step-card" data-reveal="" style="--reveal-delay:${index * 90}ms"><div class="step-top"><span class="step-number" aria-hidden="true">0${index + 1}</span>${STEP_SVGS[index] || ''}</div><h3>${e(title)}</h3><p>${e(body)}</p></li>`).join('')}</ol>
       <a class="text-link" href="${help}#setup">${e(words.setupTitle)} <span aria-hidden="true">→</span></a>
     </section>
-    ${guide ? `<section class="section use-cases" id="use-cases" aria-labelledby="cases-title"><h2 id="cases-title">${e(guide.casesTitle)}</h2><p class="section-intro">${e(guide.casesIntro)}</p>
-      <div class="case-list">${guide.cases.map(item => `<article><h3>${e(item.title)}</h3><p>${e(item.overview)}</p><a class="text-link" href="${help}#${e(item.id)}">${e(item.linkLabel)} <span aria-hidden="true">→</span></a></article>`).join('')}</div>
+
+    ${guide ? `<section class="section band band--tint use-cases" id="use-cases" aria-labelledby="cases-title">
+      <div class="section-heading" data-reveal="">
+        <h2 id="cases-title">${e(guide.casesTitle)}</h2>
+        <p class="section-intro">${e(guide.casesIntro)}</p>
+      </div>
+      <div class="case-list">${guide.cases.map((item, index) => `<article class="case-card" data-reveal="" style="--reveal-delay:${index * 90}ms">${CASE_SVGS[index] || ''}<h3>${e(item.title)}</h3><p>${e(item.overview)}</p><a class="text-link" href="${help}#${e(item.id)}">${e(item.linkLabel)} <span aria-hidden="true">→</span></a></article>`).join('')}</div>
     </section>` : ''}
-    <section class="section mac-story" aria-labelledby="mac-title"><div class="section-heading"><h2 id="mac-title">${e(home.macHeading)}</h2><p>${e(home.macIntro)}</p><a class="text-link" href="${help}#mac">${e(home.roleLinks[1])} <span aria-hidden="true">→</span></a></div>
-      <figure class="product-shot"><img src="/${capture.file}?v=${capture.sha256.slice(0,12)}" alt="${e(home.screenshot)}" width="${capture.width}" height="${capture.height}" loading="lazy" decoding="async"><figcaption>${e(home.screenshot)}</figcaption></figure>
+
+    <section class="section mac-story${guide ? '' : ' band band--tint'}" aria-labelledby="mac-title">
+      <div class="mac-layout">
+        <div class="section-heading" data-reveal="">
+          <p class="eyebrow">macOS</p>
+          <h2 id="mac-title">${e(home.macHeading)}</h2>
+          <p>${e(home.macIntro)}</p>
+          ${macCallouts.length ? `<ul class="mac-callouts">${macCallouts.map(item => `<li>${e(item)}</li>`).join('')}</ul>` : ''}
+          <a class="text-link" href="${help}#mac">${e(home.roleLinks[1])} <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="product-shot" data-reveal="" style="--reveal-delay:110ms">
+          <div class="shot-plinth">
+            <img src="/${capture.file}?v=${capture.sha256.slice(0,12)}" alt="${e(home.screenshot)}" width="${capture.width}" height="${capture.height}" loading="lazy" decoding="async">
+          </div>
+          <figcaption>${e(home.screenshot)}</figcaption>
+        </figure>
+      </div>
     </section>
-    <section class="section" id="platforms" aria-labelledby="platform-title"><h2 id="platform-title">${e(words.platformTitle)}</h2><div class="platforms">${['iPhone / iPad', 'Mac', 'Apple TV'].map((name, index) => `<article><h3>${name}</h3><p>${e(home.roles[index])}</p><a class="text-link" href="${help}#${['setup','mac','apple-tv'][index]}">${e(home.roleLinks[index])} <span aria-hidden="true">→</span></a></article>`).join('')}</div></section>
-    <section class="section home-faq" id="questions" aria-labelledby="faq-title"><h2 id="faq-title">${e(home.faqHeading)}</h2><div class="questions">${[words.faq[1], words.faq[0], words.faq[4]].map(([question, answer]) => `<details><summary>${e(question)}</summary><p>${e(answer)}</p></details>`).join('')}</div><a class="text-link" href="${help}#questions">${e(words.faqTitle)} <span aria-hidden="true">→</span></a></section>
-    <section class="section closing"><div><h2>${e(home.closing)}</h2><p>${e(home.closingText)}</p></div><div>${action(words.storeLabel)}<p class="availability">${e(home.free)}</p></div></section>
+
+    <section class="section band band--tint" id="platforms" aria-labelledby="platform-title">
+      <div class="section-heading" data-reveal="">
+        <h2 id="platform-title">${e(words.platformTitle)}</h2>
+      </div>
+      <div class="platforms">${['iPhone / iPad', 'Mac', 'Apple TV'].map((name, index) => `<article class="platform-card" data-reveal="" style="--reveal-delay:${index * 90}ms"><div class="platform-head">${PLATFORM_SVGS[index] || ''}${roleBadges[index] ? `<span class="role-badge">${e(roleBadges[index])}</span>` : ''}</div><h3>${name}</h3><p>${e(home.roles[index])}</p><a class="text-link" href="${help}#${['setup','mac','apple-tv'][index]}">${e(home.roleLinks[index])} <span aria-hidden="true">→</span></a></article>`).join('')}</div>
+    </section>
+
+    <section class="section home-faq" id="questions" aria-labelledby="faq-title">
+      <div class="faq-intro" data-reveal="">
+        <h2 id="faq-title">${e(home.faqHeading)}</h2>
+        <a class="text-link" href="${help}#questions">${e(words.faqTitle)} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="questions" data-reveal="" style="--reveal-delay:90ms">${[words.faq[1], words.faq[0], words.faq[4]].map(([question, answer]) => `<details><summary>${e(question)}</summary><p>${e(answer)}</p></details>`).join('')}</div>
+    </section>
+
+    <section class="section band band--cta closing">
+      <div class="closing-card" data-reveal="">
+        <div class="closing-copy">
+          <h2>${e(home.closing)}</h2>
+          <p>${e(home.closingText)}</p>
+        </div>
+        <div class="closing-cta">
+          ${action(words.storeLabel)}
+          <p class="availability">${e(home.free)}</p>
+        </div>
+      </div>
+    </section>
   `, 1);
 }
 
-export function enhanceShared(doc, locale, page, home, navigationSource) {
+export function enhanceShared(doc, locale, page, home, navigationSource, landingSource) {
   const header = find(doc, 'header');
   const brand = find(header, 'a', 'class', 'brand');
   for (const child of brand.childNodes.filter(node => node.nodeName === '#text')) child.value = 'Screens Together';
@@ -65,6 +247,16 @@ export function enhanceShared(doc, locale, page, home, navigationSource) {
   const navigation = walk(body).find(node => node.tagName === 'script' && attr(node, 'src')?.split('?')[0] === '/scripts/navigation.js');
   if (navigation) setAttr(navigation, 'src', navigationSource);
   else insert(body, `<script src="${navigationSource}" defer></script>`);
+  for (const stale of walk(body).filter(node => node.tagName === 'script' && attr(node, 'src')?.split('?')[0] === '/scripts/home-demo.js')) {
+    if (stale.parentNode) stale.parentNode.childNodes = stale.parentNode.childNodes.filter(node => node !== stale);
+  }
+  const existingLanding = walk(body).find(node => node.tagName === 'script' && attr(node, 'src')?.split('?')[0] === '/scripts/landing.js');
+  if (page === 'index.html' && landingSource) {
+    if (existingLanding) setAttr(existingLanding, 'src', landingSource);
+    else insert(body, `<script src="${landingSource}" defer></script>`);
+  } else if (existingLanding && existingLanding.parentNode) {
+    existingLanding.parentNode.childNodes = existingLanding.parentNode.childNodes.filter(node => node !== existingLanding);
+  }
   const theme = find(doc, 'meta', 'name', 'theme-color');
   if (theme) setAttr(theme, 'content', '#ffffff');
   for (const node of walk(footer).filter(node => node.nodeName === '#text' && node.value.includes('ScreensTogether'))) node.value = node.value.replaceAll('ScreensTogether', 'Screens Together');

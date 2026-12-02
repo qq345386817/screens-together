@@ -43,7 +43,99 @@
     "closingText": "Give them one picture to share.",
     "free": "Free app. Check the App Store listing for current availability.",
     "intro": "Build a video wall or scrolling-text sign with nearby iPhone, iPad, Mac and Apple TV screens for events, exhibitions and temporary displays.",
-    "setup": "How it works"
+    "setup": "How it works",
+    "platformBadge": "iPhone · iPad · Mac · Apple TV",
+    "tryDemo": "Try live demo",
+    "roleBadges": [
+      "Host or Display",
+      "Controller + Display Windows",
+      "Display Receiver"
+    ],
+    "macCallouts": [
+      "Live room status & display count",
+      "Equal Tiles, Physical Wall & Screen Mapping",
+      "Scrolling styles, speed & video toolbar"
+    ],
+    "demo": {
+      "eyebrow": "Interactive Preview",
+      "title": "One canvas, split across nearby screens.",
+      "subtitle": "Switch between scrolling text and a shared video wall, tune speed and bezel compensation, or click any screen to inspect its canvas slice.",
+      "modeText": "Scrolling Text",
+      "modeVideo": "Video Wall",
+      "layoutMixed": "Mixed Wall",
+      "layoutBanner": "1×3 Banner",
+      "layoutDuo": "2-Screen Sign",
+      "gapLabel": "Bezel gap",
+      "guidesLabel": "Crop guides",
+      "playLabel": "Play",
+      "pauseLabel": "Pause",
+      "messageLabel": "Live text",
+      "defaultMessage": "WELCOME TO SCREENS TOGETHER  ·  LIVE BOOTH DEMO  ·  HALL B",
+      "styleLabels": [
+        "Classic",
+        "Neon",
+        "Rainbow",
+        "LED Dots",
+        "Pulse"
+      ],
+      "screens": [
+        "Screen 1 · Host",
+        "Screen 2 · Landscape",
+        "Screen 3 · Display"
+      ],
+      "note": "Interactive browser simulation of shared-canvas tiling and bezel compensation.",
+      "speedLabel": "Speed",
+      "compLabel": "Bezel compensation",
+      "layoutMac": "Mac Windows",
+      "styleTitle": "Text style",
+      "hint": "Click any screen to inspect its normalized canvas slice.",
+      "presets": [
+        "WELCOME TO SCREENS TOGETHER  ·  LIVE BOOTH DEMO  ·  HALL B",
+        "DESIGN EXPO 2026  ·  KEYNOTE STARTS AT 10:00",
+        "EXHIBITION GALLERY  ·  TOUCH-FREE SIGNAGE"
+      ],
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "windowLabel": "Window {n}",
+      "displayNode": "Display Node",
+      "layoutLabel": "Layout"
+    },
+    "ui": {
+      "eyebrowHero": "iPhone · iPad · Mac · Apple TV",
+      "tryCta": "Try live preview",
+      "eyebrowDemo": "Interactive preview",
+      "demoTitle": "One shared canvas. Try it right here.",
+      "demoLead": "Switch screen layouts, type your own scrolling message, or drag the bezel gap slider to see how nearby displays share one continuous coordinate space.",
+      "demoNote": "Interactive browser simulation of screen tiling and bezel spacing. Actual multi-device timing depends on your devices, media, and local Wi-Fi.",
+      "modeText": "Scrolling Text",
+      "modeVideo": "Shared Video Wall",
+      "presetTwo": "2-Screen Sign",
+      "presetThree": "3-Screen Wall",
+      "presetMac": "Mac Multi-Window",
+      "messageLabel": "Message",
+      "defaultMessage": "WELCOME TO BOOTH A12  ·  SCREENS TOGETHER  ·  LIVE DEMO",
+      "styleLabel": "Style",
+      "speedLabel": "Speed",
+      "gapLabel": "Bezel gap",
+      "bezelComp": "Gap compensation",
+      "play": "Play",
+      "pause": "Pause",
+      "eyebrowWorkflow": "Three steps",
+      "eyebrowCases": "Real setups",
+      "eyebrowMac": "Native macOS controller",
+      "eyebrowPlatforms": "Device roles",
+      "eyebrowFaq": "Before you start",
+      "roleTags": [
+        "Host + Screen",
+        "Controller + Windows",
+        "Display Receiver"
+      ],
+      "macCallouts": [
+        "Equal Tiles · Physical Wall · Screen Mapping",
+        "Text & local video with live style controls",
+        "Toolbar playback without blocking display windows"
+      ]
+    }
   },
   "zh-Hans": {
     "seoTitle": "Screens Together 视频墙与滚动字幕",
@@ -89,7 +181,99 @@
     "closingText": "从一段文字，或一段视频开始。",
     "free": "App 免费。实际上架情况以 App Store 页面为准。",
     "intro": "把附近的 iPhone、iPad、Mac 和 Apple TV 拼成视频墙，跨屏播放滚动字幕或本地视频，用于活动、展览与临时招牌。",
-    "setup": "设置方法"
+    "setup": "设置方法",
+    "platformBadge": "iPhone · iPad · Mac · Apple TV",
+    "tryDemo": "体验交互演示",
+    "roleBadges": [
+      "主控或显示端",
+      "主控 + 多显示窗口",
+      "显示接收端"
+    ],
+    "macCallouts": [
+      "实时房间状态与连接数",
+      "等分平铺 · 物理屏幕墙 · 屏幕映射",
+      "字幕样式、速度与工具栏播控"
+    ],
+    "demo": {
+      "eyebrow": "交互演示",
+      "title": "一块画布，跨越几块屏幕。",
+      "subtitle": "切换滚动字幕与视频墙，实时调节滚动速度与边框间距补偿，或点击任意屏幕查看对应的画布裁切区间。",
+      "modeText": "滚动字幕",
+      "modeVideo": "视频墙",
+      "layoutMixed": "混合横竖屏",
+      "layoutBanner": "1×3 横向条幅",
+      "layoutDuo": "双屏招牌",
+      "gapLabel": "边框间距",
+      "guidesLabel": "裁切参考线",
+      "playLabel": "播放",
+      "pauseLabel": "暂停",
+      "messageLabel": "字幕内容",
+      "defaultMessage": "欢迎来到 SCREENS TOGETHER  ·  现场展位演示  ·  B 馆主通道",
+      "styleLabels": [
+        "经典",
+        "霓虹",
+        "彩虹",
+        "LED 点阵",
+        "律动"
+      ],
+      "screens": [
+        "屏幕 1 · 主控",
+        "屏幕 2 · 横屏",
+        "屏幕 3 · 显示端"
+      ],
+      "note": "浏览器内交互模拟，展示跨屏裁切区域与物理边框间距补偿。",
+      "speedLabel": "滚动速度",
+      "compLabel": "边框间距补偿",
+      "layoutMac": "Mac 多窗口",
+      "styleTitle": "文字样式",
+      "hint": "点击任意屏幕，查看它对应的画布裁切区间。",
+      "presets": [
+        "欢迎来到 SCREENS TOGETHER  ·  现场展位演示  ·  B 馆主通道",
+        "2026 设计博览会  ·  主题演讲 10:00 准时开始",
+        "数字艺术展区  ·  多屏联动实时看板"
+      ],
+      "portrait": "竖屏",
+      "landscape": "横屏",
+      "windowLabel": "窗口 {n}",
+      "displayNode": "显示节点",
+      "layoutLabel": "布局"
+    },
+    "ui": {
+      "eyebrowHero": "iPhone · iPad · Mac · Apple TV",
+      "tryCta": "在线交互演示",
+      "eyebrowDemo": "交互演示",
+      "demoTitle": "一块共享画布，直接在这里试。",
+      "demoLead": "切换设备排列、输入自己的滚动字幕，或拖动边框间距滑块，直观感受多台屏幕如何拼接同一段连续画面。",
+      "demoNote": "浏览器端跨屏裁切与边框间距模拟，仅作交互示意；实际多设备协同效果取决于设备性能、媒体文件与局域网环境。",
+      "modeText": "滚动字幕",
+      "modeVideo": "多屏视频墙",
+      "presetTwo": "双屏招牌",
+      "presetThree": "三屏组合墙",
+      "presetMac": "Mac 多窗口",
+      "messageLabel": "字幕内容",
+      "defaultMessage": "欢迎光临 A12 展位  ·  SCREENS TOGETHER  ·  多屏协同演示",
+      "styleLabel": "样式",
+      "speedLabel": "速度",
+      "gapLabel": "边框间距",
+      "bezelComp": "边框跨距补偿",
+      "play": "播放",
+      "pause": "暂停",
+      "eyebrowWorkflow": "三步上手",
+      "eyebrowCases": "实用场景",
+      "eyebrowMac": "原生 macOS 主控",
+      "eyebrowPlatforms": "设备分工",
+      "eyebrowFaq": "开始之前",
+      "roleTags": [
+        "主控兼显示",
+        "独立主控 + 显示窗口",
+        "全屏接收端"
+      ],
+      "macCallouts": [
+        "等分网格 · 物理墙面 · 屏幕映射",
+        "文字与本地视频，实时切换样式与速度",
+        "窗口工具栏直接控制播放，与显示窗口解耦"
+      ]
+    }
   },
   "zh-Hant": {
     "seoTitle": "Screens Together 螢幕牆與跑馬燈字幕",
@@ -135,7 +319,99 @@
     "closingText": "從一段文字，或一段影片開始。",
     "free": "App 免費。實際上架情況以 App Store 頁面為準。",
     "intro": "把附近的 iPhone、iPad、Mac 和 Apple TV 組成螢幕牆，跨螢幕播放跑馬燈字幕或本機影片，用於活動、展覽與臨時招牌。",
-    "setup": "設定方法"
+    "setup": "設定方法",
+    "platformBadge": "iPhone · iPad · Mac · Apple TV",
+    "tryDemo": "體驗互動示範",
+    "roleBadges": [
+      "主控或顯示端",
+      "主控 + 多顯示視窗",
+      "顯示接收端"
+    ],
+    "macCallouts": [
+      "即時房間狀態與連線數",
+      "等分平鋪 · 實體螢幕牆 · 螢幕對應",
+      "字幕樣式、速度與工具列播控"
+    ],
+    "demo": {
+      "eyebrow": "互動示範",
+      "title": "一塊畫布，橫跨多部螢幕。",
+      "subtitle": "切換跑馬燈字幕與影片牆，即時調整捲動速度與邊框間距補償，或點擊任一螢幕檢視對應的畫布裁切區間。",
+      "modeText": "跑馬燈字幕",
+      "modeVideo": "影片牆",
+      "layoutMixed": "混合直橫螢幕",
+      "layoutBanner": "1×3 橫向看板",
+      "layoutDuo": "雙螢幕招牌",
+      "gapLabel": "邊框間距",
+      "guidesLabel": "裁切參考線",
+      "playLabel": "播放",
+      "pauseLabel": "暫停",
+      "messageLabel": "字幕內容",
+      "defaultMessage": "歡迎來到 SCREENS TOGETHER  ·  現場攤位展示  ·  B 館入口",
+      "styleLabels": [
+        "經典",
+        "霓虹",
+        "彩虹",
+        "LED 點陣",
+        "律動"
+      ],
+      "screens": [
+        "螢幕 1 · 主控",
+        "螢幕 2 · 橫向",
+        "螢幕 3 · 顯示端"
+      ],
+      "note": "瀏覽器內互動模擬，示範跨螢幕區域分配與邊框間距補償。",
+      "speedLabel": "捲動速度",
+      "compLabel": "邊框間距補償",
+      "layoutMac": "Mac 多視窗",
+      "styleTitle": "文字樣式",
+      "hint": "點擊任一螢幕，檢視它對應的畫布裁切區間。",
+      "presets": [
+        "歡迎來到 SCREENS TOGETHER  ·  現場攤位展示  ·  B 館入口",
+        "2026 設計博覽會  ·  主題演講 10:00 準時開始",
+        "數位藝術展區  ·  多螢幕連動看板"
+      ],
+      "portrait": "直向",
+      "landscape": "橫向",
+      "windowLabel": "視窗 {n}",
+      "displayNode": "顯示節點",
+      "layoutLabel": "佈局"
+    },
+    "ui": {
+      "eyebrowHero": "iPhone · iPad · Mac · Apple TV",
+      "tryCta": "線上互動預覽",
+      "eyebrowDemo": "互動預覽",
+      "demoTitle": "一塊共享畫布，直接在這裡試。",
+      "demoLead": "切換螢幕排列、輸入自訂跑馬燈文字，或拖動邊框間距滑桿，直覺感受多部裝置如何共同呈現同一段連續畫面。",
+      "demoNote": "瀏覽器端跨螢幕裁切與邊框間距模擬；實際多裝置協同節奏取決於裝置、媒體檔案與區域網路環境。",
+      "modeText": "跑馬燈字幕",
+      "modeVideo": "多螢幕影片牆",
+      "presetTwo": "雙螢幕招牌",
+      "presetThree": "三螢幕牆",
+      "presetMac": "Mac 多視窗",
+      "messageLabel": "字幕內容",
+      "defaultMessage": "歡迎光臨 A12 展位  ·  SCREENS TOGETHER  ·  多螢幕互動預覽",
+      "styleLabel": "樣式",
+      "speedLabel": "速度",
+      "gapLabel": "邊框間距",
+      "bezelComp": "邊框跨距補償",
+      "play": "播放",
+      "pause": "暫停",
+      "eyebrowWorkflow": "三步上手",
+      "eyebrowCases": "實用組合",
+      "eyebrowMac": "原生 macOS 主控",
+      "eyebrowPlatforms": "裝置分工",
+      "eyebrowFaq": "開始之前",
+      "roleTags": [
+        "主控兼顯示",
+        "獨立主控 + 顯示視窗",
+        "全螢幕接收端"
+      ],
+      "macCallouts": [
+        "等分格線 · 實體牆面 · 螢幕對應",
+        "文字與本機影片，即時調整樣式與速度",
+        "工具列直接控制播放，不干擾顯示視窗"
+      ]
+    }
   },
   "es-ES": {
     "seoTitle": "Screens Together: Videowall y texto en movimiento",
@@ -181,7 +457,99 @@
     "closingText": "Empieza con un mensaje o un vídeo.",
     "free": "App gratuita. Consulta la disponibilidad actual en el App Store.",
     "intro": "Reparte vídeos locales o texto en movimiento entre iPhone, iPad, Mac y Apple TV cercanos para eventos, exposiciones y carteles temporales.",
-    "setup": "Cómo funciona"
+    "setup": "Cómo funciona",
+    "platformBadge": "iPhone · iPad · Mac · Apple TV",
+    "tryDemo": "Probar demo",
+    "roleBadges": [
+      "Anfitrión o pantalla",
+      "Controlador + ventanas",
+      "Receptor de pantalla"
+    ],
+    "macCallouts": [
+      "Estado de sala y pantallas conectadas",
+      "Mosaico, muro físico y asignación",
+      "Estilos de texto, velocidad y reproducción"
+    ],
+    "demo": {
+      "eyebrow": "Vista interactiva",
+      "title": "Un solo lienzo repartido entre pantallas.",
+      "subtitle": "Alterna entre texto en movimiento y videowall, ajusta la separación entre marcos o muestra las guías de recorte aquí mismo.",
+      "modeText": "Texto en movimiento",
+      "modeVideo": "Videowall",
+      "layoutMixed": "Muro mixto",
+      "layoutBanner": "Cartel 1×3",
+      "layoutDuo": "Cartel doble",
+      "gapLabel": "Separación",
+      "guidesLabel": "Guías de recorte",
+      "playLabel": "Reproducir",
+      "pauseLabel": "Pausar",
+      "messageLabel": "Texto en vivo",
+      "defaultMessage": "BIENVENIDOS A SCREENS TOGETHER  ·  DEMO EN VIVO  ·  PABELLÓN B",
+      "styleLabels": [
+        "Clásico",
+        "Neón",
+        "Arcoíris",
+        "LED",
+        "Pulso"
+      ],
+      "screens": [
+        "Pantalla 1 · Host",
+        "Pantalla 2 · Horizontal",
+        "Pantalla 3 · Pantalla"
+      ],
+      "note": "Simulación interactiva en el navegador del reparto de lienzo y compensación de marcos.",
+      "speedLabel": "Velocidad",
+      "compLabel": "Compensar marcos",
+      "layoutMac": "Ventanas Mac",
+      "styleTitle": "Estilo de texto",
+      "hint": "Haz clic en una pantalla para ver su región del lienzo.",
+      "presets": [
+        "BIENVENIDOS A SCREENS TOGETHER  ·  DEMO EN VIVO  ·  PABELLÓN B",
+        "EXPO DISEÑO 2026  ·  PONENCIA PRINCIPAL 10:00",
+        "GALERÍA DE EXHIBICIÓN  ·  CARTEL MULTIPANTALLA"
+      ],
+      "portrait": "Vertical",
+      "landscape": "Horizontal",
+      "windowLabel": "Ventana {n}",
+      "displayNode": "Nodo de visualización",
+      "layoutLabel": "Disposición"
+    },
+    "ui": {
+      "eyebrowHero": "iPhone · iPad · Mac · Apple TV",
+      "tryCta": "Probar vista previa",
+      "eyebrowDemo": "Vista previa interactiva",
+      "demoTitle": "Un lienzo compartido. Pruébalo aquí.",
+      "demoLead": "Cambia la disposición, escribe tu propio mensaje o ajusta la separación entre marcos para ver cómo varias pantallas comparten una sola imagen continua.",
+      "demoNote": "Simulación en navegador del reparto de pantallas y separación de marcos. La sincronización real depende de los dispositivos y la red local.",
+      "modeText": "Texto en movimiento",
+      "modeVideo": "Videowall compartido",
+      "presetTwo": "Cartel de 2 pantallas",
+      "presetThree": "Muro de 3 pantallas",
+      "presetMac": "Ventanas en Mac",
+      "messageLabel": "Mensaje",
+      "defaultMessage": "BIENVENIDOS AL STAND A12  ·  SCREENS TOGETHER  ·  DEMO EN VIVO",
+      "styleLabel": "Estilo",
+      "speedLabel": "Velocidad",
+      "gapLabel": "Separación",
+      "bezelComp": "Compensación de marcos",
+      "play": "Reproducir",
+      "pause": "Pausar",
+      "eyebrowWorkflow": "En tres pasos",
+      "eyebrowCases": "Casos prácticos",
+      "eyebrowMac": "Controlador nativo de macOS",
+      "eyebrowPlatforms": "Roles por dispositivo",
+      "eyebrowFaq": "Antes de empezar",
+      "roleTags": [
+        "Anfitrión + Pantalla",
+        "Controlador + Ventanas",
+        "Receptor de pantalla"
+      ],
+      "macCallouts": [
+        "Cuadrícula igual · Muro físico · Mapeo de pantallas",
+        "Texto y vídeo local con controles de estilo en directo",
+        "Controles de reproducción en la barra sin tapar pantallas"
+      ]
+    }
   },
   "fr-FR": {
     "seoTitle": "Screens Together : mur vidéo et texte défilant",
@@ -227,7 +595,99 @@
     "closingText": "Commencez par un message ou une vidéo.",
     "free": "App gratuite. Consultez sa disponibilité actuelle sur l’App Store.",
     "intro": "Répartissez vidéos locales ou texte défilant sur des iPhone, iPad, Mac et Apple TV proches pour vos événements, expositions et panneaux temporaires.",
-    "setup": "Mode d’emploi"
+    "setup": "Mode d’emploi",
+    "platformBadge": "iPhone · iPad · Mac · Apple TV",
+    "tryDemo": "Essayer la démo",
+    "roleBadges": [
+      "Hôte ou écran",
+      "Contrôleur + fenêtres",
+      "Récepteur d’affichage"
+    ],
+    "macCallouts": [
+      "État du salon et écrans connectés",
+      "Tuiles égales, mur physique et attribution",
+      "Styles de texte, vitesse et lecture"
+    ],
+    "demo": {
+      "eyebrow": "Aperçu interactif",
+      "title": "Une toile partagée sur plusieurs écrans.",
+      "subtitle": "Basculez entre texte défilant et mur vidéo, ajustez l’écart des bordures ou affichez les repères de recadrage directement ici.",
+      "modeText": "Texte défilant",
+      "modeVideo": "Mur vidéo",
+      "layoutMixed": "Mur mixte",
+      "layoutBanner": "Bannière 1×3",
+      "layoutDuo": "Panneau 2 écrans",
+      "gapLabel": "Écart bordures",
+      "guidesLabel": "Repères",
+      "playLabel": "Lecture",
+      "pauseLabel": "Pause",
+      "messageLabel": "Message",
+      "defaultMessage": "BIENVENUE SUR SCREENS TOGETHER  ·  DÉMO EN DIRECT  ·  HALL B",
+      "styleLabels": [
+        "Classique",
+        "Néon",
+        "Arc-en-ciel",
+        "LED",
+        "Impulsion"
+      ],
+      "screens": [
+        "Écran 1 · Hôte",
+        "Écran 2 · Paysage",
+        "Écran 3 · Affichage"
+      ],
+      "note": "Simulation interactive du découpage d’écran et de la compensation des bordures.",
+      "speedLabel": "Vitesse",
+      "compLabel": "Compenser les bordures",
+      "layoutMac": "Fenêtres Mac",
+      "styleTitle": "Style de texte",
+      "hint": "Cliquez sur un écran pour voir sa zone de la toile.",
+      "presets": [
+        "BIENVENUE SUR SCREENS TOGETHER  ·  DÉMO EN DIRECT  ·  HALL B",
+        "SALON DESIGN 2026  ·  CONFÉRENCE À 10H00",
+        "EXPOSITION  ·  AFFICHAGE MULTI-ÉCRAN"
+      ],
+      "portrait": "Portrait",
+      "landscape": "Paysage",
+      "windowLabel": "Fenêtre {n}",
+      "displayNode": "Nœud d’affichage",
+      "layoutLabel": "Disposition"
+    },
+    "ui": {
+      "eyebrowHero": "iPhone · iPad · Mac · Apple TV",
+      "tryCta": "Essayer l’aperçu",
+      "eyebrowDemo": "Aperçu interactif",
+      "demoTitle": "Une toile partagée. Essayez ici.",
+      "demoLead": "Changez la disposition, saisissez votre propre texte ou ajustez l’espacement des bordures pour voir comment chaque écran affiche sa zone d’une même image.",
+      "demoNote": "Simulation navigateur du découpage et des bordures. La synchronisation réelle dépend des appareils, du média et du réseau Wi-Fi local.",
+      "modeText": "Texte défilant",
+      "modeVideo": "Mur vidéo partagé",
+      "presetTwo": "Panneau 2 écrans",
+      "presetThree": "Mur 3 écrans",
+      "presetMac": "Multi-fenêtres Mac",
+      "messageLabel": "Message",
+      "defaultMessage": "BIENVENUE AU STAND A12  ·  SCREENS TOGETHER  ·  DÉMO EN DIRECT",
+      "styleLabel": "Style",
+      "speedLabel": "Vitesse",
+      "gapLabel": "Espacement",
+      "bezelComp": "Compensation des bordures",
+      "play": "Lire",
+      "pause": "Pause",
+      "eyebrowWorkflow": "En trois étapes",
+      "eyebrowCases": "Configurations types",
+      "eyebrowMac": "Contrôleur macOS natif",
+      "eyebrowPlatforms": "Rôles des appareils",
+      "eyebrowFaq": "À savoir",
+      "roleTags": [
+        "Hôte + Écran",
+        "Contrôleur + Fenêtres",
+        "Récepteur d’affichage"
+      ],
+      "macCallouts": [
+        "Tuiles égales · Mur physique · Attribution d’écrans",
+        "Texte et vidéo locale avec styles ajustables en direct",
+        "Lecture depuis la barre d’outils, fenêtres dédiées"
+      ]
+    }
   },
   "de-DE": {
     "seoTitle": "Screens Together: Videowand und Laufschrift",
@@ -273,7 +733,99 @@
     "closingText": "Beginne mit einer Nachricht oder einem Video.",
     "free": "Kostenlose App. Die aktuelle Verfügbarkeit steht im App Store.",
     "intro": "Verteile lokale Videos oder Laufschrift auf nahe iPhone-, iPad-, Mac- und Apple-TV-Bildschirme für Events, Ausstellungen und temporäre Schilder.",
-    "setup": "So geht’s"
+    "setup": "So geht’s",
+    "platformBadge": "iPhone · iPad · Mac · Apple TV",
+    "tryDemo": "Live-Demo testen",
+    "roleBadges": [
+      "Host oder Display",
+      "Steuerung + Fenster",
+      "Display-Empfänger"
+    ],
+    "macCallouts": [
+      "Live-Raumstatus & verbundene Displays",
+      "Gleiche Kacheln, Physische Wand & Zuordnung",
+      "Textstile, Tempo & Wiedergabesteuerung"
+    ],
+    "demo": {
+      "eyebrow": "Interaktive Vorschau",
+      "title": "Eine Leinwand über mehrere Bildschirme.",
+      "subtitle": "Wechsle zwischen Laufschrift und Videowand, passe den Rahmenabstand an oder blende Zuschnitt-Hilfslinien direkt im Browser ein.",
+      "modeText": "Laufschrift",
+      "modeVideo": "Videowand",
+      "layoutMixed": "Gemischte Wand",
+      "layoutBanner": "1×3 Banner",
+      "layoutDuo": "2-Screen-Schild",
+      "gapLabel": "Rahmenabstand",
+      "guidesLabel": "Hilfslinien",
+      "playLabel": "Abspielen",
+      "pauseLabel": "Pause",
+      "messageLabel": "Lauftext",
+      "defaultMessage": "WILLKOMMEN BEI SCREENS TOGETHER  ·  LIVE-DEMO  ·  HALLE B",
+      "styleLabels": [
+        "Klassisch",
+        "Neon",
+        "Regenbogen",
+        "LED-Punkte",
+        "Puls"
+      ],
+      "screens": [
+        "Screen 1 · Host",
+        "Screen 2 · Querformat",
+        "Screen 3 · Display"
+      ],
+      "note": "Interaktive Browser-Simulation für Bildaufteilung und Rahmenausgleich.",
+      "speedLabel": "Tempo",
+      "compLabel": "Rahmenausgleich",
+      "layoutMac": "Mac-Fenster",
+      "styleTitle": "Textstil",
+      "hint": "Klicke auf einen Bildschirm, um seinen Bildbereich zu sehen.",
+      "presets": [
+        "WILLKOMMEN BEI SCREENS TOGETHER  ·  LIVE-DEMO  ·  HALLE B",
+        "DESIGN EXPO 2026  ·  KEYNOTE STARTET UM 10:00",
+        "AUSSTELLUNG  ·  MEHRBILDSCHIRM-ANZEIGE"
+      ],
+      "portrait": "Hochformat",
+      "landscape": "Querformat",
+      "windowLabel": "Fenster {n}",
+      "displayNode": "Anzeigeknoten",
+      "layoutLabel": "Anordnung"
+    },
+    "ui": {
+      "eyebrowHero": "iPhone · iPad · Mac · Apple TV",
+      "tryCta": "Live-Vorschau testen",
+      "eyebrowDemo": "Interaktive Vorschau",
+      "demoTitle": "Eine Leinwand. Direkt hier testen.",
+      "demoLead": "Wechsle Layouts, gib deinen eigenen Lauftext ein oder verschiebe den Rahmenabstand, um zu sehen, wie mehrere Displays ein gemeinsames Bild teilen.",
+      "demoNote": "Browser-Simulation von Bildaufteilung und Rahmenabstand. Das tatsächliche Timing hängt von Geräten, Medium und lokalem WLAN ab.",
+      "modeText": "Lauftext",
+      "modeVideo": "Geteilte Videowand",
+      "presetTwo": "2-Display-Schild",
+      "presetThree": "3-Display-Wand",
+      "presetMac": "Mac-Fensterwand",
+      "messageLabel": "Text",
+      "defaultMessage": "WILLKOMMEN AM STAND A12  ·  SCREENS TOGETHER  ·  LIVE-DEMO",
+      "styleLabel": "Stil",
+      "speedLabel": "Tempo",
+      "gapLabel": "Abstand",
+      "bezelComp": "Rahmenausgleich",
+      "play": "Abspielen",
+      "pause": "Pause",
+      "eyebrowWorkflow": "In drei Schritten",
+      "eyebrowCases": "Praxisbeispiele",
+      "eyebrowMac": "Nativer macOS-Controller",
+      "eyebrowPlatforms": "Geräterollen",
+      "eyebrowFaq": "Vor dem Start",
+      "roleTags": [
+        "Host + Display",
+        "Steuerung + Fenster",
+        "Display-Empfänger"
+      ],
+      "macCallouts": [
+        "Gleiche Kacheln · Physische Wand · Display-Zuordnung",
+        "Lauftext und lokale Videos mit Live-Stilsteuerung",
+        "Wiedergabe in der Symbolleiste, separate Anzeigefenster"
+      ]
+    }
   },
   "ja": {
     "seoTitle": "Screens Together：ビデオウォールとスクロール文字",
@@ -319,7 +871,99 @@
     "closingText": "文字や動画から始めましょう。",
     "free": "無料の App です。提供状況は App Store で確認してください。",
     "intro": "近くの iPhone、iPad、Mac、Apple TV でローカル動画やスクロール文字を分割表示。イベント、展示、一時的な案内に使えます。",
-    "setup": "設定方法"
+    "setup": "設定方法",
+    "platformBadge": "iPhone · iPad · Mac · Apple TV",
+    "tryDemo": "インタラクティブ体験",
+    "roleBadges": [
+      "ホスト / 表示端末",
+      "操作 + 表示ウインドウ",
+      "表示レシーバー"
+    ],
+    "macCallouts": [
+      "ルーム状態と接続台数を一覧表示",
+      "均等タイル・物理ウォール・画面割り当て",
+      "文字スタイル・速度・ツールバー再生操作"
+    ],
+    "demo": {
+      "eyebrow": "インタラクティブ体験",
+      "title": "ひとつのキャンバスを、複数の画面へ。",
+      "subtitle": "スクロール文字とビデオウォールを切り替え、ベゼル間隔や切り抜きガイドをブラウザ上で試せます。",
+      "modeText": "スクロール文字",
+      "modeVideo": "ビデオウォール",
+      "layoutMixed": "ミックス配置",
+      "layoutBanner": "1×3 横長バナー",
+      "layoutDuo": "2画面サイン",
+      "gapLabel": "ベゼル間隔",
+      "guidesLabel": "切り抜きガイド",
+      "playLabel": "再生",
+      "pauseLabel": "一時停止",
+      "messageLabel": "表示テキスト",
+      "defaultMessage": "SCREENS TOGETHER へようこそ  ·  イベント展示デモ  ·  HALL B",
+      "styleLabels": [
+        "クラシック",
+        "ネオン",
+        "レインボー",
+        "LED ドット",
+        "パルス"
+      ],
+      "screens": [
+        "画面 1 · ホスト",
+        "画面 2 · 横向き",
+        "画面 3 · 表示端末"
+      ],
+      "note": "複数画面の分割表示とベゼル間隔補正のブラウザ内シミュレーションです。",
+      "speedLabel": "速度",
+      "compLabel": "ベゼル補正",
+      "layoutMac": "Mac 複数ウインドウ",
+      "styleTitle": "文字スタイル",
+      "hint": "各画面をクリックすると、割り当て領域を確認できます。",
+      "presets": [
+        "SCREENS TOGETHER へようこそ  ·  イベント展示デモ  ·  HALL B",
+        "デザインエキスポ 2026  ·  基調講演 10:00 開始",
+        "展示ギャラリー  ·  マルチスクリーン案内"
+      ],
+      "portrait": "縦向き",
+      "landscape": "横向き",
+      "windowLabel": "ウインドウ {n}",
+      "displayNode": "表示ノード",
+      "layoutLabel": "レイアウト"
+    },
+    "ui": {
+      "eyebrowHero": "iPhone · iPad · Mac · Apple TV",
+      "tryCta": "ライブデモを試す",
+      "eyebrowDemo": "インタラクティブ体験",
+      "demoTitle": "ひとつの共有キャンバスを、ここで体験。",
+      "demoLead": "画面配置の切り替え、メッセージの入力、ベゼル間隔の調整で、複数画面がひとつの連続した映像を分担する仕組みを確かめられます。",
+      "demoNote": "ブラウザ上での分割表示・ベゼル間隔シミュレーションです。実機での同期精度は端末・動画・ローカルネットワーク環境に依存します。",
+      "modeText": "スクロール文字",
+      "modeVideo": "共有ビデオウォール",
+      "presetTwo": "2画面サイン",
+      "presetThree": "3画面ウォール",
+      "presetMac": "Mac 複数ウインドウ",
+      "messageLabel": "メッセージ",
+      "defaultMessage": "BOOTH A12 へようこそ  ·  SCREENS TOGETHER  ·  マルチ画面デモ",
+      "styleLabel": "スタイル",
+      "speedLabel": "速度",
+      "gapLabel": "画面間隔",
+      "bezelComp": "ベゼル間隔補正",
+      "play": "再生",
+      "pause": "一時停止",
+      "eyebrowWorkflow": "3ステップ",
+      "eyebrowCases": "活用例",
+      "eyebrowMac": "ネイティブ macOS コントローラ",
+      "eyebrowPlatforms": "デバイスごとの役割",
+      "eyebrowFaq": "はじめる前に",
+      "roleTags": [
+        "ホスト兼ディスプレイ",
+        "独立操作 + 表示ウインドウ",
+        "全画面レシーバー"
+      ],
+      "macCallouts": [
+        "均等タイル · 物理ウォール · 画面マッピング",
+        "文字とローカル動画、スタイルと速度を即時調整",
+        "ツールバーから再生操作、表示ウインドウと分離"
+      ]
+    }
   },
   "ko": {
     "seoTitle": "Screens Together: 비디오 월과 흐르는 문구",
@@ -365,6 +1009,98 @@
     "closingText": "텍스트나 동영상 하나로 시작하세요.",
     "free": "무료 앱입니다. 현재 제공 여부는 App Store에서 확인하세요.",
     "intro": "주변 iPhone, iPad, Mac, Apple TV 화면에 로컬 비디오나 흐르는 문구를 나누어 표시해 행사, 전시, 임시 안내판에 활용하세요.",
-    "setup": "설정 방법"
+    "setup": "설정 방법",
+    "platformBadge": "iPhone · iPad · Mac · Apple TV",
+    "tryDemo": "라이브 데모 체험",
+    "roleBadges": [
+      "호스트 또는 디스플레이",
+      "컨트롤러 + 표시 창",
+      "디스플레이 수신기"
+    ],
+    "macCallouts": [
+      "실시간 방 상태 및 연결 화면 수",
+      "균등 타일 · 물리 월 · 화면 배치 매핑",
+      "텍스트 스타일, 속도 및 재생 툴바"
+    ],
+    "demo": {
+      "eyebrow": "인터랙티브 미리보기",
+      "title": "하나의 캔버스를 여러 화면에 걸쳐.",
+      "subtitle": "흐르는 문구와 비디오 월을 전환하고 베젤 간격과 자르기 안내선을 브라우저에서 바로 조절해 보세요.",
+      "modeText": "흐르는 문구",
+      "modeVideo": "비디오 월",
+      "layoutMixed": "혼합 월",
+      "layoutBanner": "1×3 가로 배너",
+      "layoutDuo": "2화면 안내판",
+      "gapLabel": "베젤 간격",
+      "guidesLabel": "자르기 가이드",
+      "playLabel": "재생",
+      "pauseLabel": "일시정지",
+      "messageLabel": "실시간 문구",
+      "defaultMessage": "SCREENS TOGETHER 에 오신 것을 환영합니다  ·  현장 부스 데모  ·  HALL B",
+      "styleLabels": [
+        "클래식",
+        "네온",
+        "레인보우",
+        "LED 도트",
+        "펄스"
+      ],
+      "screens": [
+        "화면 1 · 호스트",
+        "화면 2 · 가로",
+        "화면 3 · 디스플레이"
+      ],
+      "note": "다중 화면 영역 분할과 베젤 간격 보정의 브라우저 인터랙티브 시뮬레이션입니다.",
+      "speedLabel": "속도",
+      "compLabel": "베젤 보정",
+      "layoutMac": "Mac 다중 창",
+      "styleTitle": "텍스트 스타일",
+      "hint": "화면을 클릭해 할당된 캔버스 영역을 확인해 보세요.",
+      "presets": [
+        "SCREENS TOGETHER 에 오신 것을 환영합니다  ·  현장 부스 데모  ·  HALL B",
+        "디자인 엑스포 2026  ·  키노트 10:00 시작",
+        "전시 갤러리  ·  멀티 스크린 안내판"
+      ],
+      "portrait": "세로",
+      "landscape": "가로",
+      "windowLabel": "창 {n}",
+      "displayNode": "디스플레이 노드",
+      "layoutLabel": "레이아웃"
+    },
+    "ui": {
+      "eyebrowHero": "iPhone · iPad · Mac · Apple TV",
+      "tryCta": "라이브 미리보기",
+      "eyebrowDemo": "인터랙티브 미리보기",
+      "demoTitle": "하나의 공유 캔버스, 여기서 바로 체험하세요.",
+      "demoLead": "화면 배치를 바꾸거나 문구를 입력하고 베젤 간격을 조절해 여러 화면이 하나의 연속된 장면을 나누어 표시하는 방식을 확인하세요.",
+      "demoNote": "화면 분할 및 베젤 간격 브라우저 시뮬레이션입니다. 실제 다중 기기 재생 타이밍은 기기, 미디어, 로컬 네트워크 환경에 따라 달라집니다.",
+      "modeText": "흐르는 문구",
+      "modeVideo": "공유 비디오 월",
+      "presetTwo": "2화면 안내판",
+      "presetThree": "3화면 월",
+      "presetMac": "Mac 다중 창",
+      "messageLabel": "문구",
+      "defaultMessage": "BOOTH A12 환영합니다  ·  SCREENS TOGETHER  ·  라이브 데모",
+      "styleLabel": "스타일",
+      "speedLabel": "속도",
+      "gapLabel": "화면 간격",
+      "bezelComp": "베젤 간격 보정",
+      "play": "재생",
+      "pause": "일시정지",
+      "eyebrowWorkflow": "3단계 시작",
+      "eyebrowCases": "실전 구성",
+      "eyebrowMac": "네이티브 macOS 컨트롤러",
+      "eyebrowPlatforms": "기기별 역할",
+      "eyebrowFaq": "시작 전 확인",
+      "roleTags": [
+        "호스트 + 화면",
+        "컨트롤러 + 표시 창",
+        "전체 화면 수신기"
+      ],
+      "macCallouts": [
+        "균등 타일 · 물리적 월 · 화면 매핑",
+        "텍스트와 로컬 동영상, 실시간 스타일 및 속도 제어",
+        "툴바 재생 제어, 별도 디스플레이 창으로 구성"
+      ]
+    }
   }
 }
