@@ -3,14 +3,15 @@
     "casesTitle": "Start with the screens you have",
     "casesIntro": "Choose a small, concrete setup before arranging a larger display wall. Each device shows a different region of the same message or video.",
     "examplesTitle": "Two practical screen-wall setups",
+    "storeCaseLabel": "View on App Store",
     "cases": [
       {
         "id": "text-sign",
         "title": "A two-screen scrolling sign",
-        "overview": "Use an iPhone and an iPad for a welcome message, event schedule or booth sign. The iPhone hosts the room and also shows part of the text.",
+        "overview": "Run a scrolling LED/neon sign immediately on one iPhone or iPad, or pair an iPhone and an iPad for a welcome message, event schedule or booth sign where the host also displays part of the text.",
         "linkLabel": "Set up a two-screen sign",
         "steps": [
-          "On the iPhone, open Host a Room, choose Text and enter a short message. Select 2 screens and a layout that matches the devices before creating the room.",
+          "On a single iPhone or iPad, open Solo Screen Sign to run a full-screen scrolling banner right away with no room setup. When you are ready for multiple screens, open Host a Room instead, choose Text, enter a short message, and select 2 screens before creating the room.",
           "On the iPad, open the Display page and join the nearby room. Approve its request on the iPhone if the room requires approval.",
           "Assign the two screen positions and their orientations. Start with a simple message so you can check which part belongs on each device, then adjust gaps and crop offsets.",
           "Start playback on the iPhone. To pause or close the room, tap its playing screen to reveal navigation and return to Host Room."
@@ -87,14 +88,15 @@
     "casesTitle": "从手边的屏幕开始",
     "casesIntro": "先用一个明确的小组合试播，再安排更大的显示墙。每台设备显示同一段文字或视频中分配给自己的区域。",
     "examplesTitle": "两个可以照着操作的多屏组合",
+    "storeCaseLabel": "在 App Store 查看",
     "cases": [
       {
         "id": "text-sign",
         "title": "双屏滚动字幕招牌",
-        "overview": "用一台 iPhone 和一台 iPad 展示欢迎语、活动日程或展位提示。iPhone 创建房间，同时参与显示文字。",
+        "overview": "单台 iPhone 或 iPad 可直接全屏运行 LED/霓虹滚动标牌；也可配对 iPhone 和 iPad 展示欢迎语、活动日程或展位提示，由主控同时参与显示。",
         "linkLabel": "设置双屏滚动招牌",
         "steps": [
-          "在 iPhone 打开主控房间，选择文字并输入一句简短内容。创建房间前选择 2 块屏幕，以及符合设备摆放的布局。",
+          "只有一台 iPhone 或 iPad 时，可直接打开“单机全屏标牌”立即播放滚动大字。需要多屏拼接时，改打开主控房间，选择文字并输入简短内容，创建房间前选择 2 块屏幕和合适布局。",
           "在 iPad 打开显示屏页面，加入附近的房间。房间要求审批时，在 iPhone 批准加入请求。",
           "分配两块屏幕的位置和横竖方向。先用简短文字确认各设备对应的画面，再调整间距和裁切偏移。",
           "在 iPhone 开始播放。需要暂停或关闭房间时，轻点播放画面显示导航，再返回主控房间操作。"
@@ -166,5 +168,515 @@
     "relatedTitle": "继续查看",
     "homeLabel": "多屏使用场景与产品介绍",
     "supportLabel": "提供设备和房间信息，联系技术支持"
+  },
+  "zh-Hant": {
+    "casesTitle": "從手邊的螢幕開始",
+    "casesIntro": "先用一個明確的小組合試播，再安排更大的顯示牆。每台裝置顯示同一段文字或影片中分配給自己的區域。",
+    "examplesTitle": "兩個可以照著操作的多螢幕組合",
+    "storeCaseLabel": "在 App Store 查看",
+    "cases": [
+      {
+        "id": "text-sign",
+        "title": "雙螢幕跑馬燈字幕招牌",
+        "overview": "單台 iPhone 或 iPad 可直接全螢幕執行 LED／霓虹捲動標牌；也可配對 iPhone 與 iPad 顯示歡迎語、活動時程或攤位提示，由主控同時參與顯示。",
+        "linkLabel": "設定雙螢幕跑馬燈招牌",
+        "steps": [
+          "只有一台 iPhone 或 iPad 時，可直接開啟「單機全螢幕標牌」立即播放捲動大字。需要多螢幕拼接時，改開啟主控房間，選擇文字並輸入簡短內容，建立房間前選擇 2 塊螢幕與合適版面。",
+          "在 iPad 開啟顯示器頁面，加入附近的房間。房間要求核准時，在 iPhone 核准加入請求。",
+          "分配兩塊螢幕的位置與直橫方向。先用簡短文字確認各裝置對應的畫面，再調整間距和裁切偏移。",
+          "在 iPhone 開始播放。需要暫停或關閉房間時，輕點播放畫面顯示導覽，再返回主控房間操作。"
+        ],
+        "result": "兩台裝置分別顯示同一條捲動字幕中的對應部分。iPhone 或 iPad 主控本身也要計入總數，因此這裡選擇 2 塊螢幕，而不是 1 塊。"
+      },
+      {
+        "id": "video-wall",
+        "title": "展場中的本機影片牆",
+        "overview": "將可在本機播放的影片分配到附近的多台裝置，用於展場或產品展示。先在主控準備檔案，等待傳輸完成後再播放。",
+        "linkLabel": "準備本機影片牆",
+        "steps": [
+          "在 iPhone 或 iPad 主控選擇影片，匯入可在本機播放的檔案。建立房間前設定螢幕總數和版面，總數包含主控本身。",
+          "從各顯示裝置加入房間，並按需核准請求。Apple TV 可作為接收端加入；播放期間保持 iPhone、iPad 或 Mac 主控運作。",
+          "依實際擺放分配各螢幕的位置與方向，等待影片向加入的顯示裝置傳輸完成，再校準間距與裁切偏移。",
+          "開始播放，在實際裝置上觀察完整的一輪影片。正式展示前檢查跨螢幕邊界，並試一次暫停與繼續播放。"
+        ],
+        "result": "每塊螢幕播放所選檔案中分配給自己的區域。這不是整個桌面的鏡像，也不用於播放受保護的串流內容；共享時間軸協調不等於硬體級逐幀鎖定。"
+      },
+      {
+        "id": "mac",
+        "title": "在一台 Mac 上試用多螢幕畫布",
+        "overview": "一個視窗做主控，其他 Display Node 視窗加入房間。只有加入的顯示視窗佔用顯示牆中的位置，主控視窗不佔位置。",
+        "linkLabel": "查看 Mac 多視窗操作步驟"
+      }
+    ],
+    "checklistTitle": "點擊播放前，逐項確認",
+    "checklist": [
+      "保持主控房間開啟，確認計劃使用的顯示裝置都已加入，並完成需要的核准。",
+      "核對螢幕數量：iPhone 或 iPad 主控算一塊螢幕，Mac 主控視窗不算顯示螢幕。",
+      "確認螢幕對應與實際擺放一致，並檢查每個位置的直橫方向、間距和裁切偏移。",
+      "影片模式下，等待加入的顯示裝置完成檔案傳輸，不要剛看到房間就立即播放。",
+      "活動前用實際內容與裝置組合試播；影片至少觀察完整的一輪，並檢查暫停和繼續播放。"
+    ],
+    "limits": "iPhone/iPad 的版面設定最多可選擇 20 塊文字螢幕或 6 塊影片螢幕。這是設定上限，不代表已驗證的同時連線容量，也不保證逐幀精確同步。",
+    "troubleshootingTitle": "依這個順序排查顯示問題",
+    "troubleshooting": [
+      {
+        "title": "找不到房間",
+        "checks": [
+          "確認主控房間已開啟，裝置彼此在附近。先嘗試連線同一區域網路 Wi-Fi，避免使用開啟裝置隔離的訪客網路。",
+          "檢查各裝置的區域網路存取權限。在系統設定恢復權限後，回到 App 重新搜尋；清單為空本身不能證明使用者拒絕了權限。"
+        ]
+      },
+      {
+        "title": "螢幕顯示的畫面區域不對",
+        "checks": [
+          "先檢查該螢幕被分配的位置。重新分配對應即可改變它顯示的內容，不必先搬動裝置。",
+          "對照實體擺放檢查直橫方向、間距與裁切偏移，再用簡短字幕或容易辨認的畫面試播。"
+        ]
+      },
+      {
+        "title": "裝置已加入，但影片畫面空白",
+        "checks": [
+          "確認主控已核准裝置加入、為它分配顯示位置，並完成所選影片的傳輸。",
+          "確認檔案可在本機播放。Screens Together 不提供串流目錄，也不會鏡像其他 App 中受保護的影片。"
+        ]
+      },
+      {
+        "title": "不同裝置的播放時間有偏差",
+        "checks": [
+          "用正式展示時的內容、網路和裝置組合檢查實際效果，包括多次循環播放。",
+          "共享時間軸不保證硬體級逐幀鎖定。如果效果不適合現場需求，應暫停展示，嘗試更簡單的組合或捲動文字。"
+        ]
+      }
+    ],
+    "downloadTitle": "下載 Screens Together",
+    "downloadText": "每台參與裝置都需要安裝 App；具體上架情況以 App Store 頁面為準。",
+    "relatedTitle": "繼續查看",
+    "homeLabel": "多螢幕使用情境與產品介紹",
+    "supportLabel": "提供裝置和房間資訊，聯絡技術支援"
+  },
+  "es-ES": {
+    "casesTitle": "Empieza con las pantallas que tienes",
+    "casesIntro": "Prueba primero una combinación pequeña y concreta antes de montar un muro más grande. Cada dispositivo muestra una región distinta del mismo mensaje o vídeo.",
+    "examplesTitle": "Dos configuraciones prácticas",
+    "storeCaseLabel": "Ver en App Store",
+    "cases": [
+      {
+        "id": "text-sign",
+        "title": "Un cartel con texto desplazable en dos pantallas",
+        "overview": "Ejecuta un cartel LED o neón al instante en un solo iPhone o iPad, o combina iPhone y iPad para mensajes de bienvenida, horarios o carteles de stand donde el anfitrión también muestra su parte.",
+        "linkLabel": "Configurar cartel de dos pantallas",
+        "steps": [
+          "Con un solo iPhone o iPad, abre Cartel individual para mostrar un banner desplazable a pantalla completa al momento. Para varias pantallas, abre Crear sala, elige Texto, escribe un mensaje corto y selecciona 2 pantallas antes de crear la sala.",
+          "En el iPad, abre Pantalla y únete a la sala cercana. Aprueba la solicitud en el iPhone si la sala requiere aprobación.",
+          "Asigna las dos posiciones y sus orientaciones. Empieza con un mensaje breve para comprobar qué parte corresponde a cada dispositivo y ajusta huecos y recortes.",
+          "Inicia la reproducción en el iPhone. Para pausar o cerrar la sala, toca la pantalla en reproducción para mostrar la navegación y volver a la sala anfitriona."
+        ],
+        "result": "Ambos dispositivos muestran su parte asignada del mismo mensaje. Si el anfitrión es un iPhone o iPad, cuenta también como pantalla: este ejemplo usa 2, no 1."
+      },
+      {
+        "id": "video-wall",
+        "title": "Un videowall local para exposiciones",
+        "overview": "Divide un vídeo reproducible localmente entre dispositivos cercanos para ferias o demostraciones. Prepara el archivo en el anfitrión y completa su transferencia antes de reproducir.",
+        "linkLabel": "Preparar un videowall local",
+        "steps": [
+          "En el iPhone o iPad anfitrión, selecciona Vídeo e importa un archivo local. Define el total de pantallas (incluido el anfitrión) y el diseño antes de crear la sala.",
+          "Únete desde cada pantalla y aprueba solicitudes si procede. Apple TV puede unirse como receptor; mantén activo el anfitrión en iPhone, iPad o Mac.",
+          "Asigna posición y orientación física a cada pantalla y espera a que termine la transferencia del vídeo. Ajusta separaciones y recortes para alinear la imagen.",
+          "Inicia la reproducción y observa un ciclo completo en los dispositivos reales. Comprueba los bordes y prueba pausar y reanudar antes del evento."
+        ],
+        "result": "Cada pantalla reproduce su región asignada del vídeo. No es duplicación del escritorio ni reproducción de streaming protegido; la línea de tiempo compartida no equivale a sincronización por hardware."
+      },
+      {
+        "id": "mac",
+        "title": "Prueba un muro en un solo Mac",
+        "overview": "Mantén el controlador en una ventana y únete desde ventanas Display Node separadas. Solo las ventanas de pantalla unidas ocupan una posición en el muro.",
+        "linkLabel": "Ver pasos multiventana en Mac"
+      }
+    ],
+    "checklistTitle": "Antes de pulsar Reproducir",
+    "checklist": [
+      "Mantén abierta la sala anfitriona y confirma que todas las pantallas previstas se hayan unido y aprobado.",
+      "Revisa el recuento: un anfitrión en iPhone o iPad cuenta como pantalla; la ventana controladora del Mac no.",
+      "Haz coincidir la asignación con la posición física y revisa orientación, separación y recorte.",
+      "En vídeo, espera a que termine la transferencia antes de iniciar la reproducción.",
+      "Prueba el contenido y los dispositivos reales antes del evento, incluyendo un ciclo completo y pausa/reanudar."
+    ],
+    "limits": "El selector de iPhone/iPad permite hasta 20 pantallas para texto o 6 para vídeo. Son límites de configuración, no una garantía de capacidad probada ni sincronización exacta fotograma a fotograma.",
+    "troubleshootingTitle": "Comprueba los problemas en este orden",
+    "troubleshooting": [
+      {
+        "title": "La sala no aparece",
+        "checks": [
+          "Confirma que la sala anfitriona está abierta y los dispositivos cerca. Usa la misma red Wi-Fi local y evita redes de invitados que aíslen dispositivos.",
+          "Revisa el permiso de Red local en cada dispositivo. Tras activarlo en Ajustes, vuelve a la app y reintenta la búsqueda."
+        ]
+      },
+      {
+        "title": "Una pantalla muestra una zona incorrecta",
+        "checks": [
+          "Revisa la posición asignada antes de mover el dispositivo. Reasignar la posición cambia su región de imagen.",
+          "Compara orientación, separación y recorte con la disposición física y prueba con un texto corto."
+        ]
+      },
+      {
+        "title": "Una pantalla unida sale en blanco con vídeo",
+        "checks": [
+          "Comprueba que el anfitrión aprobó la pantalla, le asignó una posición y terminó la transferencia del vídeo.",
+          "Confirma que el archivo se reproduce localmente. Screens Together no incluye catálogo de streaming ni duplica vídeo protegido."
+        ]
+      },
+      {
+        "title": "El tiempo varía entre dispositivos",
+        "checks": [
+          "Prueba el mismo contenido, red y dispositivos que usarás en el evento, incluidos varios bucles.",
+          "La línea de tiempo compartida no garantiza bloqueo por hardware. Si no encaja, usa un montaje más sencillo o texto desplazable."
+        ]
+      }
+    ],
+    "downloadTitle": "Obtén Screens Together",
+    "downloadText": "Instala la app en cada dispositivo participante. Consulta disponibilidad en App Store.",
+    "relatedTitle": "Páginas relacionadas",
+    "homeLabel": "Ejemplos y vista general del producto",
+    "supportLabel": "Contacta con soporte con los detalles de tu sala"
+  },
+  "fr-FR": {
+    "casesTitle": "Commencez avec les écrans disponibles",
+    "casesIntro": "Testez d’abord une petite configuration concrète avant d’organiser un mur plus large. Chaque appareil affiche une portion différente du même message ou de la même vidéo.",
+    "examplesTitle": "Deux configurations pratiques",
+    "storeCaseLabel": "Voir dans l’App Store",
+    "cases": [
+      {
+        "id": "text-sign",
+        "title": "Un panneau défilant sur deux écrans",
+        "overview": "Lancez un bandeau LED ou néon immédiatement sur un seul iPhone ou iPad, ou associez un iPhone et un iPad pour un message d’accueil où l’hôte affiche aussi sa partie.",
+        "linkLabel": "Configurer un panneau deux écrans",
+        "steps": [
+          "Sur un seul iPhone ou iPad, ouvrez Panneau solo pour lancer un texte défilant plein écran sans salle. Pour plusieurs écrans, ouvrez Créer une salle, choisissez Texte, saisissez un message court et réglez 2 écrans avant de créer la salle.",
+          "Sur l’iPad, ouvrez Écran et rejoignez la salle proche. Approuvez la demande sur l’iPhone si nécessaire.",
+          "Attribuez les deux positions et leurs orientations. Testez avec un texte court pour vérifier chaque écran, puis ajustez les écarts et le recadrage.",
+          "Lancez la lecture sur l’iPhone. Pour mettre en pause ou fermer la salle, touchez l’écran en lecture pour afficher la navigation."
+        ],
+        "result": "Les deux appareils affichent leur portion assignée du même message. Un hôte iPhone ou iPad compte comme un écran : cet exemple utilise 2 écrans, pas 1."
+      },
+      {
+        "id": "video-wall",
+        "title": "Un mur vidéo local pour exposition",
+        "overview": "Répartissez une vidéo lisible localement sur plusieurs appareils proches pour un salon ou une démo. Préparez le fichier sur l’hôte et attendez la fin du transfert.",
+        "linkLabel": "Préparer un mur vidéo local",
+        "steps": [
+          "Sur un hôte iPhone ou iPad, choisissez Vidéo et importez un fichier local. Définissez le nombre total d’écrans (hôte inclus) et la disposition avant de créer la salle.",
+          "Rejoignez la salle depuis chaque écran et approuvez les demandes. Apple TV peut rejoindre en tant que récepteur ; gardez l’hôte actif.",
+          "Attribuez position et orientation physique, puis attendez la fin du transfert vidéo vers les écrans connectés. Réglez écarts et recadrage.",
+          "Lancez la lecture et observez une boucle complète sur place. Vérifiez les raccords ainsi que la pause et la reprise avant l’événement."
+        ],
+        "result": "Chaque écran lit sa zone du fichier sélectionné. Il ne s’agit pas de recopie d’écran ni de streaming protégé ; la chronologie partagée n’est pas une synchronisation matérielle image par image."
+      },
+      {
+        "id": "mac",
+        "title": "Essayer un mur d’écrans sur un seul Mac",
+        "overview": "Gardez le contrôleur dans une fenêtre et rejoignez depuis des fenêtres Display Node séparées. Seules les fenêtres d’affichage occupent une position.",
+        "linkLabel": "Suivre les étapes multi-fenêtres Mac"
+      }
+    ],
+    "checklistTitle": "Avant d’appuyer sur Lecture",
+    "checklist": [
+      "Gardez la salle hôte ouverte et vérifiez que chaque écran prévu a rejoint et été approuvé.",
+      "Vérifiez le nombre d’écrans : un hôte iPhone/iPad compte comme un écran, contrairement au contrôleur Mac.",
+      "Alignez les positions, orientations, écarts et recadrages sur la disposition réelle.",
+      "Pour la vidéo, attendez la fin complète du transfert avant de lancer la lecture.",
+      "Testez le contenu et les appareils réels avant l’événement, pause et reprise comprises."
+    ],
+    "limits": "Le sélecteur iPhone/iPad autorise jusqu’à 20 écrans pour le texte ou 6 pour la vidéo. Ce sont des limites de configuration, pas une garantie de capacité ni de synchronisation parfaite à l’image près.",
+    "troubleshootingTitle": "Vérifier un problème dans cet ordre",
+    "troubleshooting": [
+      {
+        "title": "La salle n’apparaît pas",
+        "checks": [
+          "Vérifiez que la salle est ouverte et les appareils proches. Utilisez le même Wi-Fi local sans isolation des clients.",
+          "Contrôlez l’accès au Réseau local dans Réglages sur chaque appareil, puis relancez la découverte."
+        ]
+      },
+      {
+        "title": "Un écran affiche la mauvaise zone",
+        "checks": [
+          "Vérifiez la position assignée avant de déplacer l’appareil. Changer l’attribution met à jour l’image.",
+          "Comparez orientation, écart et recadrage à la disposition physique avec un court message."
+        ]
+      },
+      {
+        "title": "Un écran reste noir en lecture vidéo",
+        "checks": [
+          "Vérifiez l’approbation, la position attribuée et la fin du transfert vidéo.",
+          "Assurez-vous que la vidéo est lisible localement. Aucun contenu protégé en streaming n’est pris en charge."
+        ]
+      },
+      {
+        "title": "Un léger décalage apparaît entre les écrans",
+        "checks": [
+          "Testez la même combinaison appareils/réseau/fichier sur plusieurs boucles.",
+          "La chronologie partagée ne garantit pas un verrouillage matériel. Privilégiez une configuration simple ou du texte défilant si besoin."
+        ]
+      }
+    ],
+    "downloadTitle": "Télécharger Screens Together",
+    "downloadText": "Installez l’app sur chaque appareil participant. Disponibilité indiquée sur l’App Store.",
+    "relatedTitle": "Pages liées",
+    "homeLabel": "Exemples et présentation du produit",
+    "supportLabel": "Contacter l’assistance avec les détails de la salle"
+  },
+  "de-DE": {
+    "casesTitle": "Starte mit den Bildschirmen, die du hast",
+    "casesIntro": "Teste zuerst einen kleinen, klaren Aufbau, bevor du eine größere Wand anordnest. Jedes Gerät zeigt einen eigenen Ausschnitt derselben Botschaft oder desselben Videos.",
+    "examplesTitle": "Zwei praxisnahe Aufbauten",
+    "storeCaseLabel": "Im App Store ansehen",
+    "cases": [
+      {
+        "id": "text-sign",
+        "title": "Ein Laufschrift-Schild auf zwei Displays",
+        "overview": "Starte sofort eine LED- oder Neon-Laufschrift auf einem einzelnen iPhone oder iPad oder kombiniere beide Geräte für Begrüßungen, Zeitpläne und Messehinweise.",
+        "linkLabel": "Zwei-Screen-Schild einrichten",
+        "steps": [
+          "Auf einem einzelnen iPhone oder iPad öffnest du Einzelschild für sofortige Vollbild-Laufschrift ohne Raum. Für mehrere Screens öffnest du Host-Raum, wählst Text, gibst eine kurze Nachricht ein und stellst vor dem Erstellen 2 Displays ein.",
+          "Öffne auf dem iPad die Seite Display und tritt dem nahen Raum bei. Genehmige die Anfrage bei Bedarf auf dem iPhone.",
+          "Weise beiden Displays Position und Ausrichtung zu. Prüfe die Aufteilung zuerst mit kurzem Text und justiere Abstände und Zuschnitt.",
+          "Starte die Wiedergabe auf dem iPhone. Tippe auf das laufende Bild, um die Navigation einzublenden und den Raum zu pausieren oder zu schließen."
+        ],
+        "result": "Beide Geräte zeigen ihren Teil derselben Laufschrift. Ein iPhone- oder iPad-Host zählt als eigener Bildschirm: Dieses Beispiel nutzt 2 Displays, nicht 1."
+      },
+      {
+        "id": "video-wall",
+        "title": "Eine lokale Videowand für Ausstellungen",
+        "overview": "Verteile ein lokal abspielbares Video für Messen oder Produktdemos über nahe Geräte. Bereite die Datei am Host vor und warte die vollständige Übertragung ab.",
+        "linkLabel": "Lokale Videowand vorbereiten",
+        "steps": [
+          "Wähle am iPhone- oder iPad-Host Video und importiere eine lokal abspielbare Datei. Stelle die Gesamtzahl der Displays inklusive Host und das Layout vor dem Erstellen ein.",
+          "Tritt mit jedem Display bei und genehmige Anfragen. Apple TV kann als Empfänger beitreten; lasse den Host weiterlaufen.",
+          "Ordne jedes Display passend zur realen Position und Ausrichtung zu und warte den Abschluss der Videoübertragung ab. Gleiche Abstände und Zuschnitt ab.",
+          "Starte die Wiedergabe und beobachte einen vollständigen Durchlauf inklusive Pause und Fortsetzen vor dem Event."
+        ],
+        "result": "Jedes Display zeigt seinen Ausschnitt des gewählten Videos. Keine Desktop-Spiegelung und kein geschütztes Streaming; gemeinsame Zeitleiste bedeutet keinen Hardware-Frame-Lock."
+      },
+      {
+        "id": "mac",
+        "title": "Eine Displaywand auf einem Mac testen",
+        "overview": "Behalte die Steuerung in einem Fenster und tritt mit separaten Display-Node-Fenstern bei. Nur beigetretene Display-Fenster belegen Positionen in der Wand.",
+        "linkLabel": "Mac-Mehrfenster-Schritte ansehen"
+      }
+    ],
+    "checklistTitle": "Vor dem Start prüfen",
+    "checklist": [
+      "Lasse den Host-Raum geöffnet und prüfe, ob alle vorgesehenen Displays beigetreten und genehmigt sind.",
+      "Anzahl prüfen: Ein iPhone/iPad-Host zählt als Bildschirm, das Mac-Steuerfenster nicht.",
+      "Position, Ausrichtung, Abstand und Zuschnitt mit dem physischen Aufbau abgleichen.",
+      "Bei Video auf die abgeschlossene Übertragung aller Displays warten.",
+      "Den realen Aufbau inklusive vollständigem Durchlauf und Pause/Weiter vorab testen."
+    ],
+    "limits": "Die iPhone/iPad-Auswahl erlaubt bis zu 20 Displays für Text oder 6 für Video. Das sind Konfigurationsgrenzen, keine Garantie für getestete Kapazität oder bildgenaue Hardware-Synchronisation.",
+    "troubleshootingTitle": "Probleme in dieser Reihenfolge prüfen",
+    "troubleshooting": [
+      {
+        "title": "Der Raum erscheint nicht",
+        "checks": [
+          "Prüfe, ob der Host-Raum offen ist und die Geräte nah beieinander liegen. Nutze dasselbe lokale WLAN ohne Gäste-Isolierung.",
+          "Prüfe den lokalen Netzwerkzugriff in den Einstellungen auf jedem Gerät und starte die Suche danach erneut."
+        ]
+      },
+      {
+        "title": "Ein Display zeigt den falschen Ausschnitt",
+        "checks": [
+          "Prüfe zuerst die zugewiesene Position. Ein Neuzuweisen ändert sofort den gezeigten Bereich.",
+          "Vergleiche Ausrichtung, Abstand und Zuschnitt mit dem realen Aufbau anhand eines kurzen Textes."
+        ]
+      },
+      {
+        "title": "Ein beigetretenes Display bleibt bei Video leer",
+        "checks": [
+          "Prüfe Genehmigung, zugewiesene Position und ob die Videoübertragung abgeschlossen ist.",
+          "Bestätige, dass die Datei lokal abspielbar ist. Geschütztes Streaming wird nicht unterstützt."
+        ]
+      },
+      {
+        "title": "Abweichungen beim Timing zwischen Geräten",
+        "checks": [
+          "Teste denselben Aufbau mit identischem Inhalt, Netzwerk und mehreren Schleifen.",
+          "Eine gemeinsame Zeitleiste garantiert keinen Hardware-Frame-Lock. Nutze bei Bedarf einen einfacheren Aufbau oder Laufschrift."
+        ]
+      }
+    ],
+    "downloadTitle": "Screens Together laden",
+    "downloadText": "Installiere die App auf jedem beteiligten Gerät. Aktuelle Verfügbarkeit im App Store.",
+    "relatedTitle": "Verwandte Seiten",
+    "homeLabel": "Beispiele und Produktübersicht",
+    "supportLabel": "Support mit Raum- und Gerätedetails kontaktieren"
+  },
+  "ja": {
+    "casesTitle": "手元の画面から始める",
+    "casesIntro": "大きなディスプレイウォールを組む前に、まずは小さく具体的な構成で試してみましょう。各端末が同じ文字や動画の担当領域を表示します。",
+    "examplesTitle": "すぐ試せる2つの構成例",
+    "storeCaseLabel": "App Storeで見る",
+    "cases": [
+      {
+        "id": "text-sign",
+        "title": "2画面のスクロール看板",
+        "overview": "1台の iPhone や iPad で LED・ネオン風の看板を即座に全画面表示でき、2台組み合わせればホストも一部を表示する歓迎サインとして使えます。",
+        "linkLabel": "2画面サインを設定する",
+        "steps": [
+          "1台だけで使う場合は「単体サイン」を開けばルーム不要ですぐ全画面表示できます。2画面以上で使う場合は「ホストルーム」でテキストを選び、短い文を入力してから画面数を 2 に設定して作成します。",
+          "iPad で「ディスプレイ」を開き、近くのルームに参加します。承認が必要な場合は iPhone で許可してください。",
+          "2つの画面位置と縦横方向を割り当てます。短い文字で担当範囲を確認し、間隔や切り取り位置を調整します。",
+          "iPhone で再生を開始します。一時停止や終了時は再生画面をタップしてナビゲーションを表示し、ホストルームに戻ります。"
+        ],
+        "result": "両方の端末に同じスクロール文字の担当部分が表示されます。iPhone/iPad ホスト自身も1画面として数えるため、この例では 1 ではなく 2 画面を選びます。"
+      },
+      {
+        "id": "video-wall",
+        "title": "展示会向けのローカル動画ウォール",
+        "overview": "ローカル再生できる動画を複数の端末に分割表示します。ホストでファイルを選び、転送完了を待ってから再生します。",
+        "linkLabel": "ローカル動画ウォールを準備",
+        "steps": [
+          "iPhone または iPad ホストで「動画」を選び、ローカル再生できるファイルを読み込みます。ホストを含めた総画面数と配置を設定してルームを作成します。",
+          "各ディスプレイから参加し、必要に応じて承認します。Apple TV は受信端末として参加できます。再生中はホスト端末を起動したままにします。",
+          "実際の配置に合わせて位置と向きを割り当て、参加端末への動画転送が完了するのを待ってから間隔と切り取り位置を補正します。",
+          "再生を開始し、実機で1周通しで確認します。本番前に画面境界、一時停止、再開をテストしてください。"
+        ],
+        "result": "各画面に動画の担当領域が表示されます。デスクトップ全体のミラーリングや保護された配信動画の再生ではありません。共有タイムラインはハードウェア級のフレームロックを保証しません。"
+      },
+      {
+        "id": "mac",
+        "title": "1台の Mac で画面ウォールを試す",
+        "overview": "1つのウィンドウをコントローラーにし、別の Display Node ウィンドウから参加します。参加した表示ウィンドウだけが壁の位置を使います。",
+        "linkLabel": "Mac 複数ウィンドウの手順を見る"
+      }
+    ],
+    "checklistTitle": "再生前に確認すること",
+    "checklist": [
+      "ホストルームを開いたままにし、予定のディスプレイがすべて参加・承認済みであることを確認する。",
+      "画面数を確認する：iPhone/iPad ホストは1画面に数えますが、Mac のコントロールウィンドウは数えません。",
+      "実際の配置と割り当て・向き・間隔・切り取り位置が一致しているか確認する。",
+      "動画の場合は、参加端末への転送が完了してから再生を開始する。",
+      "本番と同じ端末・内容・Wi-Fi で1周通し再生と一時停止／再開を事前テストする。"
+    ],
+    "limits": "iPhone/iPad のレイアウト設定では、テキスト最大20画面・動画最大6画面まで選択できます。これは設定上限であり、同時接続性能やフレーム完全一致の保証ではありません。",
+    "troubleshootingTitle": "問題が起きたときの確認順",
+    "troubleshooting": [
+      {
+        "title": "ルームが見つからない",
+        "checks": [
+          "ホストルームが開いていて端末が近くにあるか確認します。端末間通信を遮断するゲスト Wi-Fi は避け、同じローカル Wi-Fi を試してください。",
+          "設定アプリの「ローカルネットワーク」権限を確認し、許可後にアプリへ戻って再検索してください。"
+        ]
+      },
+      {
+        "title": "意図しない部分が表示される",
+        "checks": [
+          "端末を動かす前に割り当て位置を確認します。割り当て変更だけで表示範囲が切り替わります。",
+          "短い文字を使って向き・間隔・切り取り位置を実配置と比較します。"
+        ]
+      },
+      {
+        "title": "参加済みなのに動画画面が暗い",
+        "checks": [
+          "承認・位置割り当て・動画転送の完了を確認します。",
+          "ローカル再生できるファイルか確認してください。保護されたストリーミングは再生できません。"
+        ]
+      },
+      {
+        "title": "端末ごとに再生タイミングがずれる",
+        "checks": [
+          "本番と同じ端末・動画・ネットワークで複数ループ再生して確認します。",
+          "共有タイムラインはハードウェア級の同期を保証しません。必要に応じてシンプルな構成やスクロール文字へ切り替えてください。"
+        ]
+      }
+    ],
+    "downloadTitle": "Screens Together を入手",
+    "downloadText": "参加する各端末にインストールしてください。提供状況は App Store で確認できます。",
+    "relatedTitle": "関連ページ",
+    "homeLabel": "活用例と製品概要",
+    "supportLabel": "端末とルーム情報を添えてサポートへ連絡"
+  },
+  "ko": {
+    "casesTitle": "가지고 있는 화면으로 시작하기",
+    "casesIntro": "큰 디스플레이 월을 구성하기 전에 먼저 작고 명확한 조합으로 테스트해 보세요. 각 기기가 같은 문구나 영상의 배정된 영역을 표시합니다.",
+    "examplesTitle": "바로 따라 할 수 있는 두 가지 구성",
+    "storeCaseLabel": "App Store에서 보기",
+    "cases": [
+      {
+        "id": "text-sign",
+        "title": "두 화면 스크롤 안내판",
+        "overview": "iPhone이나 iPad 한 대로 LED·네온 전광판을 즉시 전체 화면 재생하거나, 두 기기를 연결해 환영 메시지와 부스 안내를 펼쳐 보세요.",
+        "linkLabel": "두 화면 안내판 설정하기",
+        "steps": [
+          "기기 한 대만 있을 때는 '단일 전광판'을 열어 방을 만들지 않고 바로 전체 화면 문구를 재생할 수 있습니다. 여러 화면을 쓸 때는 호스트 방에서 텍스트를 선택하고 짧은 문구를 입력한 뒤 화면 수를 2로 설정해 방을 만듭니다.",
+          "iPad에서 디스플레이 탭을 열어 주변 방에 참가합니다. 승인이 필요하면 iPhone에서 허용하세요.",
+          "두 화면 위치와 가로/세로 방향을 배정합니다. 짧은 문구로 각 기기의 영역을 확인한 뒤 간격과 자르기 오프셋을 조정합니다.",
+          "iPhone에서 재생을 시작합니다. 일시 정지나 종료 시 재생 화면을 탭해 탐색 바를 열고 호스트 방으로 돌아가세요."
+        ],
+        "result": "두 기기가 하나의 스크롤 문구 중 각자의 영역을 표시합니다. iPhone/iPad 호스트도 화면 수에 포함되므로 이 예시는 1이 아닌 2 화면입니다."
+      },
+      {
+        "id": "video-wall",
+        "title": "전시회용 로컬 비디오 월",
+        "overview": "로컬에서 재생 가능한 영상을 여러 주변 기기에 나눠 표시합니다. 호스트에서 파일을 준비하고 전송 완료 후 재생하세요.",
+        "linkLabel": "로컬 비디오 월 준비하기",
+        "steps": [
+          "iPhone 또는 iPad 호스트에서 비디오를 선택하고 로컬 파일을 가져옵니다. 호스트를 포함한 총 화면 수와 레이아웃을 설정하고 방을 만듭니다.",
+          "각 디스플레이에서 참가하고 필요 시 승인합니다. Apple TV는 수신기로 참가할 수 있으며 호스트는 계속 켜 두세요.",
+          "실제 배치에 맞게 위치와 방향을 지정하고 모든 기기에 영상 전송이 완료될 때까지 기다린 뒤 간격과 자르기 위치를 보정합니다.",
+          "재생을 시작하고 한 바퀴 전체를 확인하세요. 행사 전에 화면 경계, 일시 정지 및 재개를 테스트합니다."
+        ],
+        "result": "각 화면이 선택한 영상의 배정된 영역을 재생합니다. 전체 데스크톱 미러링이나 보호된 스트리밍 재생이 아니며, 공유 타임라인은 하드웨어 프레임 록을 보장하지 않습니다."
+      },
+      {
+        "id": "mac",
+        "title": "Mac 한 대에서 비디오 월 테스트하기",
+        "overview": "컨트롤러는 한 창에 두고 별도의 Display Node 창으로 방에 참가합니다. 참가한 디스플레이 창만 화면 위치를 차지합니다.",
+        "linkLabel": "Mac 다중 창 단계 보기"
+      }
+    ],
+    "checklistTitle": "재생하기 전에 확인할 사항",
+    "checklist": [
+      "호스트 방이 열려 있고 사용할 모든 디스플레이가 참가 및 승인되었는지 확인하세요.",
+      "화면 수 확인: iPhone/iPad 호스트는 화면 1개로 계산되지만 Mac 컨트롤러 창은 제외됩니다.",
+      "배정된 위치와 실제 배치의 방향, 간격, 자르기 오프셋이 일치하는지 확인하세요.",
+      "영상 모드에서는 모든 기기의 파일 전송이 완료될 때까지 기다렸다가 재생하세요.",
+      "행사 전 실제 기기·콘텐츠·네트워크로 전체 루프와 일시 정지/재개를 테스트하세요."
+    ],
+    "limits": "iPhone/iPad 레이아웃 선택기는 텍스트 최대 20화면, 영상 최대 6화면까지 지원합니다. 이는 설정 한도이며 동시 연결 성능이나 프레임 완벽 일치를 보장하지 않습니다.",
+    "troubleshootingTitle": "이 순서로 문제를 확인하세요",
+    "troubleshooting": [
+      {
+        "title": "방이 보이지 않음",
+        "checks": [
+          "호스트 방이 열려 있고 기기가 가까이 있는지 확인하세요. 기기 격리가 없는 동일한 로컬 Wi-Fi를 사용해 보세요.",
+          "각 기기의 설정에서 로컬 네트워크 권한을 확인한 뒤 앱으로 돌아와 다시 검색하세요."
+        ]
+      },
+      {
+        "title": "화면이 잘못된 영역을 표시함",
+        "checks": [
+          "기기를 옮기기 전에 배정된 위치를 확인하세요. 위치 배정을 바꾸면 표시 영역이 즉시 바뀝니다.",
+          "짧은 문구로 방향, 간격, 자르기 오프셋을 실제 배치와 비교하세요."
+        ]
+      },
+      {
+        "title": "참가한 화면에 영상이 비어 있음",
+        "checks": [
+          "호스트 승인, 화면 위치 배정, 영상 전송 완료 여부를 확인하세요.",
+          "파일이 로컬에서 재생 가능한지 확인하세요. 보호된 스트리밍 영상은 지원하지 않습니다."
+        ]
+      },
+      {
+        "title": "기기 간 재생 타이밍이 어긋남",
+        "checks": [
+          "행사장에서 쓸 동일한 기기·네트워크·파일로 여러 번 반복 재생해 보세요.",
+          "공유 타임라인은 하드웨어 동기화를 보장하지 않습니다. 필요 시 더 단순한 배치나 스크롤 문구를 사용하세요."
+        ]
+      }
+    ],
+    "downloadTitle": "Screens Together 다운로드",
+    "downloadText": "참여하는 모든 기기에 설치하세요. 현재 제공 여부는 App Store에서 확인할 수 있습니다.",
+    "relatedTitle": "관련 페이지",
+    "homeLabel": "활용 사례 및 제품 개요",
+    "supportLabel": "기기와 방 정보로 지원팀에 문의"
   }
 }
