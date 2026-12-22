@@ -18,6 +18,7 @@ const captures = JSON.parse(read('images/mac-screenshots.json'));
 const homeCopy = JSON.parse(read('content/home.json'));
 const helpCopy = JSON.parse(read('content/help.json'));
 const guideCopy = JSON.parse(read('content/guides.json'));
+assert.deepEqual(Object.keys(guideCopy).sort(), [...locales].sort(), 'guides.json must cover all 8 locales');
 assert.deepEqual(Object.keys(captures).sort(), [...locales].sort());
 for (const [locale, capture] of Object.entries(captures)) {
   assert.equal(capture.file, `images/mac-${locale}.jpg`);
@@ -176,6 +177,10 @@ function check(doc, url, alias = false, live = false) {
       for (const item of guide.cases) {
         assert.ok(text(cases).includes(item.title) && text(cases).includes(item.overview), `${url}: missing use-case content`);
         assert.ok(walk(cases).some(node => node.tagName === 'a' && attr(node, 'href') === route(locale, 'help.html') + '#' + item.id), `${url}: missing use-case guide link`);
+        const cppAnchor = walk(cases).find(node => node.tagName === 'a' && attr(node, 'data-cpp-link') === item.id);
+        assert.ok(cppAnchor, `${url}: missing CPP attribution link for ${item.id}`);
+        const cppHref = attr(cppAnchor, 'href') || '';
+        assert.ok(cppHref.includes('ppid=') && cppHref.includes('ct='), `${url}: CPP link missing ppid/ct for ${item.id}`);
       }
     }
   }

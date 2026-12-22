@@ -98,7 +98,12 @@ for (const locale of [...locales, 'en-US']) {
       const next = parent.childNodes.indexOf(link) + 1;
       if (parent.childNodes[next]?.data !== '/email_off') insert(parent, '<!--/email_off-->', next);
     }
-    for (const link of walk(doc).filter(node => node.tagName === 'a' && attr(node, 'href') === 'https://apps.apple.com/app/id6673916351')) {
+    for (const link of walk(doc).filter(node => node.tagName === 'a' && attr(node, 'href')?.startsWith('https://apps.apple.com/app/id6673916351') && !attr(node, 'data-cpp-link'))) {
+      const currentHref = attr(link, 'href');
+      if (!currentHref.includes('ct=')) {
+        const slot = page.replace('.html', '');
+        setAttr(link, 'href', `https://apps.apple.com/app/id6673916351?ct=web_${encodeURIComponent(language)}_${encodeURIComponent(slot)}&mt=8`);
+      }
       const label = [...link.childNodes].reverse().find(node => node.nodeName === '#text');
       if (label) label.value = words.storeLabel;
     }

@@ -310,6 +310,19 @@ h3 {
 }
 .text-link:hover { color: var(--ink-deep); }
 .text-link:hover span { transform: translateX(4px); }
+.case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: auto;
+}
+.case-store-link {
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 600;
+}
+.case-store-link:hover { color: var(--brand-strong); }
 
 /* HERO — Asymmetric editorial split (FluidFriction + TextSniper fusion) */
 .hero {

@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
   <link rel="manifest" href="/favicon/site.webmanifest">
-  <link rel="stylesheet" href="/style/tokens.css?v=a76adb7e47e2"><link rel="stylesheet" href="/style/base.css?v=1055d6d2f990">
+  <link rel="stylesheet" href="/style/tokens.css?v=a76adb7e47e2"><link rel="stylesheet" href="/style/base.css?v=cd1a53da7580">
   <title>ヘルプ - Screens Together</title>
 
   <link rel="describedby" href="/llms.txt" type="text/plain">
@@ -43,11 +43,14 @@
     </header>
     <section class="article-panel" id="main-content" tabindex="-1">
       <h1>ヘルプ</h1>
-      <p class="lead">Screens Together は近くの iPhone、iPad、Mac、Apple TV をビデオウォールやスクロール文字の案内にします。ローカルの内容を選び、画面を接続して位置を割り当て、再生します。</p><nav class="article-toc" aria-label="よくある質問とトラブル対処"><a href="#setup">iPhone または iPad をホストにする</a><a href="#mac">1台の Mac で複数ウィンドウを使う</a><a href="#apple-tv">Apple TV から参加する</a><a href="#questions">よくある質問とトラブル対処</a></nav>
+      <p class="lead">Screens Together は近くの iPhone、iPad、Mac、Apple TV をビデオウォールやスクロール文字の案内にします。ローカルの内容を選び、画面を接続して位置を割り当て、再生します。</p><nav class="article-toc" aria-label="よくある質問とトラブル対処"><a href="#setup">iPhone または iPad をホストにする</a><a href="#examples">すぐ試せる2つの構成例</a><a href="#mac">1台の Mac で複数ウィンドウを使う</a><a href="#apple-tv">Apple TV から参加する</a><a href="#before-playback">再生前に確認すること</a><a href="#troubleshooting">問題が起きたときの確認順</a><a href="#questions">よくある質問とトラブル対処</a></nav>
 
 <section id="setup"><h2>iPhone または iPad をホストにする</h2><ol><li>Host a Room を開き、文字を選ぶかローカル再生できる動画を読み込み、ルーム作成前に画面数と配置を設定します。</li><li>iPhone または iPad のホストも1画面です。端末内だけの再生は1画面、複数端末では参加する全端末を数えます。</li><li>ルームを作成し、他の端末で Join as Display を開いて近くのルームに参加します。必要な場合はホストで参加を承認します。</li><li>各画面の位置と縦横方向を割り当て、実際の設置に合わせて間隔と切り取り位置を調整します。割り当ての変更で端末を動かさずに表示内容を変えられます。</li><li>参加と動画転送が完了してから再生します。ホストは表示ページに切り替わります。画面をタップしてナビゲーションを表示し、Host Room に戻ると一時停止やルーム終了ができます。</li></ol></section>
+<section id="examples"><h2>すぐ試せる2つの構成例</h2><article class="worked-example" id="text-sign"><h3>2画面のスクロール看板</h3><p>1台の iPhone や iPad で LED・ネオン風の看板を即座に全画面表示でき、2台組み合わせればホストも一部を表示する歓迎サインとして使えます。</p><ol><li>1台だけで使う場合は「単体サイン」を開けばルーム不要ですぐ全画面表示できます。2画面以上で使う場合は「ホストルーム」でテキストを選び、短い文を入力してから画面数を 2 に設定して作成します。</li><li>iPad で「ディスプレイ」を開き、近くのルームに参加します。承認が必要な場合は iPhone で許可してください。</li><li>2つの画面位置と縦横方向を割り当てます。短い文字で担当範囲を確認し、間隔や切り取り位置を調整します。</li><li>iPhone で再生を開始します。一時停止や終了時は再生画面をタップしてナビゲーションを表示し、ホストルームに戻ります。</li></ol><p>両方の端末に同じスクロール文字の担当部分が表示されます。iPhone/iPad ホスト自身も1画面として数えるため、この例では 1 ではなく 2 画面を選びます。</p></article><article class="worked-example" id="video-wall"><h3>展示会向けのローカル動画ウォール</h3><p>ローカル再生できる動画を複数の端末に分割表示します。ホストでファイルを選び、転送完了を待ってから再生します。</p><ol><li>iPhone または iPad ホストで「動画」を選び、ローカル再生できるファイルを読み込みます。ホストを含めた総画面数と配置を設定してルームを作成します。</li><li>各ディスプレイから参加し、必要に応じて承認します。Apple TV は受信端末として参加できます。再生中はホスト端末を起動したままにします。</li><li>実際の配置に合わせて位置と向きを割り当て、参加端末への動画転送が完了するのを待ってから間隔と切り取り位置を補正します。</li><li>再生を開始し、実機で1周通しで確認します。本番前に画面境界、一時停止、再開をテストしてください。</li></ol><p>各画面に動画の担当領域が表示されます。デスクトップ全体のミラーリングや保護された配信動画の再生ではありません。共有タイムラインはハードウェア級のフレームロックを保証しません。</p></article></section>
 <section id="mac"><h2>1台の Mac で複数ウィンドウを使う</h2><p>ネイティブ Mac の Host Controller はルームを自動で公開します。「ファイル &gt; 新規ウィンドウ」で2つ目を開き、Display Node を選んで参加します。表示ウィンドウが1つなら 1 x 1 にします。コントローラは表示画面に数えず、参加した Display Node ウィンドウを1画面と数えます。参加を承認し ツールバー の Play を押します。実際の別端末も参加できます。</p></section>
 <section id="apple-tv"><h2>Apple TV から参加する</h2><p>Apple TV は表示受信端末で、ホストにはなりません。iPhone、iPad、Mac でルームを開き、Apple TV から参加して承認し、ホストで再生します。iPhone または iPad と Apple TV は2画面、Mac コントローラに Apple TV だけを表示端末として接続する場合は 1 x 1 です。</p></section>
+<section id="before-playback"><h2>再生前に確認すること</h2><ul><li>ホストルームを開いたままにし、予定のディスプレイがすべて参加・承認済みであることを確認する。</li><li>画面数を確認する：iPhone/iPad ホストは1画面に数えますが、Mac のコントロールウィンドウは数えません。</li><li>実際の配置と割り当て・向き・間隔・切り取り位置が一致しているか確認する。</li><li>動画の場合は、参加端末への転送が完了してから再生を開始する。</li><li>本番と同じ端末・内容・Wi-Fi で1周通し再生と一時停止／再開を事前テストする。</li></ul><p>iPhone/iPad のレイアウト設定では、テキスト最大20画面・動画最大6画面まで選択できます。これは設定上限であり、同時接続性能やフレーム完全一致の保証ではありません。</p></section>
+<section id="troubleshooting"><h2>問題が起きたときの確認順</h2><h3>ルームが見つからない</h3><ul><li>ホストルームが開いていて端末が近くにあるか確認します。端末間通信を遮断するゲスト Wi-Fi は避け、同じローカル Wi-Fi を試してください。</li><li>設定アプリの「ローカルネットワーク」権限を確認し、許可後にアプリへ戻って再検索してください。</li></ul><h3>意図しない部分が表示される</h3><ul><li>端末を動かす前に割り当て位置を確認します。割り当て変更だけで表示範囲が切り替わります。</li><li>短い文字を使って向き・間隔・切り取り位置を実配置と比較します。</li></ul><h3>参加済みなのに動画画面が暗い</h3><ul><li>承認・位置割り当て・動画転送の完了を確認します。</li><li>ローカル再生できるファイルか確認してください。保護されたストリーミングは再生できません。</li></ul><h3>端末ごとに再生タイミングがずれる</h3><ul><li>本番と同じ端末・動画・ネットワークで複数ループ再生して確認します。</li><li>共有タイムラインはハードウェア級の同期を保証しません。必要に応じてシンプルな構成やスクロール文字へ切り替えてください。</li></ul></section>
 <section id="questions"><h2>よくある質問とトラブル対処</h2><h3>AirPlay やデスクトップミラーリングですか？</h3><p>いいえ。選択した文字や動画を各画面の担当範囲に分割します。デスクトップ全体、他の App、保護された配信サービスはミラーリングしません。</p>
 <h3>アカウントやインターネットは必要ですか？</h3><p>ローカルルームにアカウントやクラウドは不要です。各端末に App を入れ、近くに置き、ローカルネットワークを許可します。同じ Wi-Fi を推奨します。端末間の通信を隔離するネットワークでは検出できない場合があります。</p>
 <h3>サイズや縦横方向を混ぜられますか？</h3><p>はい。各画面の位置と方向を割り当て、実際の配置に合わせて間隔と切り取り位置を調整します。画面マッピングで端末を動かさずに表示範囲を変えられます。</p>
@@ -56,8 +59,8 @@
 <h3>Screens Together は何に使えますか？</h3><p>スクロール文字やローカル動画で、歓迎メッセージ、展示映像、ブースのデモを表示できます。各画面は割り当てられた部分を表示します。ローカルルームは遠隔操作のクラウドサイネージサービスではありません。</p>
 <h3>Apple TV だけでルームを作成できますか？</h3><p>いいえ。Apple TV は表示受信端末で、近くの iPhone、iPad、Mac のホストが必要です。内容、配置、再生はホストで設定します。iPhone や iPad のホストも1画面として数えます。</p>
 <h3>拒否したローカルネットワークへのアクセスを許可するには？</h3><p>iPhone や iPad の「設定 &gt; プライバシーとセキュリティ &gt; ローカルネットワーク」で Screens Together を許可します。対応する Mac ではシステム設定の同名ページを使います。App に戻ってルームを再検索してください。権限の確認画面は再表示されない場合があります。</p></section>
-<div class="download-strip"><div><strong>ScreensTogetherを入手</strong><p>同じアプリでホストルームを作成したり、近くの端末を表示タイルとして参加させたりできます。</p></div><a class="button primary compact" href="https://apps.apple.com/app/id6673916351"><img class="store-icon" src="/images/app-store-icon.svg" alt="">App Store のページ</a></div>
-    </section>
+<div class="download-strip"><div><strong>Screens Together を入手</strong><p>参加する各端末にインストールしてください。提供状況は App Store で確認できます。</p></div><a class="button primary compact" href="https://apps.apple.com/app/id6673916351?ct=web_ja_help&amp;mt=8"><img class="store-icon" src="/images/app-store-icon.svg" alt="">App Store のページ</a></div>
+    <nav class="related-guides" aria-label="関連ページ"><a href="/ja/#use-cases">活用例と製品概要</a><a href="/ja/support">端末とルーム情報を添えてサポートへ連絡</a></nav></section>
     <footer class="footer-bar"><nav class="language-links" aria-label="Language"><a href="/help">English</a><a href="/zh-Hans/help">简体中文</a><a href="/zh-Hant/help">繁體中文</a><a href="/es-ES/help">Español</a><a href="/fr-FR/help">Français</a><a href="/de-DE/help">Deutsch</a><a href="/ja/help" aria-current="page">日本語</a><a href="/ko/help">한국어</a></nav><span>© 2026 Peter Luo. Screens Together.</span><div class="footer-links"><a href="/ja/support">サポート</a><a href="/ja/privacy-policy">プライバシー</a></div></footer>
   </main>
 

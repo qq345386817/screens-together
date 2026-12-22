@@ -2,8 +2,13 @@ import { find, attr, insert, route, escape, setAttr, walk, read, text } from './
 
 const e = escape;
 const store = 'https://apps.apple.com/app/id6673916351';
+const cppMap = {
+  'text-sign': { ppid: 'fa23215e-1e91-4897-81dc-dedc583e997d', slug: 'marquee' },
+  'video-wall': { ppid: '1a4bde9f-4032-4c21-a7b8-c76140e4208f', slug: 'videowall' },
+  'mac': { ppid: '9931f7d3-5bd9-4f00-867e-383e6dae93d7', slug: 'local' }
+};
 const captures = JSON.parse(read('images/mac-screenshots.json'));
-const action = label => `<a class="button primary" href="${store}"><img class="store-icon" src="/images/app-store-icon.svg" width="22" height="22" alt="">${e(label)}</a>`;
+const action = (label, slot = 'home', lang = 'en') => `<a class="button primary" href="${store}?ct=web_${encodeURIComponent(lang)}_${encodeURIComponent(slot)}&mt=8"><img class="store-icon" src="/images/app-store-icon.svg" width="22" height="22" alt="">${e(label)}</a>`;
 
 const BENEFIT_ICONS = [
   '<span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4" width="15" height="12" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M6 10h8M11.5 7.5 14 10l-2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>',
@@ -60,7 +65,7 @@ export function renderHome(doc, locale, words, home, guide) {
           <h1 id="product-title">Screens Together</h1>
           <p class="tagline">${e(home.tagline)}<span class="tagline-wave" aria-hidden="true"><i></i></span></p>
           <p class="lead">${e(lead)}</p>
-          <div class="actions">${action(words.storeLabel)}<a class="button secondary" href="#live-demo">${e(home.tryDemo || home.setup)}<span aria-hidden="true"> ↓</span></a></div>
+          <div class="actions">${action(words.storeLabel, 'hero', imageLocale)}<a class="button secondary" href="#live-demo">${e(home.tryDemo || home.setup)}<span aria-hidden="true"> ↓</span></a></div>
           <ul class="benefits">${home.facts.map((item, idx) => `<li>${BENEFIT_ICONS[idx] || ''}<span>${e(item)}</span></li>`).join('')}</ul>
         </div>
         <figure class="hero-stage">
@@ -170,7 +175,14 @@ export function renderHome(doc, locale, words, home, guide) {
         <h2 id="cases-title">${e(guide.casesTitle)}</h2>
         <p class="section-intro">${e(guide.casesIntro)}</p>
       </div>
-      <div class="case-list">${guide.cases.map((item, index) => `<article class="case-card" data-reveal="" style="--reveal-delay:${index * 90}ms">${CASE_SVGS[index] || ''}<h3>${e(item.title)}</h3><p>${e(item.overview)}</p><a class="text-link" href="${help}#${e(item.id)}">${e(item.linkLabel)} <span aria-hidden="true">→</span></a></article>`).join('')}</div>
+      <div class="case-list">${guide.cases.map((item, index) => {
+        const cpp = cppMap[item.id];
+        const cppUrl = cpp ? `${store}?ppid=${cpp.ppid}&ct=web_${encodeURIComponent(imageLocale)}_${cpp.slug}&mt=8` : null;
+        const storeLink = cppUrl && guide.storeCaseLabel
+          ? `<a class="text-link case-store-link" data-cpp-link="${e(item.id)}" href="${e(cppUrl)}">${e(guide.storeCaseLabel)} <span aria-hidden="true">↗</span></a>`
+          : '';
+        return `<article class="case-card" data-reveal="" style="--reveal-delay:${index * 90}ms">${CASE_SVGS[index] || ''}<h3>${e(item.title)}</h3><p>${e(item.overview)}</p><div class="case-links"><a class="text-link" href="${help}#${e(item.id)}">${e(item.linkLabel)} <span aria-hidden="true">→</span></a>${storeLink}</div></article>`;
+      }).join('')}</div>
     </section>` : ''}
 
     <section class="section mac-story${guide ? '' : ' band band--tint'}" aria-labelledby="mac-title">
@@ -213,7 +225,7 @@ export function renderHome(doc, locale, words, home, guide) {
           <p>${e(home.closingText)}</p>
         </div>
         <div class="closing-cta">
-          ${action(words.storeLabel)}
+          ${action(words.storeLabel, 'closing', imageLocale)}
           <p class="availability">${e(home.free)}</p>
         </div>
       </div>
