@@ -24,7 +24,7 @@ if (topbar) {
 document.addEventListener('click', event => {
   const link = event.target?.closest?.('a.android-dl');
   if (!link || typeof navigator.sendBeacon !== 'function') return;
-  const artifact = (link.getAttribute('href') || '').split('/').pop() || 'ScreensTogether-1.2.4.apk';
+  const artifact = (link.getAttribute('href') || '').split('/').pop() || 'ScreensTogether-1.2.5.apk';
   const payload = JSON.stringify({
     artifact,
     locale: document.documentElement.lang || 'en',

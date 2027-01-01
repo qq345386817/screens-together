@@ -54,4 +54,4 @@
 ## Optional
 
 - [App Store listing](https://apps.apple.com/app/id6673916351): Current store availability.
-- [Android APK download](https://dl.screens-together.luopeike.com/ScreensTogether-1.2.4.apk): Direct signed release APK (v1.2.4, Android 8.0+).
+- [Android APK download](https://dl.screens-together.luopeike.com/ScreensTogether-1.2.5.apk): Direct signed release APK (v1.2.5, Android 8.0+).
