@@ -115,7 +115,7 @@ for (const locale of [...locales, 'en-US']) {
       { '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description, inLanguage: language,
         isPartOf: { '@id': origin + '/#website' }, about: { '@id': origin + '/#app' } }
     ];
-    if (page === 'index.html') graph.push({ '@type': 'SoftwareApplication', '@id': origin + '/#app', name: 'Screens Together', alternateName: 'ScreensTogether', applicationCategory: 'MultimediaApplication', operatingSystem: 'iOS, iPadOS, macOS, tvOS, Android', url: origin + '/', sameAs: 'https://apps.apple.com/app/id6673916351', description: text(find(doc, 'p', 'class', 'lead')), image: origin + '/favicon/android-chrome-512x512.png', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } });
+    if (page === 'index.html') graph.push({ '@type': 'SoftwareApplication', '@id': origin + '/#app', name: 'Screens Together', alternateName: 'ScreensTogether', applicationCategory: 'MultimediaApplication', operatingSystem: 'iOS, iPadOS, macOS, tvOS, Android', url: origin + '/', sameAs: 'https://apps.apple.com/app/id6673916351', downloadUrl: 'https://apps.apple.com/app/id6673916351', installUrl: ANDROID_APK_URL, description: text(find(doc, 'p', 'class', 'lead')), image: origin + '/favicon/android-chrome-512x512.png', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } });
     if (page !== 'index.html') graph.push({ '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'ScreensTogether', item: origin + route(locale, 'index.html') },
       { '@type': 'ListItem', position: 2, name: text(find(doc, 'h1')), item: url }
