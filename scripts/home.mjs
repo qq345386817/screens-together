@@ -4,9 +4,14 @@ const e = escape;
 const store = 'https://apps.apple.com/app/id6673916351';
 const cppMap = {
   'text-sign': { ppid: 'fa23215e-1e91-4897-81dc-dedc583e997d', slug: 'marquee' },
-  'video-wall': { ppid: '1a4bde9f-4032-4c21-a7b8-c76140e4208f', slug: 'videowall' },
-  'mac': { ppid: '9931f7d3-5bd9-4f00-867e-383e6dae93d7', slug: 'local' }
+  'video-wall': { ppid: 'c364cd38-bd40-40ca-9f38-796fdd2067b8', slug: 'exhibition' },
+  'mac': { ppid: '1a4bde9f-4032-4c21-a7b8-c76140e4208f', slug: 'multiscreen' }
 };
+const platformCppList = [
+  { id: 'signage', ppid: '658dc4e2-7815-4766-923c-df938e065c6b', slug: 'signage' },
+  { id: 'calibration', ppid: '4c2db724-749b-45a1-ab71-8276d5feaff7', slug: 'calibration' },
+  { id: 'presentation', ppid: '9931f7d3-5bd9-4f00-867e-383e6dae93d7', slug: 'presentation' }
+];
 const captures = JSON.parse(read('images/mac-screenshots.json'));
 const action = (label, slot = 'home', lang = 'en') => `<a class="button primary" href="${store}?ct=web_${encodeURIComponent(lang)}_${encodeURIComponent(slot)}&mt=8"><img class="store-icon" src="/images/app-store-icon.svg" width="22" height="22" alt="">${e(label)}</a>`;
 export const ANDROID_APK_URL = 'https://dl.screens-together.luopeike.com/ScreensTogether-1.2.4.apk';
@@ -230,7 +235,14 @@ export function renderHome(doc, locale, words, home, guide) {
       <div class="section-heading" data-reveal="">
         <h2 id="platform-title">${e(words.platformTitle)}</h2>
       </div>
-      <div class="platforms">${['iPhone / iPad', 'Mac', 'Apple TV'].map((name, index) => `<article class="platform-card" data-reveal="" style="--reveal-delay:${index * 90}ms"><div class="platform-head">${PLATFORM_SVGS[index] || ''}${roleBadges[index] ? `<span class="role-badge">${e(roleBadges[index])}</span>` : ''}</div><h3>${name}</h3><p>${e(home.roles[index])}</p><a class="text-link" href="${help}#${['setup','mac','apple-tv'][index]}">${e(home.roleLinks[index])} <span aria-hidden="true">→</span></a></article>`).join('')}</div>
+      <div class="platforms">${['iPhone / iPad', 'Mac', 'Apple TV'].map((name, index) => {
+        const pCpp = platformCppList[index];
+        const pCppUrl = pCpp ? `${store}?ppid=${pCpp.ppid}&ct=web_${encodeURIComponent(imageLocale)}_${pCpp.slug}&mt=8` : null;
+        const pStoreLink = pCppUrl && guide?.storeCaseLabel
+          ? `<a class="text-link case-store-link" data-cpp-link="${e(pCpp.id)}" href="${e(pCppUrl)}">${e(guide.storeCaseLabel)} <span aria-hidden="true">↗</span></a>`
+          : '';
+        return `<article class="platform-card" data-reveal="" style="--reveal-delay:${index * 90}ms"><div class="platform-head">${PLATFORM_SVGS[index] || ''}${roleBadges[index] ? `<span class="role-badge">${e(roleBadges[index])}</span>` : ''}</div><h3>${name}</h3><p>${e(home.roles[index])}</p><div class="case-links"><a class="text-link" href="${help}#${['setup','mac','apple-tv'][index]}">${e(home.roleLinks[index])} <span aria-hidden="true">→</span></a>${pStoreLink}</div></article>`;
+      }).join('')}</div>
     </section>
 
     <section class="section home-faq" id="questions" aria-labelledby="faq-title">
