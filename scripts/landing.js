@@ -3,6 +3,166 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.classList.add('js-ready');
 
+  /* 0. Bézier Easing solver (gre/bezier-easing: spline table + Newton-Raphson + bisection fallback) */
+  function createBezierEasing(x1, y1, x2, y2) {
+    if (x1 === y1 && x2 === y2) return x => x;
+    const A = (a1, a2) => 1.0 - 3.0 * a2 + 3.0 * a1;
+    const B = (a1, a2) => 3.0 * a2 - 6.0 * a1;
+    const C = a1 => 3.0 * a1;
+    const calc = (t, a1, a2) => ((A(a1, a2) * t + B(a1, a2)) * t + C(a1)) * t;
+    const slope = (t, a1, a2) => 3.0 * A(a1, a2) * t * t + 2.0 * B(a1, a2) * t + C(a1);
+
+    const kSize = 11;
+    const kStep = 1.0 / (kSize - 1.0);
+    const samples = new Float32Array(kSize);
+    for (let i = 0; i < kSize; i++) samples[i] = calc(i * kStep, x1, x2);
+
+    function binarySubdivide(aX, aA, aB) {
+      let currentX = 0;
+      let currentT = 0;
+      for (let i = 0; i < 10; i++) {
+        currentT = aA + (aB - aA) * 0.5;
+        currentX = calc(currentT, x1, x2) - aX;
+        if (currentX > 0.0) aB = currentT;
+        else aA = currentT;
+        if (Math.abs(currentX) <= 0.0000001) break;
+      }
+      return currentT;
+    }
+
+    function newtonRaphson(aX, guessT) {
+      for (let i = 0; i < 4; i++) {
+        const s = slope(guessT, x1, x2);
+        if (s === 0.0) return guessT;
+        guessT -= (calc(guessT, x1, x2) - aX) / s;
+      }
+      return guessT;
+    }
+
+    function getTForX(aX) {
+      let intervalStart = 0.0;
+      let idx = 1;
+      const last = kSize - 1;
+      for (; idx !== last && samples[idx] <= aX; idx++) intervalStart += kStep;
+      idx--;
+      const denom = samples[idx + 1] - samples[idx];
+      const dist = denom ? (aX - samples[idx]) / denom : 0;
+      const guessT = intervalStart + dist * kStep;
+      const initialSlope = slope(guessT, x1, x2);
+      if (initialSlope >= 0.001) return newtonRaphson(aX, guessT);
+      if (initialSlope === 0.0) return guessT;
+      return binarySubdivide(aX, intervalStart, intervalStart + kStep);
+    }
+
+    return x => {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      return calc(getTForX(x), y1, y2);
+    };
+  }
+
+  const easeLayout = createBezierEasing(0.22, 1, 0.36, 1);
+
+  /* 0b. NumberFlow-style per-digit rolling reel */
+  function createNumberReel(container, suffix = '', initialValue = 0) {
+    if (!container) return { set() {} };
+    container.textContent = '';
+    const wrap = document.createElement('span');
+    wrap.className = 'nf-wrap';
+    const digitsEl = document.createElement('span');
+    digitsEl.className = 'nf-digits';
+    wrap.appendChild(digitsEl);
+    if (suffix) {
+      const suffixEl = document.createElement('span');
+      suffixEl.className = 'nf-suffix';
+      suffixEl.textContent = suffix;
+      wrap.appendChild(suffixEl);
+    }
+    container.appendChild(wrap);
+
+    let lastValue = NaN;
+    let lastStr = '';
+
+    function render(value, force = false) {
+      const rounded = Math.round(value);
+      const str = String(rounded);
+      if (!force && str === lastStr) return;
+      const dir = Number.isNaN(lastValue) || rounded === lastValue ? 0 : (rounded > lastValue ? 1 : -1);
+      const oldChars = lastStr.split('');
+      const newChars = str.split('');
+      const prevLen = oldChars.length;
+      const nextLen = newChars.length;
+
+      digitsEl.innerHTML = '';
+      for (let i = 0; i < nextLen; i++) {
+        const ch = newChars[i];
+        const prevIdx = prevLen - (nextLen - i);
+        const prevCh = prevIdx >= 0 ? oldChars[prevIdx] : '';
+        const col = document.createElement('span');
+        col.className = 'nf-col';
+
+        const curr = document.createElement('span');
+        curr.className = 'nf-digit';
+        curr.textContent = ch;
+
+        if (!reducedMotion && dir !== 0 && prevCh !== ch) {
+          if (prevCh) {
+            const old = document.createElement('span');
+            old.className = 'nf-prev ' + (dir > 0 ? 'is-exit-up' : 'is-exit-down');
+            old.textContent = prevCh;
+            col.appendChild(old);
+            old.addEventListener('animationend', () => old.remove(), { once: true });
+          }
+          curr.classList.add(dir > 0 ? 'is-enter-up' : 'is-enter-down');
+        }
+        col.appendChild(curr);
+        digitsEl.appendChild(col);
+      }
+      lastValue = rounded;
+      lastStr = str;
+    }
+
+    render(initialValue, true);
+    return { set: render };
+  }
+
+  /* 0c. React Bits SEO-safe staggered token entrance for hero tagline */
+  const tagline = document.querySelector('.tagline');
+  if (tagline && !reducedMotion) {
+    const textNode = [...tagline.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.nodeValue.trim());
+    if (textNode) {
+      const raw = textNode.nodeValue;
+      tagline.setAttribute('aria-label', raw.trim());
+      const docLang = document.documentElement.lang || 'en';
+      const isCJK = /^(zh|ja|ko)/i.test(docLang);
+      let tokens = [];
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        const seg = new Intl.Segmenter(docLang, { granularity: isCJK ? 'grapheme' : 'word' });
+        tokens = [...seg.segment(raw)].map(s => s.segment);
+      } else {
+        tokens = isCJK ? [...raw] : raw.split(/(\s+)/);
+      }
+      const maxTokens = 26;
+      if (tokens.length <= maxTokens) {
+        const frag = document.createDocumentFragment();
+        let idx = 0;
+        for (const tok of tokens) {
+          if (/^\s+$/.test(tok)) {
+            frag.appendChild(document.createTextNode(tok));
+          } else {
+            const span = document.createElement('span');
+            span.className = 'rb-token';
+            span.setAttribute('aria-hidden', 'true');
+            span.style.setProperty('--token-i', String(idx++));
+            span.textContent = tok;
+            frag.appendChild(span);
+          }
+        }
+        textNode.replaceWith(frag);
+      }
+    }
+  }
+
   /* 1. Scroll-driven ambient glow, page progress rail, and kinetic section pacing */
   const landing = document.querySelector('.landing');
   const demoShell = document.querySelector('.demo-shell');
@@ -64,6 +224,45 @@
     }
   }
 
+  /* 2b. Motion-style smooth WAAPI FAQ accordion */
+  if (!reducedMotion) {
+    document.querySelectorAll('.questions details').forEach(details => {
+      const summary = details.querySelector('summary');
+      const body = details.querySelector('p');
+      if (!summary || !body) return;
+      let anim = null;
+      summary.addEventListener('click', event => {
+        event.preventDefault();
+        if (anim) anim.cancel();
+        if (!details.open) {
+          details.open = true;
+          const fullH = body.scrollHeight;
+          anim = body.animate(
+            [
+              { height: '0px', opacity: 0, paddingBottom: '0px', overflow: 'hidden' },
+              { height: `${fullH}px`, opacity: 1, paddingBottom: '20px', overflow: 'hidden' }
+            ],
+            { duration: 280, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' }
+          );
+          anim.onfinish = () => { anim = null; };
+        } else {
+          const startH = body.scrollHeight;
+          anim = body.animate(
+            [
+              { height: `${startH}px`, opacity: 1, paddingBottom: '20px', overflow: 'hidden' },
+              { height: '0px', opacity: 0, paddingBottom: '0px', overflow: 'hidden' }
+            ],
+            { duration: 220, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' }
+          );
+          anim.onfinish = () => {
+            details.open = false;
+            anim = null;
+          };
+        }
+      });
+    });
+  }
+
   /* 3. Interactive Multi-Screen Shared Canvas Simulator */
   const demo = document.querySelector('[data-demo-root]');
   if (!demo) return;
@@ -75,6 +274,7 @@
   const tags = devices.map(d => d.querySelector('[data-sim-tag]'));
   const readout = demo.querySelector('[data-demo-readout]');
   const input = demo.querySelector('[data-demo-input]');
+  const copyBtn = demo.querySelector('[data-demo-copy]');
   const speedInput = demo.querySelector('[data-demo-speed]');
   const speedOut = demo.querySelector('[data-demo-speed-out]');
   const gapInput = demo.querySelector('[data-demo-gap]');
@@ -107,24 +307,105 @@
   if (speedInput && speedInput.dataset.defaultValue) speedInput.value = speedInput.dataset.defaultValue;
   if (gapInput && gapInput.dataset.defaultValue) gapInput.value = gapInput.dataset.defaultValue;
 
+  const initialSpeed = Number(speedInput?.value || speedInput?.dataset.defaultValue || 120);
+  const initialGap = Number(gapInput?.value || gapInput?.dataset.defaultValue || 18);
+
   const state = {
     mode: 'text',
     preset: 'three',
     style: 'neon',
     message: (input?.value || input?.dataset.defaultValue || 'SCREENS TOGETHER').trim() || 'SCREENS TOGETHER',
-    speed: Number(speedInput?.value || speedInput?.dataset.defaultValue || 120),
-    gap: Number(gapInput?.value || gapInput?.dataset.defaultValue || 18),
+    speed: initialSpeed,
+    renderSpeed: initialSpeed,
+    gap: initialGap,
+    renderGap: initialGap,
     compensate: compInput ? compInput.checked : true,
     playing: !reducedMotion,
     selected: 0,
+    order: devices.map((_, i) => i),
     phase: 0,
     videoTime: 2.6,
     visible: true
   };
 
+  // Smooth Bézier parameter tweens
+  const tweenState = {
+    speed: { from: initialSpeed, to: initialSpeed, start: 0, active: false, duration: 240 },
+    gap: { from: initialGap, to: initialGap, start: 0, active: false, duration: 260 }
+  };
+  function startTween(key, target) {
+    const current = key === 'speed' ? state.renderSpeed : state.renderGap;
+    if (reducedMotion || Math.abs(target - current) < 0.01) {
+      if (key === 'speed') state.renderSpeed = target;
+      else {
+        state.renderGap = target;
+        wall.style.setProperty('--demo-gap', `${target}px`);
+      }
+      tweenState[key].active = false;
+      return;
+    }
+    tweenState[key] = { from: current, to: target, start: performance.now(), active: true, duration: 260 };
+  }
+
+  // NumberFlow reels
+  const speedReel = createNumberReel(speedOut, ' pt/s', state.speed);
+  const gapReel = createNumberReel(gapOut, ' px', state.gap);
+  let readoutReels = null;
+
+  function ensureReadoutReels() {
+    if (!readout) return null;
+    if (readoutReels) return readoutReels;
+    readout.textContent = '';
+    const prefixEl = document.createElement('span');
+    const startEl = document.createElement('span');
+    const dashEl = document.createElement('span');
+    dashEl.textContent = ' – ';
+    const endEl = document.createElement('span');
+    readout.append(prefixEl, startEl, dashEl, endEl);
+    readoutReels = {
+      prefixEl,
+      start: createNumberReel(startEl, '%', 0),
+      end: createNumberReel(endEl, '%', 100)
+    };
+    return readoutReels;
+  }
+
+  // Motion-style sliding segmented indicator pills
+  const segControllers = [];
+  demo.querySelectorAll('.segmented').forEach(group => {
+    const indicator = document.createElement('span');
+    indicator.className = 'seg-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    group.prepend(indicator);
+    group.classList.add('has-indicator');
+
+    const update = (immediate = false) => {
+      const active = group.querySelector('.seg-btn.is-active');
+      if (!active) return;
+      const gRect = group.getBoundingClientRect();
+      const bRect = active.getBoundingClientRect();
+      if (bRect.width === 0) return;
+      if (immediate) indicator.style.transition = 'none';
+      indicator.style.width = `${bRect.width}px`;
+      indicator.style.height = `${bRect.height}px`;
+      indicator.style.transform = `translate3d(${bRect.left - gRect.left}px, ${bRect.top - gRect.top}px, 0)`;
+      indicator.classList.add('is-ready');
+      if (immediate) {
+        void indicator.offsetWidth;
+        indicator.style.transition = '';
+      }
+    };
+    segControllers.push(update);
+  });
+
+  function syncSegIndicators(immediate = false) {
+    segControllers.forEach(fn => fn(immediate));
+  }
+
   let metrics = [];
   let totalSpan = 800;
   let maxH = 220;
+  let flipActiveUntil = 0;
 
   function syncPlayUI() {
     if (!playBtn || !playText) return;
@@ -142,7 +423,11 @@
     const startPct = Math.round((item.vx / Math.max(1, totalSpan)) * 100);
     const endPct = Math.round(((item.vx + item.w) / Math.max(1, totalSpan)) * 100);
     const meta = presetMeta[state.preset][item.index];
-    readout.textContent = `${meta.label} · ${meta.orient} · X ${startPct}% – ${endPct}%`;
+    const reels = ensureReadoutReels();
+    if (!reels) return;
+    reels.prefixEl.textContent = `${meta.label} · ${meta.orient} · X `;
+    reels.start.set(startPct);
+    reels.end.set(endPct);
   }
 
   function measure() {
@@ -151,14 +436,15 @@
     const activeItems = [];
     const metaList = presetMeta[state.preset];
 
-    devices.forEach((dev, i) => {
+    for (const i of state.order) {
+      const dev = devices[i];
       const meta = metaList[i];
       dev.hidden = !meta.active;
       if (tags[i]) tags[i].textContent = meta.label;
-      if (!meta.active) return;
+      if (!meta.active) continue;
       const screen = dev.querySelector('.sim-screen');
       const rect = screen.getBoundingClientRect();
-      if (rect.width < 4 || rect.height < 4) return;
+      if (rect.width < 4 || rect.height < 4) continue;
       const canvas = canvases[i];
       const cw = Math.round(rect.width * dpr);
       const ch = Math.round(rect.height * dpr);
@@ -176,7 +462,7 @@
         physX: rect.left - wallRect.left,
         physY: rect.top - wallRect.top
       });
-    });
+    }
 
     if (!activeItems.length) {
       metrics = [];
@@ -190,9 +476,8 @@
 
     let cursor = 0;
     activeItems.forEach(item => {
-      if (state.compensate) {
-        item.vx = item.physX - minPhysX;
-      } else {
+      if (state.compensate) item.vx = item.physX - minPhysX;
+      else {
         item.vx = cursor;
         cursor += item.w;
       }
@@ -209,6 +494,57 @@
       devices.forEach((d, idx) => d.classList.toggle('is-selected', idx === state.selected));
     }
     updateReadout();
+  }
+
+  /* Motion FLIP layout transition helper */
+  function runWallFlip(mutateFn, skipEl = null) {
+    if (reducedMotion) {
+      mutateFn();
+      measure();
+      renderFrame();
+      return;
+    }
+    const first = new Map();
+    devices.forEach(dev => {
+      if (!dev.hidden) first.set(dev, dev.getBoundingClientRect());
+    });
+    mutateFn();
+    const last = new Map();
+    devices.forEach(dev => {
+      if (!dev.hidden) last.set(dev, dev.getBoundingClientRect());
+    });
+
+    devices.forEach(dev => {
+      if (dev === skipEl || dev.hidden) return;
+      const f = first.get(dev);
+      const l = last.get(dev);
+      if (!f || !l) {
+        dev.animate(
+          [
+            { opacity: 0, transform: 'scale(0.92) translateY(8px)' },
+            { opacity: 1, transform: 'none' }
+          ],
+          { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+        return;
+      }
+      const dx = f.left - l.left;
+      const dy = f.top - l.top;
+      const sx = l.width > 0 ? f.width / l.width : 1;
+      const sy = l.height > 0 ? f.height / l.height : 1;
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) return;
+      dev.animate(
+        [
+          { transformOrigin: 'top left', transform: `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})` },
+          { transformOrigin: 'top left', transform: 'none' }
+        ],
+        { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+    });
+
+    flipActiveUntil = performance.now() + 420;
+    measure();
+    renderFrame();
   }
 
   function drawTextScene(ctx, item, t) {
@@ -432,6 +768,7 @@
         b.setAttribute('aria-pressed', String(active));
       });
       textOnlyBlocks.forEach(el => { el.hidden = state.mode !== 'text'; });
+      syncSegIndicators();
       renderFrame();
     });
   });
@@ -445,9 +782,10 @@
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', String(active));
       });
-      requestAnimationFrame(() => {
-        measure();
-        renderFrame();
+      syncSegIndicators();
+      runWallFlip(() => {
+        state.order.forEach(i => wall.appendChild(devices[i]));
+        devices.forEach((dev, i) => { dev.hidden = !presetMeta[state.preset][i].active; });
       });
     });
   });
@@ -465,12 +803,113 @@
     });
   });
 
+  /* dnd-kit-style pointer drag-to-reorder on .demo-wall screens */
+  let drag = null;
+  let suppressClickUntil = 0;
+
   devices.forEach((dev, idx) => {
     dev.addEventListener('click', () => {
+      if (performance.now() < suppressClickUntil) return;
       state.selected = idx;
       devices.forEach((d, i) => d.classList.toggle('is-selected', i === idx));
       updateReadout();
     });
+
+    dev.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || dev.hidden) return;
+      const activeCount = state.order.filter(i => !devices[i].hidden).length;
+      if (activeCount < 2) return;
+      drag = {
+        dev,
+        idx,
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        lastX: event.clientX,
+        active: false
+      };
+      dev.setPointerCapture?.(event.pointerId);
+    });
+
+    dev.addEventListener('pointermove', event => {
+      if (!drag || drag.dev !== dev || drag.pointerId !== event.pointerId) return;
+      const dx = event.clientX - drag.startX;
+      if (!drag.active && Math.abs(dx) < 6) return;
+      if (!drag.active) {
+        drag.active = true;
+        dev.classList.add('is-dragging');
+        state.selected = idx;
+        devices.forEach((d, i) => d.classList.toggle('is-selected', i === idx));
+      }
+      event.preventDefault();
+      const dragRect = dev.getBoundingClientRect();
+      const dragCenterX = dragRect.left + dragRect.width * 0.5;
+      dev.style.transform = `translate3d(${dx}px, -6px, 0) scale(1.03)`;
+
+      // Check if we crossed a visible neighbor's center
+      const visibleOrder = state.order.filter(i => !devices[i].hidden);
+      const posInVisible = visibleOrder.indexOf(idx);
+      let swapped = false;
+      let targetIdx = -1;
+
+      if (posInVisible > 0) {
+        const leftIdx = visibleOrder[posInVisible - 1];
+        const lRect = devices[leftIdx].getBoundingClientRect();
+        if (dragCenterX < lRect.left + lRect.width * 0.55) {
+          targetIdx = leftIdx;
+          swapped = true;
+        }
+      }
+      if (!swapped && posInVisible < visibleOrder.length - 1) {
+        const rightIdx = visibleOrder[posInVisible + 1];
+        const rRect = devices[rightIdx].getBoundingClientRect();
+        if (dragCenterX > rRect.left + rRect.width * 0.45) {
+          targetIdx = rightIdx;
+          swapped = true;
+        }
+      }
+
+      if (swapped && targetIdx !== -1) {
+        const beforeRect = dev.getBoundingClientRect();
+        runWallFlip(() => {
+          const a = state.order.indexOf(idx);
+          const b = state.order.indexOf(targetIdx);
+          [state.order[a], state.order[b]] = [state.order[b], state.order[a]];
+          state.order.forEach(i => wall.appendChild(devices[i]));
+        }, dev);
+        const afterRect = dev.getBoundingClientRect();
+        drag.startX += afterRect.left - beforeRect.left;
+        dev.style.transform = `translate3d(${event.clientX - drag.startX}px, -6px, 0) scale(1.03)`;
+      }
+      measure();
+      renderFrame();
+    });
+
+    const endDrag = event => {
+      if (!drag || drag.dev !== dev || drag.pointerId !== event.pointerId) return;
+      const wasDragging = drag.active;
+      dev.releasePointerCapture?.(event.pointerId);
+      drag = null;
+      if (!wasDragging) return;
+      suppressClickUntil = performance.now() + 80;
+      const currentTransform = dev.style.transform || 'none';
+      dev.classList.remove('is-dragging');
+      dev.style.transform = '';
+      if (!reducedMotion) {
+        dev.animate(
+          [
+            { transform: currentTransform },
+            { transform: 'none' }
+          ],
+          { duration: 300, easing: 'cubic-bezier(0.34, 1.32, 0.64, 1)' }
+        );
+      }
+      flipActiveUntil = performance.now() + 340;
+      measure();
+      renderFrame();
+    };
+
+    dev.addEventListener('pointerup', endDrag);
+    dev.addEventListener('pointercancel', endDrag);
   });
 
   input?.addEventListener('input', () => {
@@ -481,6 +920,36 @@
       b.setAttribute('aria-pressed', String(active));
     });
     renderFrame();
+  });
+
+  /* Magic UI copy-to-clipboard micro-interaction */
+  let copyTimer = null;
+  copyBtn?.addEventListener('click', async () => {
+    const value = (input?.value || state.message || '').trim();
+    if (!value) return;
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(value);
+      copied = true;
+    } catch {
+      const helper = document.createElement('textarea');
+      helper.value = value;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      try { copied = document.execCommand('copy'); } catch { copied = false; }
+      helper.remove();
+    }
+    if (!copied) return;
+    copyBtn.classList.add('is-copied');
+    copyBtn.setAttribute('aria-label', 'Copied');
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      copyBtn.classList.remove('is-copied');
+      copyBtn.setAttribute('aria-label', 'Copy message');
+    }, 1800);
   });
 
   msgPresetButtons.forEach(btn => {
@@ -499,15 +968,14 @@
 
   speedInput?.addEventListener('input', () => {
     state.speed = Number(speedInput.value);
-    if (speedOut) speedOut.textContent = `${state.speed} pt/s`;
+    startTween('speed', state.speed);
+    speedReel.set(state.speed);
   });
 
   gapInput?.addEventListener('input', () => {
     state.gap = Number(gapInput.value);
-    wall.style.setProperty('--demo-gap', `${state.gap}px`);
-    if (gapOut) gapOut.textContent = `${state.gap} px`;
-    measure();
-    renderFrame();
+    startTween('gap', state.gap);
+    gapReel.set(state.gap);
   });
 
   compInput?.addEventListener('change', () => {
@@ -529,11 +997,13 @@
 
   if ('ResizeObserver' in window) {
     new ResizeObserver(() => {
+      syncSegIndicators(true);
       measure();
       renderFrame();
     }).observe(wall);
   }
   window.addEventListener('resize', () => {
+    syncSegIndicators(true);
     measure();
     renderFrame();
   }, { passive: true });
@@ -542,16 +1012,37 @@
   stage.classList.add('is-canvas-live');
   measure();
   renderFrame();
+  requestAnimationFrame(() => syncSegIndicators(true));
 
   let last = performance.now();
   function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    if (state.playing && state.visible) {
-      state.phase += state.speed * dt;
-      state.videoTime += dt * (state.speed / 120);
-      renderFrame();
+    let needsMeasure = now < flipActiveUntil;
+    let needsRender = needsMeasure;
+
+    for (const key of ['speed', 'gap']) {
+      const tw = tweenState[key];
+      if (!tw.active) continue;
+      const t = Math.min(1, (now - tw.start) / tw.duration);
+      const val = tw.from + (tw.to - tw.from) * easeLayout(t);
+      if (key === 'speed') state.renderSpeed = val;
+      else {
+        state.renderGap = val;
+        wall.style.setProperty('--demo-gap', `${val.toFixed(2)}px`);
+        needsMeasure = true;
+      }
+      needsRender = true;
+      if (t >= 1) tw.active = false;
     }
+
+    if (needsMeasure) measure();
+    if (state.playing && state.visible) {
+      state.phase += state.renderSpeed * dt;
+      state.videoTime += dt * (state.renderSpeed / 120);
+      needsRender = true;
+    }
+    if (needsRender) renderFrame();
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);

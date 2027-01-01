@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
   <link rel="manifest" href="/favicon/site.webmanifest">
-  <link rel="stylesheet" href="/style/tokens.css?v=a76adb7e47e2"><link rel="stylesheet" href="/style/base.css?v=cd1a53da7580">
+  <link rel="stylesheet" href="/style/tokens.css?v=95c921202fce"><link rel="stylesheet" href="/style/base.css?v=f0a2b2a343e4">
   <title>Screens Together：ビデオウォールとスクロール文字</title>
 
   <link rel="describedby" href="/llms.txt" type="text/plain">
@@ -40,6 +40,14 @@
       <nav class="site-nav" aria-label="Primary"><a class="active" href="/ja/" aria-current="page">ホーム</a><a href="/ja/help">ヘルプ</a><a href="/ja/support">サポート</a><a href="/ja/privacy-policy">プライバシー</a></nav>
       <div class="language-switcher"><select aria-label="Language" data-language-switch=""><option value="/">English</option><option value="/zh-Hans/">简体中文</option><option value="/zh-Hant/">繁體中文</option><option value="/es-ES/">Español</option><option value="/fr-FR/">Français</option><option value="/de-DE/">Deutsch</option><option value="/ja/" selected="">日本語</option><option value="/ko/">한국어</option></select></div>
     </header>
+    <svg class="liquid-glass-defs" aria-hidden="true" width="0" height="0" focusable="false">
+      <defs>
+        <filter id="st-liquid-glass" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+          <feImage result="map" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='rg' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23ff8080'/%3E%3Cstop offset='12%25' stop-color='%23808080'/%3E%3Cstop offset='88%25' stop-color='%23808080'/%3E%3Cstop offset='100%25' stop-color='%23008080'/%3E%3C/linearGradient%3E%3ClinearGradient id='gg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2380ff80'/%3E%3Cstop offset='18%25' stop-color='%23808080'/%3E%3Cstop offset='82%25' stop-color='%23808080'/%3E%3Cstop offset='100%25' stop-color='%23800080'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='36' fill='%23808080'/%3E%3Crect width='100' height='100' rx='36' fill='url(%23rg)' opacity='0.9'/%3E%3Crect width='100' height='100' rx='36' fill='url(%23gg)' style='mix-blend-mode:screen' opacity='0.55'/%3E%3C/svg%3E"></feImage>
+          <feDisplacementMap in="SourceGraphic" in2="map" scale="10" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+        </filter>
+      </defs>
+    </svg>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <div class="ambient-backdrop" aria-hidden="true">
       <div class="ambient-glow ambient-glow--teal"></div>
@@ -88,7 +96,14 @@
             <button type="button" class="seg-btn is-active" data-demo-preset="three" aria-pressed="true">ミックス配置</button>
             <button type="button" class="seg-btn" data-demo-preset="mac" aria-pressed="false">Mac 複数ウインドウ</button>
           </div>
-          <button type="button" class="play-toggle" data-demo-play="" data-label-play="再生" data-label-pause="一時停止" aria-pressed="false"><span class="play-dot" aria-hidden="true"></span><span data-demo-play-text="">一時停止</span></button>
+          <button type="button" class="play-toggle" data-demo-play="" data-label-play="再生" data-label-pause="一時停止" aria-pressed="false">
+            <span class="play-icon-stack" aria-hidden="true">
+              <svg class="play-icon play-icon--play" viewBox="0 0 16 16" fill="currentColor"><path d="M4.2 2.8a.75.75 0 0 1 1.13-.65l8.2 4.95a.75.75 0 0 1 0 1.28l-8.2 4.95a.75.75 0 0 1-1.13-.65V2.8Z"></path></svg>
+              <svg class="play-icon play-icon--pause" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3.2" height="11" rx="1"></rect><rect x="9.3" y="2.5" width="3.2" height="11" rx="1"></rect></svg>
+            </span>
+            <span class="play-dot" aria-hidden="true"></span>
+            <span data-demo-play-text="">一時停止</span>
+          </button>
         </div>
 
         <div class="demo-stage" data-demo-stage="" data-mode="text" data-preset="three" data-style="neon">
@@ -125,7 +140,13 @@
         <div class="demo-controls">
           <div class="demo-control demo-control--message" data-demo-text-only="">
             <label for="demo-message">表示テキスト</label>
-            <input id="demo-message" type="text" maxlength="96" placeholder="SCREENS TOGETHER へようこそ  ·  イベント展示デモ  ·  HALL B" data-default-value="SCREENS TOGETHER へようこそ  ·  イベント展示デモ  ·  HALL B" data-demo-input="">
+            <div class="demo-input-wrap">
+              <input id="demo-message" type="text" maxlength="96" placeholder="SCREENS TOGETHER へようこそ  ·  イベント展示デモ  ·  HALL B" data-default-value="SCREENS TOGETHER へようこそ  ·  イベント展示デモ  ·  HALL B" data-demo-input="">
+              <button type="button" class="copy-micro-btn" data-demo-copy="" aria-label="Copy message" title="Copy">
+                <svg class="copy-icon copy-icon--copy" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="9.5" height="9.5" rx="2"></rect><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path></svg>
+                <svg class="copy-icon copy-icon--check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.6 3.6 7.4-8.2"></path></svg>
+              </button>
+            </div>
             <div class="preset-chips" role="group" aria-label="表示テキスト">
               <button type="button" class="preset-chip is-active" data-demo-msg-preset="SCREENS TOGETHER へようこそ  ·  イベント展示デモ  ·  HALL B" aria-pressed="true">SCREENS TOGETHER へようこそ  ·  イベント展示デモ  ·  HALL B</button><button type="button" class="preset-chip" data-demo-msg-preset="デザインエキスポ 2026  ·  基調講演 10:00 開始" aria-pressed="false">デザインエキスポ 2026  ·  基調講演 10:00 開始</button><button type="button" class="preset-chip" data-demo-msg-preset="展示ギャラリー  ·  マルチスクリーン案内" aria-pressed="false">展示ギャラリー  ·  マルチスクリーン案内</button>
             </div>
@@ -228,6 +249,6 @@
 
 <script src="/scripts/navigation.js?v=82232c87d16f" defer=""></script>
 
-<script src="/scripts/landing.js?v=ae2108ba22b3" defer=""></script>
+<script src="/scripts/landing.js?v=8868711be21b" defer=""></script>
 
 </body></html>

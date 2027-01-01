@@ -52,6 +52,14 @@ export function renderHome(doc, locale, words, home, guide) {
   main.childNodes = [header, footer];
   const presets = demo.presets || [demo.defaultMessage];
   insert(main, `
+    <svg class="liquid-glass-defs" aria-hidden="true" width="0" height="0" focusable="false">
+      <defs>
+        <filter id="st-liquid-glass" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+          <feImage result="map" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='rg' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23ff8080'/%3E%3Cstop offset='12%25' stop-color='%23808080'/%3E%3Cstop offset='88%25' stop-color='%23808080'/%3E%3Cstop offset='100%25' stop-color='%23008080'/%3E%3C/linearGradient%3E%3ClinearGradient id='gg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2380ff80'/%3E%3Cstop offset='18%25' stop-color='%23808080'/%3E%3Cstop offset='82%25' stop-color='%23808080'/%3E%3Cstop offset='100%25' stop-color='%23800080'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='36' fill='%23808080'/%3E%3Crect width='100' height='100' rx='36' fill='url(%23rg)' opacity='0.9'/%3E%3Crect width='100' height='100' rx='36' fill='url(%23gg)' style='mix-blend-mode:screen' opacity='0.55'/%3E%3C/svg%3E"/>
+          <feDisplacementMap in="SourceGraphic" in2="map" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+    </svg>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <div class="ambient-backdrop" aria-hidden="true">
       <div class="ambient-glow ambient-glow--teal"></div>
@@ -100,7 +108,14 @@ export function renderHome(doc, locale, words, home, guide) {
             <button type="button" class="seg-btn is-active" data-demo-preset="three" aria-pressed="true">${e(demo.layoutMixed)}</button>
             <button type="button" class="seg-btn" data-demo-preset="mac" aria-pressed="false">${e(demo.layoutMac)}</button>
           </div>
-          <button type="button" class="play-toggle" data-demo-play="" data-label-play="${e(demo.playLabel)}" data-label-pause="${e(demo.pauseLabel)}" aria-pressed="false"><span class="play-dot" aria-hidden="true"></span><span data-demo-play-text="">${e(demo.pauseLabel)}</span></button>
+          <button type="button" class="play-toggle" data-demo-play="" data-label-play="${e(demo.playLabel)}" data-label-pause="${e(demo.pauseLabel)}" aria-pressed="false">
+            <span class="play-icon-stack" aria-hidden="true">
+              <svg class="play-icon play-icon--play" viewBox="0 0 16 16" fill="currentColor"><path d="M4.2 2.8a.75.75 0 0 1 1.13-.65l8.2 4.95a.75.75 0 0 1 0 1.28l-8.2 4.95a.75.75 0 0 1-1.13-.65V2.8Z"/></svg>
+              <svg class="play-icon play-icon--pause" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3.2" height="11" rx="1"/><rect x="9.3" y="2.5" width="3.2" height="11" rx="1"/></svg>
+            </span>
+            <span class="play-dot" aria-hidden="true"></span>
+            <span data-demo-play-text="">${e(demo.pauseLabel)}</span>
+          </button>
         </div>
 
         <div class="demo-stage" data-demo-stage="" data-mode="text" data-preset="three" data-style="neon">
@@ -124,7 +139,13 @@ export function renderHome(doc, locale, words, home, guide) {
         <div class="demo-controls">
           <div class="demo-control demo-control--message" data-demo-text-only="">
             <label for="demo-message">${e(demo.messageLabel)}</label>
-            <input id="demo-message" type="text" maxlength="96" placeholder="${e(demo.defaultMessage)}" data-default-value="${e(demo.defaultMessage)}" data-demo-input="">
+            <div class="demo-input-wrap">
+              <input id="demo-message" type="text" maxlength="96" placeholder="${e(demo.defaultMessage)}" data-default-value="${e(demo.defaultMessage)}" data-demo-input="">
+              <button type="button" class="copy-micro-btn" data-demo-copy="" aria-label="Copy message" title="Copy">
+                <svg class="copy-icon copy-icon--copy" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="9.5" height="9.5" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>
+                <svg class="copy-icon copy-icon--check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.6 3.6 7.4-8.2"/></svg>
+              </button>
+            </div>
             <div class="preset-chips" role="group" aria-label="${e(demo.messageLabel)}">
               ${presets.map((textVal, idx) => `<button type="button" class="preset-chip${idx === 0 ? ' is-active' : ''}" data-demo-msg-preset="${e(textVal)}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${e(textVal)}</button>`).join('')}
             </div>
