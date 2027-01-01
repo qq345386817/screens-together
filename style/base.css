@@ -321,6 +321,20 @@ h3 {
   border-color: var(--brand);
   transform: translateY(-2px);
 }
+.button.android-dl {
+  color: #ffffff;
+  background: linear-gradient(180deg, #163847 0%, var(--ink-deep) 100%);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 8px 22px -8px rgba(11, 34, 45, 0.45);
+}
+.button.android-dl .store-icon { color: #3ddc84; }
+.button.android-dl:hover {
+  color: #ffffff;
+  background: linear-gradient(180deg, #1d495c 0%, #07171f 100%);
+  border-color: rgba(61, 220, 132, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(7, 23, 31, 0.5);
+}
 .button.compact { min-height: 44px; padding: 10px 18px; font-size: 14px; }
 .store-icon { width: 20px; height: 20px; flex: 0 0 auto; }
 
@@ -1383,7 +1397,12 @@ figcaption {
   color: rgba(232, 249, 250, 0.84);
   font-size: 17px;
 }
-.closing-cta { flex: 0 1 310px; }
+.closing-cta { flex: 0 1 360px; }
+.closing-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 .closing-cta .button.primary {
   background: #ffffff;
   color: var(--ink-deep);
@@ -1392,6 +1411,18 @@ figcaption {
 .closing-cta .button.primary:hover {
   background: var(--surface);
   color: var(--brand-deep);
+}
+.closing-cta .button.android-dl {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14) inset;
+  backdrop-filter: blur(8px);
+}
+.closing-cta .button.android-dl:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(61, 220, 132, 0.65);
+  color: #ffffff;
 }
 .availability {
   margin-top: 12px;
@@ -1496,6 +1527,12 @@ html.js-ready [data-reveal].is-visible {
 }
 .download-strip strong { display: block; font-size: 18px; color: var(--ink-deep); }
 .download-strip p { font-size: 14.5px; margin-top: 4px; }
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
 .article-toc {
   display: flex;
   gap: 8px 10px;
